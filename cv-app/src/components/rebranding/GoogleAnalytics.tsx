@@ -8,12 +8,11 @@ declare global {
     dataLayer?: unknown[];
     gtag?: (...args: unknown[]) => void;
     __jrwAnalyticsGranted?: boolean;
-    __jrwAnalyticsConfiguredId?: string;
   }
 }
 
-const measurementId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.trim() ?? "";
-const validMeasurementId = /^G-[A-Z0-9]{6,20}$/i.test(measurementId) ? measurementId : "";
+const containerId = process.env.NEXT_PUBLIC_GTM_CONTAINER_ID?.trim() ?? "";
+const validContainerId = /^GTM-[A-Z0-9]+$/i.test(containerId) ? containerId : "";
 const campaignParameters = ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content"];
 const fileExtensions = new Set(["pdf", "doc", "docx", "xls", "xlsx", "csv", "zip", "mp3", "mp4", "mov"]);
 const piiPatterns = [/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i, /\+?\d[\d\s().-]{7,}\d/];
@@ -49,7 +48,9 @@ function safeReferrer() {
 
 function getGtag() {
   window.dataLayer = window.dataLayer ?? [];
-  window.gtag = window.gtag ?? ((...args: unknown[]) => window.dataLayer?.push(args));
+  window.gtag = window.gtag ?? function gtag() {
+    window.dataLayer?.push(arguments);
+  };
   return window.gtag;
 }
 
@@ -64,11 +65,11 @@ function updateGoogleConsent(analytics: boolean) {
 }
 
 function track(eventName: string, parameters: Record<string, string | number | undefined> = {}) {
-  if (!window.__jrwAnalyticsGranted || !window.gtag) return;
+  if (!window.__jrwAnalyticsGranted || !window.dataLayer) return;
   const safeParameters = Object.fromEntries(
     Object.entries(parameters).filter(([, value]) => value !== undefined),
   );
-  window.gtag("event", eventName, safeParameters);
+  window.dataLayer.push({ event: eventName, ...safeParameters });
 }
 
 function safeLabel(element: HTMLElement) {
@@ -163,7 +164,7 @@ export default function GoogleAnalytics({ enabled }: { enabled: boolean }) {
   const pathname = usePathname();
 
   useEffect(() => {
-    if (!enabled || !validMeasurementId) {
+    if (!enabled || !validContainerId) {
       window.__jrwAnalyticsGranted = false;
       updateGoogleConsent(false);
       return;
@@ -182,29 +183,19 @@ export default function GoogleAnalytics({ enabled }: { enabled: boolean }) {
       ad_user_data: "denied",
       ad_personalization: "denied",
     });
-    gtag("js", new Date());
-
-    if (window.__jrwAnalyticsConfiguredId !== validMeasurementId) {
-      gtag("config", validMeasurementId, {
-        send_page_view: false,
-        allow_google_signals: false,
-        allow_ad_personalization_signals: false,
-      });
-      window.__jrwAnalyticsConfiguredId = validMeasurementId;
-    }
-
     window.__jrwAnalyticsGranted = true;
-    if (!document.querySelector(`script[data-jrw-ga="${validMeasurementId}"]`)) {
+    if (!document.querySelector(`script[data-jrw-gtm="${validContainerId}"]`)) {
+      window.dataLayer?.push({ "gtm.start": Date.now(), event: "gtm.js" });
       const script = document.createElement("script");
       script.async = true;
-      script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(validMeasurementId)}`;
-      script.dataset.jrwGa = validMeasurementId;
+      script.src = `https://www.googletagmanager.com/gtm.js?id=${encodeURIComponent(validContainerId)}`;
+      script.dataset.jrwGtm = validContainerId;
       document.head.appendChild(script);
     }
   }, [enabled]);
 
   useEffect(() => {
-    if (!enabled || !validMeasurementId) return;
+    if (!enabled || !validContainerId) return;
 
     track("page_view", {
       page_location: safePageLocation(),

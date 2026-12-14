@@ -1,0 +1,25 @@
+SEO TITLE
+Artificial intelligence (AI): learning, teaching and sharing
+
+META DESCRIPTION
+I’m Jesús Rodríguez. I share what I’m learning about artificial intelligence (AI), web development, cloud and automation so we can learn together.
+
+PROPOSED SLUG
+artificial-intelligence-learning-teaching-sharing
+
+PRIMARY KEY PHRASE
+artificial intelligence
+
+SECONDARY TERMS
+AI, everyday AI, web development, cloud computing, infrastructure, DevOps, software architecture, automation, learning by teaching, Jesús Rodríguez, jrodriguezweb
+
+EXCERPT
+I’m Jesús Rodríguez, a software developer with more than fourteen years of experience and a passion for teaching and automation. On jrodriguezweb I share what I’m learning about artificial intelligence and technology, with simple examples and questions we can explore together.
+
+LINKS
+Professional profile: https://jrodriguezweb.it/en/#about-me
+Introductory video: https://jrodriguezweb.it/en/#content
+
+REFERENCE
+Kobayashi (2022), research on learning by teaching:
+https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2022.842668/full

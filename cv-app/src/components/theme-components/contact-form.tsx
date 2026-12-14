@@ -21,7 +21,7 @@ const ContactForm: React.FC = () => {
     ];
     const mailtoBody = encodeURIComponent(bodyLines.join("\n"));
 
-    const mailtoUrl = `mailto:jesus.jarp@gmail.com?subject=${mailtoSubject}&body=${mailtoBody}`;
+    const mailtoUrl = `mailto:jrodriguezweb.it@gmail.com?subject=${mailtoSubject}&body=${mailtoBody}`;
     window.open(mailtoUrl, "_blank", "noopener,noreferrer");
   };
 

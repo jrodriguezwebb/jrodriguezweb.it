@@ -2,11 +2,14 @@
   "name": "Jesús Alfredo Rodríguez Pérez",
   "location": "UK",
   "phoneNumbers": [],
-  "emails": ["jesus@factorydevs.com", "jesus.jarp@gmail.com"],
+  "emails": [
+    "jesus@factorydevs.com",
+    "jrodriguezweb.it@gmail.com"
+  ],
   "linkedin": "https://www.linkedin.com/in/jrodriguezweb",
   "github": "https://github.com/jrodriguezwebb",
   "goals": "Grow in my professional career using cutting edge technologies.",
-  "specialties": {
+  "specialties": {da
     "webTechnologies": [
       "Typescript",
       "JavaScript",
@@ -22,13 +25,34 @@
       "JQuery",
       "Symfony"
     ],
-    "otherTechnologies": ["WebRTC", "React", "Svelte", "Python"],
-    "ides": ["Netbeans", "Visual Studio Code"],
-    "versionControlSystem": ["Github", "Bitbucket (Gitflow Methodology)"],
-    "webServers": ["WAMP", "XAMPP", "LAMP"],
+    "otherTechnologies": [
+      "WebRTC",
+      "React",
+      "Svelte",
+      "Python"
+    ],
+    "ides": [
+      "Netbeans",
+      "Visual Studio Code"
+    ],
+    "versionControlSystem": [
+      "Github",
+      "Bitbucket (Gitflow Methodology)"
+    ],
+    "webServers": [
+      "WAMP",
+      "XAMPP",
+      "LAMP"
+    ],
     "databases": {
       "dbDesign": "Workbench",
-      "databasesList": ["MySQL", "PostgreSQL", "MSSQL", "MongoDB", "Oracle"]
+      "databasesList": [
+        "MySQL",
+        "PostgreSQL",
+        "MSSQL",
+        "MongoDB",
+        "Oracle"
+      ]
     },
     "design": "Adobe Suite (Dreamweaver, Photoshop, Illustrator), Corel Draw",
     "infrastructure": [
@@ -39,8 +63,14 @@
       "VPS",
       "Windows Server 2012"
     ],
-    "developmentMethodologies": ["SCRUM", "KANBAN"],
-    "languages": ["English", "Spanish"]
+    "developmentMethodologies": [
+      "SCRUM",
+      "KANBAN"
+    ],
+    "languages": [
+      "English",
+      "Spanish"
+    ]
   },
   "workExperience": [
     {
@@ -255,12 +285,26 @@
     {
       "name": "Sistema Administrativo de Cementerio (SIAC) - Founder, Project Leader, developer.",
       "description": "SIAC is a CRM that integrates various solutions for a company, including sales, debt collection, HR, payroll, expenses, reporting, help-desk, etc.",
-      "technologiesUsed": ["HTML5", "CSS3", "JS", "JQuery", "PHP", "MySQL"]
+      "technologiesUsed": [
+        "HTML5",
+        "CSS3",
+        "JS",
+        "JQuery",
+        "PHP",
+        "MySQL"
+      ]
     },
     {
       "name": "Website integrated with SIAC System for retrieving information and customer support.",
       "url": "www.jardinescamposdepaz.com",
-      "technologiesUsed": ["HTML4", "CSS2", "JS", "JQuery", "PHP", "MySQL"]
+      "technologiesUsed": [
+        "HTML4",
+        "CSS2",
+        "JS",
+        "JQuery",
+        "PHP",
+        "MySQL"
+      ]
     },
     {
       "name": "News website for municipal council in Puerto Cabello - www.concejomunicipalpc.org.ve",

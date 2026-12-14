@@ -1,0 +1,11 @@
+¿Puede una IA escribir código y aun así equivocarse en algo sencillo?
+
+En el primer episodio de esta serie vemos qué es la inteligencia artificial, cómo muchos sistemas encuentran patrones en los datos y dónde ya la utilizamos: desde las recomendaciones de películas hasta los filtros de correo basura.
+
+Con un ejemplo de gatos, explicamos por qué aprender patrones no significa tener conciencia ni pensar como un humano. La IA puede resolver problemas complejos y cometer errores absurdos, incluso con mucha seguridad.
+
+En el próximo episodio: ¿cómo aprende realmente una máquina?
+
+Sígueme en @jrodriguezweb y aprendamos tecnología sin complicaciones, sin humo y con un poquito de humor.
+
+#InteligenciaArtificial #IA #Tecnologia #AprendizajeAutomatico #Informatica #jrodriguezweb

@@ -1,0 +1,28 @@
+TÍTULO SEO
+Qué es un algoritmo y cómo lo usamos a diario
+
+METADESCRIPCIÓN
+Descubre qué es un algoritmo con una búsqueda binaria paso a paso y aprende por qué una app de mapas puede elegir la ruta más larga.
+
+SLUG PROPUESTO
+que-es-un-algoritmo
+
+FRASE CLAVE PRINCIPAL
+qué es un algoritmo
+
+TÉRMINOS SECUNDARIOS
+algoritmos cotidianos, ejemplos de algoritmos, búsqueda binaria, búsqueda lineal, algoritmos de rutas, Al-Juarismi
+
+EXTRACTO
+Buscar un número en una lista y elegir una ruta al cine son dos formas de entender qué hace un algoritmo. Un ejemplo paso a paso muestra cómo influye el orden de los datos y por qué conviene definir qué resultado esperamos.
+
+ENLACES RELEVANTES
+Búsqueda lineal paso a paso, diccionario del NIST
+https://xlinux.nist.gov/dads/HTML/linearSearch.html
+
+FUENTES
+Definición y etimología de algoritmo, diccionario del NIST
+https://xlinux.nist.gov/dads/HTML/algorithm.html
+
+Búsqueda binaria, diccionario del NIST
+https://xlinux.nist.gov/dads/HTML/binarySearch.html

@@ -29,7 +29,7 @@ class ErrorBoundary extends Component<Props, State> {
       return (
         <div className="error-container" role="alert">
           <h2>Something went wrong.</h2>
-          <p>We're sorry for the inconvenience. Please try again later.</p>
+          <p>We&apos;re sorry for the inconvenience. Please try again later.</p>
           <button
             onClick={() => window.location.reload()}
             aria-label="Reload page"

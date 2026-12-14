@@ -1,16 +1,22 @@
-import "../globals.scss";
-import { metadata as meta } from "../layout";
-import { Metadata } from "next";
-import { i18n } from "../i18n-config";
-
-export const metadata: Metadata = meta;
-
-export async function generateStaticParams() {
-  return i18n.locales.map((lang) => ({ lang }));
+import "../rebranding.scss";
+import type {Metadata} from "next";
+import {notFound} from "next/navigation";
+import {i18n,type Locale} from "../i18n-config";
+import SitePreferences from "@/components/rebranding/SitePreferences";
+import SiteHeader from "@/components/rebranding/SiteHeader";
+import SiteFooter from "@/components/rebranding/SiteFooter";
+import {getMessages} from "@/components/rebranding/messages";
+import {pageMetadata, siteUrl} from "@/lib/site-seo";
+export const dynamicParams=false;
+export function generateStaticParams(){return i18n.locales.map(lang=>({lang}));}
+export function generateMetadata({params}:{params:{lang:Locale}}):Metadata {
+  const locale = i18n.locales.includes(params.lang) ? params.lang : i18n.defaultLocale;
+  const m = getMessages(locale);
+  return {
+    ...pageMetadata({ locale, title: m.title, description: m.description, path: "" }),
+    metadataBase: new URL(siteUrl),
+    title: { default: m.title, template: "%s · jrodriguezweb.it" },
+    icons: { icon: "/rebranding/favicon.png" },
+  };
 }
-
-export const RootLayout = ({ children }: { children: React.ReactNode }) => {
-  return <>{children}</>;
-};
-
-export default RootLayout;
+export default function LocaleLayout({children,params}:{children:React.ReactNode;params:{lang:Locale}}){if(!i18n.locales.includes(params.lang))notFound();const locale=params.lang,m=getMessages(locale);return <html lang={locale}><body><SitePreferences locale={locale}><a className="skip" href="#main">{m.skip}</a><SiteHeader locale={locale}/><main id="main">{children}</main><SiteFooter locale={locale}/></SitePreferences></body></html>;}

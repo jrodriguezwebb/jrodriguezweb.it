@@ -1,0 +1,26 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "rebranding/propuesta.html"
+        ],
+        "createdAt": "2026-12-12T14:22:10.204Z",
+        "reason": "Agent verified rendered thumbnail title insets: 24-25px left, 59-61px top and over109px right. Absolute-positioned artwork is intentionally edge-to-edge as in the supplied mock; no cramped text."
+      },
+      {
+        "rule": "overused-font",
+        "value": "arial",
+        "files": [
+          "rebranding/propuesta.html"
+        ],
+        "createdAt": "2026-12-12T14:22:10.260Z",
+        "reason": "Agent retained the bold italic system typography to approximate the supplied mockup in a standalone offline validation HTML, without introducing remote font dependencies. Exception is limited to this prototype."
+      }
+    ]
+  }
+}

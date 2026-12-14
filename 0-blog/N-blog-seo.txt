@@ -1,0 +1,31 @@
+TÍTULO SEO
+Qué es la mezcla de expertos (MoE) en la IA local
+
+METADESCRIPCIÓN
+Descubre cómo los modelos MoE eligen expertos por token y qué cambia en el cálculo, la memoria y el disco cuando ejecutas Qwen3 en local.
+
+SLUG PROPUESTO
+mezcla-de-expertos-moe-ia-local
+
+FRASE CLAVE PRINCIPAL
+qué es la mezcla de expertos
+
+TÉRMINOS SECUNDARIOS
+Mixture of Experts, modelos MoE, Qwen3-30B-A3B, parámetros activos, IA local, memoria RAM y VRAM, cuantización de modelos
+
+EXTRACTO
+Qwen3-30B-A3B activa una parte de sus parámetros al procesar cada token. Este ejemplo explica cómo selecciona expertos y qué conviene comprobar en tu ordenador antes de probar un modelo MoE en local.
+
+ENLACES RELEVANTES
+Guía de cuantización de modelos, Hugging Face
+https://huggingface.co/docs/transformers/quantization/overview
+
+FUENTES
+Especificaciones de Qwen3-30B-A3B, equipo de Qwen
+https://huggingface.co/Qwen/Qwen3-30B-A3B
+
+Informe técnico de Qwen3, equipo de Qwen
+https://arxiv.org/html/2505.09388v1#S2
+
+Caché de contexto y uso de memoria, Hugging Face
+https://huggingface.co/docs/transformers/main/en/kv_cache

@@ -1,17 +1,17 @@
-import Home from "@/components/home";
-import StandardPage from "@/components/layout/standard-page";
-import { Locale } from "../i18n-config";
-import { getDictionary } from "../get-dictionary";
+import type { Locale } from "../i18n-config";
+import { getYouTubeContent } from "@/lib/youtube";
+import { Hero, BrandBanner, Contact } from "@/components/rebranding/HomeSections";
+import ServicesSection from "@/components/rebranding/ServicesSection";
+import VideoGallery from "@/components/rebranding/VideoGallery";
 
-export default async function IndexWithI18nPage({
-  params: { lang },
-}: {
-  params: { lang: Locale };
-}) {
-  const dictionary = await getDictionary(lang);
+export default function HomePage({ params: { lang } }: { params: { lang: Locale } }) {
   return (
-    <StandardPage>
-      <Home></Home>
-    </StandardPage>
+    <>
+      <Hero locale={lang} />
+      <VideoGallery locale={lang} content={getYouTubeContent()} />
+      <ServicesSection locale={lang} />
+      <BrandBanner />
+      <Contact locale={lang} />
+    </>
   );
 }

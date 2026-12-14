@@ -1,0 +1,25 @@
+TÍTULO SEO
+Inteligencia artificial (IA): aprender, enseñar y compartir
+
+METADESCRIPCIÓN
+Soy Jesús Rodríguez. Comparto lo que aprendo sobre inteligencia artificial (IA), desarrollo web, cloud y automatización para que aprendamos juntos.
+
+SLUG PROPUESTO
+inteligencia-artificial-aprender-ensenar-compartir
+
+FRASE CLAVE PRINCIPAL
+inteligencia artificial
+
+TÉRMINOS SECUNDARIOS
+IA, IA cotidiana, desarrollo web, cloud, infraestructura, DevOps, arquitectura de software, automatización, aprender enseñando, Jesús Rodríguez, jrodriguezweb
+
+EXTRACTO
+Soy Jesús Rodríguez, desarrollador de software con más de catorce años de experiencia. Además de programar, me apasionan enseñar y automatizar. En jrodriguezweb comparto lo que aprendo sobre inteligencia artificial y tecnología, con ejemplos sencillos y preguntas que nos ayuden a aprender juntos.
+
+ENLACES
+Perfil profesional: https://jrodriguezweb.it/es/#sobre-mi
+Vídeo de presentación: https://jrodriguezweb.it/es/#contenido
+
+REFERENCIA
+Kobayashi (2022), investigación sobre aprender enseñando:
+https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2022.842668/full

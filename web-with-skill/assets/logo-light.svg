@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="110 100 396 330" width="100%" height="100%" role="img" aria-label="Alimentos Totuma">
+  <defs>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&amp;family=Montserrat:wght@400;500&amp;display=swap');
+
+      .text-sub-light {
+        font-family: 'Montserrat', sans-serif;
+        font-size: 27px;
+        font-weight: 500;
+        letter-spacing: 0.42em;
+        fill: #9D7B68;
+        text-anchor: middle;
+      }
+      .text-main-light {
+        font-family: 'Cormorant Garamond', 'Didot', 'Playfair Display', serif;
+        font-size: 64px;
+        font-weight: 700;
+        letter-spacing: 0.26em;
+        fill: #3B2016;
+        text-anchor: middle;
+      }
+    </style>
+  </defs>
+
+  <rect x="110" y="100" width="396" height="330" rx="16" fill="#FAF7F2"/>
+
+  <g transform="translate(308, 152)">
+    <path fill="#3B2016" fill-rule="evenodd" d="
+      M -125,-12
+      C -125,108 125,108 125,-12
+      C 95,28 55,42 0,42
+      C -55,42 -95,28 -125,-12 Z
+
+      M -102,0
+      C -75,22 -42,30 0,30
+      C 42,30 75,22 102,0
+      C 96,72 52,92 0,92
+      C -52,92 -96,72 -102,0 Z
+    " />
+  </g>
+
+  <text x="306" y="290" class="text-sub-light">alimentos</text>
+  <text x="308" y="368" class="text-main-light">TOTUMA</text>
+</svg>

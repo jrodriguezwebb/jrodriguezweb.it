@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="171 194 258 112" width="100%" height="100%" role="img" aria-label="Totuma">
+  <g transform="translate(300, 210)">
+    <path fill="#EFE3CF" fill-rule="evenodd" d="
+      M -125,-12
+      C -125,108 125,108 125,-12
+      C 95,28 55,42 0,42
+      C -55,42 -95,28 -125,-12 Z
+
+      M -102,0
+      C -75,22 -42,30 0,30
+      C 42,30 75,22 102,0
+      C 96,72 52,92 0,92
+      C -52,92 -96,72 -102,0 Z
+    " />
+  </g>
+</svg>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="100%" height="100%" role="img" aria-label="Alimentos Totuma">
+  <rect width="256" height="256" rx="56" fill="#FAF7F2"/>
+  <g transform="translate(128,96) scale(0.8)">
+    <path fill="#3B2016" fill-rule="evenodd" d="
+      M -125,-12
+      C -125,108 125,108 125,-12
+      C 95,28 55,42 0,42
+      C -55,42 -95,28 -125,-12 Z
+
+      M -102,0
+      C -75,22 -42,30 0,30
+      C 42,30 75,22 102,0
+      C 96,72 52,92 0,92
+      C -52,92 -96,72 -102,0 Z
+    " />
+  </g>
+</svg>

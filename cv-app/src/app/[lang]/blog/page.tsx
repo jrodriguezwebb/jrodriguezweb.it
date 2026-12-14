@@ -1,28 +1,34 @@
-import Button from "@/components/button";
-import Column from "@/components/layout/column";
-import MainLayout from "@/components/theme-components/main-layout";
-import Post from "@/components/theme-components/post";
-import Row from "@/components/layout/row";
-import StandardPage from "@/components/layout/standard-page";
-import { BlogMasonry } from "@/components/theme-components/blog-mansonry";
-import { blogPosts } from "@/data/posts";
+import type { Metadata } from "next";
+import type { Locale } from "@/app/i18n-config";
+import { getMessages } from "@/components/rebranding/messages";
+import { blogPosts, blogPostUrl } from "@/data/blog";
+import { localizedPages, pageMetadata } from "@/lib/site-seo";
 
-export default function Blog() {
+type Props = { params: { lang: Locale } };
+
+export function generateMetadata({ params: { lang } }: Props): Metadata {
+  const m = getMessages(lang);
+  return pageMetadata({ locale: lang, title: m.blog, description: m.blogIntro, path: localizedPages.blog });
+}
+
+export default function BlogPage({ params: { lang } }: Props) {
+  const m = getMessages(lang);
+
   return (
-    <StandardPage>
-      <MainLayout title="Blog" subtitle="My Diary">
-        <Row>
-          <Column xs={12} sm={12}>
-            <BlogMasonry>
-              {blogPosts.map((post, index) => (
-                <Post key={index} {...post} />
-              ))}
-            </BlogMasonry>
-
-            <Button type="primary">See All Posts</Button>
-          </Column>
-        </Row>
-      </MainLayout>
-    </StandardPage>
+    <section className="wrap blog-page">
+      <h1>{m.blog}</h1>
+      <p>{m.blogIntro}</p>
+      <div className="blog-list">
+        {blogPosts.filter((post) => post.locale === lang).map((post) => (
+          <article key={blogPostUrl(post)}>
+            <h2>
+              <a href={blogPostUrl(post)}>{post.title}</a>
+            </h2>
+            <p>{post.excerpt}</p>
+            <a className="text-link" href={blogPostUrl(post)}>{m.readPost}</a>
+          </article>
+        ))}
+      </div>
+    </section>
   );
 }

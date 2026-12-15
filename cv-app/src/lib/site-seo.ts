@@ -11,6 +11,9 @@ export const localizedPages = {
   home: "",
   blog: "blog/",
   contact: "contact/",
+  legalNotice: "aviso-legal/",
+  privacyPolicy: "politica-de-privacidad/",
+  cookiePolicy: "politica-de-cookies/",
 };
 
 export function aboutPagePath(locale: Locale) {

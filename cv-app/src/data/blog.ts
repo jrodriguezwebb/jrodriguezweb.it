@@ -20,7 +20,7 @@ export const blogPosts: readonly BlogPost[] = [
     title: "Inteligencia artificial (IA): aprender, enseñar y compartir",
     description: "Soy Jesús Rodríguez. Comparto lo que aprendo sobre inteligencia artificial (IA), desarrollo web, cloud y automatización para que aprendamos juntos.",
     excerpt: "Soy Jesús Rodríguez, desarrollador de software con más de catorce años de experiencia. Además de programar, me apasionan enseñar y automatizar. En jrodriguezweb comparto lo que aprendo sobre inteligencia artificial y tecnología, con ejemplos sencillos y preguntas que nos ayuden a aprender juntos.",
-    source: "0-blog.md",
+    source: "video-0-presentacion-del-canal-blog.md",
     published: "2026-12-13",
   },
   {
@@ -30,7 +30,7 @@ export const blogPosts: readonly BlogPost[] = [
     title: "Artificial intelligence (AI): learning, teaching and sharing",
     description: "I’m Jesús Rodríguez. I share what I’m learning about artificial intelligence (AI), web development, cloud and automation so we can learn together.",
     excerpt: "I’m Jesús Rodríguez, a software developer with more than fourteen years of experience and a passion for teaching and automation. On jrodriguezweb I share what I’m learning about artificial intelligence and technology, with simple examples and questions we can explore together.",
-    source: "0-blog-en.md",
+    source: "video-0-presentacion-del-canal-blog-en.md",
     published: "2026-12-13",
   },
 ];

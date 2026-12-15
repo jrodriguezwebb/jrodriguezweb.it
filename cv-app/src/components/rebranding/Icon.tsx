@@ -1,5 +1,5 @@
 import type { SVGProps } from "react";
-export type IconName = "code" | "chip" | "cloud" | "layers" | "bolt" | "play" | "arrow" | "send" | "linkedin" | "github" | "tiktok" | "instagram" | "facebook" | "link" | "share" | "menu" | "close";
+export type IconName = "code" | "chip" | "cloud" | "layers" | "bolt" | "play" | "arrow" | "send" | "linkedin" | "github" | "tiktok" | "instagram" | "facebook" | "link" | "share" | "menu" | "close" | "phone";
 const paths: Record<IconName, React.ReactNode> = {
  code:<path d="m10 8-8 8 8 8m12-16 8 8-8 8M19 3l-6 26"/>,
  chip:<><rect x="7" y="7" width="18" height="18" rx="2"/><path d="M11 1v6m5-6v6m5-6v6m-10 18v6m5-6v6m5-6v6M1 11h6m-6 5h6m-6 5h6m18-10h6m-6 5h6m-6 5h6m-20 0 3-10 3 10m-5-3h4m4-7v10"/></>,
@@ -16,6 +16,7 @@ const paths: Record<IconName, React.ReactNode> = {
  facebook:<path d="M18 29V17h5l.8-5H18V9c0-1.6.7-2.5 2.7-2.5H24V2h-4c-4.9 0-7.5 2.8-7.5 7v3H8v5h4.5v12Z" fill="currentColor" stroke="none"/>,
  link:<path d="m14 18 4-4m-7 9-2 2a5 5 0 0 1-7-7l6-6a5 5 0 0 1 7 0m2 8a5 5 0 0 0 7 0l6-6a5 5 0 0 0-7-7l-2 2"/>,
  share:<><circle cx="7" cy="16" r="3"/><circle cx="25" cy="7" r="3"/><circle cx="25" cy="25" r="3"/><path d="m10 15 12-6m-12 8 12 6"/></>,
- menu:<path d="M4 7h24M4 16h24M4 25h24"/>, close:<path d="m7 7 18 18M25 7 7 25"/>
+ menu:<path d="M4 7h24M4 16h24M4 25h24"/>, close:<path d="m7 7 18 18M25 7 7 25"/>,
+ phone:<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.72 2.79a2 2 0 0 1-.45 2.11L8.11 9.89a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.89.36 1.83.6 2.79.72A2 2 0 0 1 22 16.92z"/>
 };
 export default function Icon({name,...props}:SVGProps<SVGSVGElement>&{name:IconName}) {return <svg viewBox="0 0 32 32" className="icon" aria-hidden="true" {...props}>{paths[name]}</svg>;}

@@ -24,7 +24,7 @@ Estas instrucciones se aplican a cada nuevo vídeo del proyecto y a cualquier ag
 - La numeración es global e incremental: `video-0`, `video-1`, `video-2`, etc. Antes de asignar un número, comprobar los utilizados en las carpetas del paquete, los nombres heredados y el historial disponible; continuar desde el mayor asignado.
 - No reiniciar la numeración, reutilizar números ni cambiar el identificador o el título del prefijo una vez asignados. Conservar referencia de los identificadores de vídeos retirados.
 - No renumerar ni renombrar material anterior por aplicar esta regla a nuevos vídeos.
-- Los archivos de blog conservan el identificador y formato ya asignados al vídeo. En paquetes heredados numéricos, como `N-video.mp4`, usar `N-blog.md` y `N-blog-seo.txt` dentro de `0-blog/`; por ejemplo, `0-video.mp4` corresponde a `0-blog.md` y `0-blog-seo.txt`. No renumerar, cambiar IDs ni renombrar los materiales previos para adaptarlos al prefijo general.
+- Todos los archivos de entrega incluyen el identificador y el tema del vídeo para reconocerlos fácilmente. Por ejemplo, `video-2-algoritmos-video.mp4`, `video-2-algoritmos-blog.md` y `video-2-algoritmos-blog-seo.txt`. Conservar los identificadores existentes, incluido `N` para Mezcla de expertos.
 - Ejemplo ilustrativo de formato, sin asignar un identificador real: `video-0-que-es-la-ia-guion.txt`, `video-0-que-es-la-ia-audio.mp3`, `video-0-que-es-la-ia-video.mp4` y `video-0-que-es-la-ia-descripcion.txt`.
 
 ## Guion y narración

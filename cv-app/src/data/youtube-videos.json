@@ -5,6 +5,14 @@
   "uploadsPlaylistId": "UUkjB4EnS_nAKdVlKtKfdQBw",
   "videos": [
     {
+      "id": "cHaINpKBhq0",
+      "title": "¿Qué es un algoritmo? Ejemplos de tu día a día",
+      "description": "Tu vida está llena de algoritmos y muchos pasan desapercibidos. Netflix recomienda una serie, Google Maps calcula una ruta y hasta tu rutina de apagar la alarma sigue una secuencia de pasos 😅\n\nUn algoritmo es una secuencia ordenada y finita de instrucciones para resolver un problema o alcanzar un objetivo. Descubre qué significa con ejemplos cotidianos y conoce a Al-Juarismi, el matemático cuyo nombre dio origen a la palabra.\n\nSígueme en @jrodriguezweb y aprendamos tecnología sin complicaciones, con un poquito de humor.\n\n#Shorts #Algoritmos #Tecnologia #InteligenciaArtificial #Computacion #jrodriguezweb",
+      "publishedAt": "2026-12-15T10:10:58.000Z",
+      "thumbnailUrl": "https://i.ytimg.com/vi/cHaINpKBhq0/hqdefault.jpg",
+      "category": "otros"
+    },
+    {
       "id": "pWgEpnRLbrs",
       "title": "¿La inteligencia artificial es realmente inteligente?",
       "description": "¿Puede una IA escribir código y aun así equivocarse en algo sencillo?\n\nEn el primer episodio de esta serie vemos qué es la inteligencia artificial, cómo muchos sistemas encuentran patrones en los datos y dónde ya la utilizamos: desde las recomendaciones de películas hasta los filtros de correo basura.\n\nCon un ejemplo de gatos, explicamos por qué aprender patrones no significa tener conciencia ni pensar como un humano. La IA puede resolver problemas complejos y cometer errores absurdos, incluso con mucha seguridad.\n\nEn el próximo episodio: ¿cómo aprende realmente una máquina?\n\nSígueme en @jrodriguezweb y aprendamos tecnología sin complicaciones, sin humo y con un poquito de humor.\n\n#InteligenciaArtificial #IA #Tecnologia #AprendizajeAutomatico #Informatica #jrodriguezweb",
@@ -21,6 +29,6 @@
       "category": "ia"
     }
   ],
-  "updatedAt": "2026-12-13T21:08:55.580Z",
+  "updatedAt": "2026-12-15T10:45:55.710Z",
   "status": "ready"
 }

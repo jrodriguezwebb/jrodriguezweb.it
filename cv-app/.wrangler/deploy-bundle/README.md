@@ -1,0 +1,1 @@
+This folder contains the built output assets for the worker "gentle-king-05af" generated at 2026-12-14T16:41:34.378Z.

@@ -113,9 +113,11 @@ export default function SiteHeader({ locale }: { locale: Locale }) {
         <nav className={`main-nav${open ? " is-open" : ""}`} id="main-nav" aria-label={m.navigation}>
           {items.map(([id, label]) => (
             <a key={id} href={id === "blog" ? `/${locale}/blog/` : id === "about" ? `/${locale}/${aboutPagePath(locale)}` : `/${locale}/${sectionHash(locale, id)}`}
+              aria-label={id === "contact" ? label : undefined}
+              title={id === "contact" ? label : undefined}
               aria-current={active === id ? id === "blog" || id === "about" ? "page" : "location" : undefined}
               onClick={() => setOpen(false)}>
-              {label}
+              {id === "contact" ? <Icon name="phone" viewBox="0 0 24 24" /> : label}
             </a>
           ))}
           <LanguageLinks {...languageLinks} className="mobile-languages" />

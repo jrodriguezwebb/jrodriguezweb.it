@@ -97,10 +97,25 @@ test("uses the fixed public feed endpoint and produces a dated successful snapsh
     },
   });
   assert.equal(request.url, `https://www.youtube.com/feeds/videos.xml?channel_id=${CHANNEL}`);
-  assert.equal(request.options.redirect, "error");
+  assert.equal(request.options.redirect, "manual");
   assert.equal(result.content.status, "ready");
   assert.equal(result.content.updatedAt, "2026-01-05T00:00:00.000Z");
   assert.equal(result.content.videos.length, 1);
+});
+
+test("rejects redirects without following them", async () => {
+  let requests = 0;
+  const result = await synchronizeYouTube({
+    config,
+    fetchImpl: async (_url, options) => {
+      requests++;
+      assert.equal(options.redirect, "manual");
+      return new Response(null, { status: 302, headers: { Location: "https://example.com/redirect" } });
+    },
+  });
+  assert.equal(requests, 1);
+  assert.equal(result.content.status, "unavailable");
+  assert.deepEqual(result.failures, [{ source: "channel", code: "http_error", httpStatus: 302, errorName: "Error" }]);
 });
 
 test("network failure retains only the same channel's last successful cache", async () => {

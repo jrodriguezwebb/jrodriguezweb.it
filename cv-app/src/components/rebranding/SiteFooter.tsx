@@ -7,6 +7,9 @@ import {aboutPagePath} from "@/lib/site-seo";
 
 export default function SiteFooter({locale}: {locale: Locale}) {
   const m = getMessages(locale);
+  const legalLinks = locale === "es"
+    ? [["aviso-legal", "Aviso legal"], ["politica-de-privacidad", "Privacidad"], ["politica-de-cookies", "Cookies"]]
+    : [["aviso-legal", "Legal notice"], ["politica-de-privacidad", "Privacy"], ["politica-de-cookies", "Cookies"]];
 
   return (
     <>
@@ -28,6 +31,7 @@ export default function SiteFooter({locale}: {locale: Locale}) {
           <a href={`/${locale}/${aboutPagePath(locale)}`}>{m.about}</a>
           <a href={`/${locale}/contact/`}>{m.contact}</a>
           <a href={`/${locale}/blog/`}>{m.blog}</a>
+          {legalLinks.map(([path, label]) => <a key={path} href={`/${locale}/${path}/`}>{label}</a>)}
         </div>
         <p className="funding-statement">{m.funding}</p>
         <p className="copyright">© {new Date().getFullYear()} jrodriguezweb.it · {m.rights}</p>

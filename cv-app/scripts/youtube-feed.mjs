@@ -234,7 +234,7 @@ export async function synchronizeYouTube({ config, cache = null, fetchImpl = glo
         url.searchParams.set(source.parameter, source.id);
         const response = await fetchImpl(url, {
           signal: controller.signal,
-          redirect: "error",
+          redirect: "manual",
           headers: { Accept: "application/atom+xml, application/xml;q=0.9" },
         });
         const xml = await readFeedResponse(response);

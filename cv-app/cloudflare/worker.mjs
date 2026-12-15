@@ -31,7 +31,7 @@ function isCachePayload(value) {
 async function getYouTubeContent(request) {
   const cache = caches.default;
   const requestUrl = new URL(request.url);
-  const cacheKey = new Request(new URL("/__internal/youtube-videos-v1", requestUrl.origin));
+  const cacheKey = new Request(new URL("/__internal/youtube-videos-v2", requestUrl.origin));
   let previous = null;
 
   try {

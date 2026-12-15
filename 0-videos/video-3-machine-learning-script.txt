@@ -1,0 +1,31 @@
+¿Cómo aprende una máquina sin que nadie la programe para cada tarea?
+
+Pues gracias al Machine Learning, o aprendizaje automático.
+
+Tradicionalmente, para programar una máquina, tenemos que darle instrucciones específicas sobre lo que debe hacer.
+
+Pero ¿y si, en lugar de darle las reglas, le enseñamos ejemplos para que aprenda los patrones por sí misma?
+
+Imagina que queremos enseñarle a reconocer gatos.
+
+Le mostramos miles de imágenes de gatos y de otros animales. La máquina hace predicciones, comete errores y ajusta sus parámetros para mejorar.
+
+Repetimos este proceso muchas veces hasta que consigue reconocer gatos que nunca antes había visto.
+
+Aunque, si le enseñamos suficientes fotos de gatos gordos, puede que termine confundiendo a tu gato con un cojín.
+
+A este proceso lo llamamos entrenamiento.
+
+Existen diferentes tipos de aprendizaje automático: supervisado, no supervisado y por refuerzo.
+
+Y aunque suene futurista, lo utilizas todos los días.
+
+Cuando Netflix te recomienda una película, cuando tu correo detecta spam o cuando Spotify descubre tus gustos musicales.
+
+Incluso cuando Instagram sabe que quieres comprarte algo antes de que tú mismo lo sepas.
+
+Pero cuidado: aprender patrones no significa comprender el mundo como un humano.
+
+Y el Machine Learning es precisamente una de las bases de la inteligencia artificial moderna.
+
+Sígueme para seguir aprendiendo sobre tecnología, en pequeñas dosis.

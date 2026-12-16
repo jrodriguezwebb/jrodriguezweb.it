@@ -82,8 +82,8 @@ const copy = {
     invoiceRequest: "¿Necesitas factura? Añade tus datos fiscales y te la enviaremos por correo.",
     invoiceSubmit: "Solicitar factura",
     invoiceSending: "Creando y enviando la factura…",
-    invoiceSent: "Factura creada y enviada a tu correo.",
-    invoiceTestSent: "Factura creada en Stripe de pruebas; Stripe no envía correos en modo de prueba. Puedes descargar el PDF aquí.",
+    invoiceSent: "Puedes descargar la factura en el siguiente",
+    invoiceDownloadLink: "enlace.",
     invoiceError: "No se pudo crear la factura. Inténtalo de nuevo o escríbenos.",
   },
   en: {
@@ -104,8 +104,8 @@ const copy = {
     invoiceRequest: "Need an invoice? Add your billing details and we’ll email it to you.",
     invoiceSubmit: "Request invoice",
     invoiceSending: "Creating and sending the invoice…",
-    invoiceSent: "Invoice created and emailed to you.",
-    invoiceTestSent: "Invoice created in Stripe test mode; Stripe doesn’t send emails in test mode. You can download the PDF here.",
+    invoiceSent: "You can download the invoice from the following",
+    invoiceDownloadLink: "link.",
     invoiceError: "We couldn’t create the invoice. Please try again or contact us.",
   },
 };
@@ -218,7 +218,7 @@ export default function ServicesSection({ locale }: { locale: Locale }) {
                   {id === "landing-pages" || id === "ai-chatbots" ? (
                     <ServicePurchase locale={locale} service={id} title={title} currency={currency} amount={price}
                       checkoutSuccess={returnedService === id} checkoutSessionId={returnedSessionId ?? undefined}
-                      invoiceCopy={{ prompt: m.invoiceRequest, submit: m.invoiceSubmit, sending: m.invoiceSending, sent: m.invoiceSent, testSent: m.invoiceTestSent, error: m.invoiceError }} />
+                      invoiceCopy={{ prompt: m.invoiceRequest, submit: m.invoiceSubmit, sending: m.invoiceSending, sent: m.invoiceSent, link: m.invoiceDownloadLink, error: m.invoiceError }} />
                   ) : (
                     <a className="service-link" href={`/${locale}/contact/?${m.contactParam}=${encodeURIComponent(title)}`}
                       data-analytics-event="service_quote_click" data-service-id={id}
@@ -242,7 +242,7 @@ export default function ServicesSection({ locale }: { locale: Locale }) {
                 <p className="service-price"><strong>1 €</strong></p>
                 <ServicePurchase locale={locale} service="stripe-test-product" title={locale === "es" ? "Producto de prueba Stripe" : "Stripe test product"} currency="EUR" amount={1}
                   checkoutSuccess={returnedService === "stripe-test-product"} checkoutSessionId={returnedSessionId ?? undefined}
-                  invoiceCopy={{ prompt: m.invoiceRequest, submit: m.invoiceSubmit, sending: m.invoiceSending, sent: m.invoiceSent, testSent: m.invoiceTestSent, error: m.invoiceError }} />
+                  invoiceCopy={{ prompt: m.invoiceRequest, submit: m.invoiceSubmit, sending: m.invoiceSending, sent: m.invoiceSent, link: m.invoiceDownloadLink, error: m.invoiceError }} />
               </div>
             </div>
             <div className="service-art stripe-test-art" aria-hidden="true"><span>TEST</span><strong>€1</strong></div>

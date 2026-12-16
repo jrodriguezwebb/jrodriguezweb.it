@@ -1,13 +1,14 @@
 "use client";
 
-import { useEffect, useId, useRef, useState, type FormEvent } from "react";
+import { useEffect, useId, useRef, useState, type ChangeEvent, type FocusEvent, type FormEvent, type KeyboardEvent } from "react";
 import Script from "next/script";
 import type { Locale } from "@/app/i18n-config";
 import Icon from "./Icon";
 import Modal from "./Modal";
+import isoCountryCodes from "../../data/iso-countries.json";
 
 type Service = "landing-pages" | "ai-chatbots" | "stripe-test-product";
-type InvoiceCopy = { prompt: string; submit: string; sending: string; sent: string; testSent: string; error: string };
+type InvoiceCopy = { prompt: string; submit: string; sending: string; sent: string; link: string; error: string };
 type CheckoutFormConfirmEvent = { source: string; [key: string]: unknown };
 type CheckoutForm = {
   mount: (target: HTMLElement) => void;
@@ -46,6 +47,7 @@ declare global {
 }
 
 const publishableKey = process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY?.trim();
+const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 const copy = {
   es: {
@@ -75,8 +77,10 @@ const copy = {
     checkoutReady: "Formulario de pago seguro de Stripe",
     checkoutSuccess: "Pago completado. Gracias; nos pondremos en contacto contigo para empezar.",
     billingName: "Nombre o razón social", billingEmail: "Correo para la factura", billingAddress: "Dirección fiscal",
-    billingCity: "Ciudad", billingPostal: "Código postal", billingRegion: "Provincia / región", billingCountry: "País (código de 2 letras, ej. ES)",
+    billingCity: "Ciudad", billingPostal: "Código postal", billingRegion: "Provincia / región", billingCountry: "País",
     billingTaxId: "NIF / VAT ID (opcional)", invoiceNeed: "¿Necesitas factura?", invoicePrivacy: "Usaremos estos datos únicamente para emitir y enviarte la factura.",
+    invalidField: "Completa este campo correctamente.", invalidEmail: "Introduce un correo electrónico válido.", invalidPostal: "Usa solo números en el código postal.",
+    countrySearch: "Buscar país por nombre o código…", countryInvalid: "Elige un país de la lista.", countryNoResults: "No se encontraron países.",
     error: "Hubo un problema con el pago. Inténtalo de nuevo o consúltanos para ayudarte.",
   },
   en: {
@@ -106,8 +110,10 @@ const copy = {
     checkoutReady: "Secure Stripe payment form",
     checkoutSuccess: "Payment complete. Thank you; we’ll be in touch to get started.",
     billingName: "Name or company name", billingEmail: "Invoice email", billingAddress: "Billing address",
-    billingCity: "City", billingPostal: "Postal code", billingRegion: "State / region", billingCountry: "Country (2-letter code, e.g. ES)",
+    billingCity: "City", billingPostal: "Postal code", billingRegion: "State / region", billingCountry: "Country",
     billingTaxId: "Tax ID / VAT ID (optional)", invoiceNeed: "Need an invoice?", invoicePrivacy: "We’ll use these details only to issue and email your invoice.",
+    invalidField: "Complete this field correctly.", invalidEmail: "Enter a valid email address.", invalidPostal: "Use numbers only for the postal code.",
+    countrySearch: "Search by country name or code…", countryInvalid: "Choose a country from the list.", countryNoResults: "No countries found.",
     error: "There was a problem with the payment. Please try again or contact us for help.",
   },
 } as const;
@@ -136,11 +142,20 @@ export default function ServicePurchase({
   const [stripeLoaded, setStripeLoaded] = useState(false);
   const [invoiceOpen, setInvoiceOpen] = useState(false);
   const [invoiceStatus, setInvoiceStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
-  const [invoiceUrl, setInvoiceUrl] = useState<string | null>(null);
-  const [invoiceTestMode, setInvoiceTestMode] = useState(false);
+  const [invoiceDownloadUrl, setInvoiceDownloadUrl] = useState<string | null>(null);
+  const [email, setEmail] = useState("");
+  const [postalCode, setPostalCode] = useState("");
+  const [touchedFields, setTouchedFields] = useState<Record<string, boolean>>({});
+  const [invalidFields, setInvalidFields] = useState<Record<string, boolean>>({});
+  const [countryCode, setCountryCode] = useState("");
+  const [countrySearch, setCountrySearch] = useState("");
+  const [countryOpen, setCountryOpen] = useState(false);
+  const [countryTouched, setCountryTouched] = useState(false);
+  const [activeCountryIndex, setActiveCountryIndex] = useState(0);
   const checkoutContainer = useRef<HTMLDivElement>(null);
   const checkoutInstance = useRef<CheckoutForm | null>(null);
   const checkoutAttempt = useRef(0);
+  const countryInput = useRef<HTMLInputElement>(null);
   const id = useId();
   const m = copy[locale];
   const isTestProduct = service === "stripe-test-product";
@@ -153,6 +168,69 @@ export default function ServicePurchase({
     currency: isTestProduct ? "EUR" : currency,
     maximumFractionDigits: 0,
   }).format(amount);
+  const countryNames = new Intl.DisplayNames([locale], { type: "region" });
+  const countries = isoCountryCodes
+    .map(({ code }) => ({ code, name: countryNames.of(code) ?? code }))
+    .sort((a, b) => a.name.localeCompare(b.name, locale));
+  const countryListId = `invoice-countries-${id}`;
+  const selectedCountry = countries.find(({ code }) => code === countryCode);
+  const visibleCountries = countries.filter(({ code, name }) =>
+    `${name} ${code}`.toLocaleLowerCase(locale).includes(countrySearch.trim().toLocaleLowerCase(locale)),
+  );
+
+  function isInvalid(name: string) {
+    return touchedFields[name] === true && invalidFields[name] === true;
+  }
+
+  function showFieldError(name: string) {
+    return isInvalid(name) ? (name === "email" ? m.invalidEmail : name === "postalCode" ? m.invalidPostal : m.invalidField) : null;
+  }
+
+  function validateField(name: string, valid: boolean) {
+    setTouchedFields((fields) => ({ ...fields, [name]: true }));
+    setInvalidFields((fields) => ({ ...fields, [name]: !valid }));
+  }
+
+  function handleFieldBlur(event: FocusEvent<HTMLInputElement>) {
+    const { name, value, validity } = event.currentTarget;
+    validateField(name, validity.valid && (name !== "email" || emailPattern.test(value)));
+  }
+
+  function handleFieldChange(event: ChangeEvent<HTMLInputElement>) {
+    const { name, value, validity } = event.currentTarget;
+    if (name === "email") setEmail(value);
+    if (touchedFields[name]) {
+      setInvalidFields((fields) => ({ ...fields, [name]: !(validity.valid && (name !== "email" || emailPattern.test(value))) }));
+    }
+  }
+
+  function selectCountry(country: (typeof countries)[number]) {
+    setCountryCode(country.code);
+    setCountrySearch("");
+    setCountryOpen(false);
+    setCountryTouched(true);
+  }
+
+  function handleCountryKeyDown(event: KeyboardEvent<HTMLInputElement>) {
+    if (event.key === "Escape") {
+      setCountryOpen(false);
+      setCountrySearch("");
+      return;
+    }
+    if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+      event.preventDefault();
+      if (!countryOpen) setCountryOpen(true);
+      setActiveCountryIndex((index) => {
+        if (!visibleCountries.length) return 0;
+        const direction = event.key === "ArrowDown" ? 1 : -1;
+        return (index + direction + visibleCountries.length) % visibleCountries.length;
+      });
+    }
+    if (event.key === "Enter" && countryOpen && visibleCountries.length) {
+      event.preventDefault();
+      selectCountry(visibleCountries[Math.min(activeCountryIndex, visibleCountries.length - 1)]);
+    }
+  }
 
   useEffect(() => {
     if (!checkoutSuccess) return;
@@ -232,6 +310,12 @@ export default function ServicePurchase({
   async function submitInvoiceRequest(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!checkoutSessionId || invoiceStatus === "sending" || invoiceStatus === "sent") return;
+    if (!countryCode) {
+      setCountryTouched(true);
+      countryInput.current?.focus();
+      setCountryOpen(true);
+      return;
+    }
     const formData = new FormData(event.currentTarget);
     const details = Object.fromEntries(formData.entries());
     setInvoiceStatus("sending");
@@ -241,10 +325,11 @@ export default function ServicePurchase({
         headers: { "Content-Type": "application/json", "X-Requested-With": "XMLHttpRequest" },
         body: JSON.stringify({ sessionId: checkoutSessionId, details }),
       });
-      const result = await response.json() as { invoicePdf?: string; testMode?: boolean };
+      const result = await response.json() as { invoicePdf?: string; invoiceUrl?: string };
       if (!response.ok) throw new Error("Invoice request failed");
-      setInvoiceUrl(result.invoicePdf ?? null);
-      setInvoiceTestMode(result.testMode === true);
+      const downloadUrl = result.invoicePdf ?? result.invoiceUrl;
+      if (!downloadUrl) throw new Error("Invoice download link missing");
+      setInvoiceDownloadUrl(downloadUrl);
       setInvoiceStatus("sent");
     } catch {
       setInvoiceStatus("error");
@@ -276,6 +361,7 @@ export default function ServicePurchase({
           <p className="dialog-status">{heading}</p>
           <h2 id={`service-dialog-title-${id}`}>{title}</h2>
           <p className="service-dialog-price">{m.singlePayment(formattedAmount)}</p>
+          <ul>{items.map((item) => <li key={item}>{item}</li>)}</ul>
           {status === "success" && <p className="checkout-notice" role="status">{m.checkoutSuccess}</p>}
           {status === "success" && invoiceCopy && checkoutSessionId && (
             <section className="invoice-request">
@@ -284,32 +370,42 @@ export default function ServicePurchase({
                 <h3>{m.invoiceNeed}</h3>
                 <p>{invoiceCopy.prompt}</p>
                 <p className="dialog-note">{m.invoicePrivacy}</p>
-                <label>{m.billingName}<input name="name" autoComplete="name" maxLength={150} required /></label>
-                <label>{m.billingEmail}<input name="email" type="email" autoComplete="email" maxLength={254} required /></label>
-                <label>{m.billingAddress}<input name="line1" autoComplete="address-line1" maxLength={200} required /></label>
+                <label>{m.billingName}<input name="name" autoComplete="name" maxLength={150} required aria-invalid={isInvalid("name") || undefined} aria-describedby={isInvalid("name") ? `invoice-error-name-${id}` : undefined} onBlur={handleFieldBlur} onChange={handleFieldChange} />{showFieldError("name") && <span className="field-error" id={`invoice-error-name-${id}`}>{showFieldError("name")}</span>}</label>
+                <label>{m.billingEmail}<input name="email" type="email" autoComplete="email" maxLength={254} pattern="[^\s@]+@[^\s@]+\.[^\s@]{2,}" value={email} required aria-invalid={isInvalid("email") || undefined} aria-describedby={isInvalid("email") ? `invoice-error-email-${id}` : undefined} onBlur={handleFieldBlur} onChange={handleFieldChange} />{showFieldError("email") && <span className="field-error" id={`invoice-error-email-${id}`}>{showFieldError("email")}</span>}</label>
+                <label>{m.billingAddress}<input name="line1" autoComplete="address-line1" maxLength={200} required aria-invalid={isInvalid("line1") || undefined} aria-describedby={isInvalid("line1") ? `invoice-error-line1-${id}` : undefined} onBlur={handleFieldBlur} onChange={handleFieldChange} />{showFieldError("line1") && <span className="field-error" id={`invoice-error-line1-${id}`}>{showFieldError("line1")}</span>}</label>
                 <div className="contact-fields">
-                  <label>{m.billingCity}<input name="city" autoComplete="address-level2" maxLength={100} required /></label>
-                  <label>{m.billingPostal}<input name="postalCode" autoComplete="postal-code" maxLength={20} required /></label>
+                  <label>{m.billingCity}<input name="city" autoComplete="address-level2" maxLength={100} required aria-invalid={isInvalid("city") || undefined} aria-describedby={isInvalid("city") ? `invoice-error-city-${id}` : undefined} onBlur={handleFieldBlur} onChange={handleFieldChange} />{showFieldError("city") && <span className="field-error" id={`invoice-error-city-${id}`}>{showFieldError("city")}</span>}</label>
+                  <label>{m.billingPostal}<input name="postalCode" value={postalCode} autoComplete="postal-code" inputMode="numeric" pattern="[0-9]+" maxLength={20} required aria-invalid={isInvalid("postalCode") || undefined} aria-describedby={isInvalid("postalCode") ? `invoice-error-postal-${id}` : undefined} onBlur={handleFieldBlur} onChange={(event) => {
+                    const numericValue = event.currentTarget.value.replace(/[^0-9]/g, "");
+                    setPostalCode(numericValue);
+                    if (touchedFields.postalCode) setInvalidFields((fields) => ({ ...fields, postalCode: numericValue.length === 0 }));
+                  }} />{showFieldError("postalCode") && <span className="field-error" id={`invoice-error-postal-${id}`}>{showFieldError("postalCode")}</span>}</label>
                 </div>
                 <label>{m.billingRegion}<input name="region" autoComplete="address-level1" maxLength={100} /></label>
-                <label>{m.billingCountry}<input name="country" autoComplete="country-name" maxLength={80} required /></label>
+                <label className="country-field">{m.billingCountry}
+                  <div className="country-combobox">
+                    <input ref={countryInput} className="country-search-input" type="text" autoComplete="off" role="combobox" aria-autocomplete="list" aria-expanded={countryOpen} aria-controls={countryOpen ? countryListId : undefined} aria-activedescendant={countryOpen && visibleCountries.length ? `${countryListId}-option-${activeCountryIndex}` : undefined} aria-invalid={countryTouched && !countryCode || undefined} aria-describedby={countryTouched && !countryCode ? `invoice-error-country-${id}` : undefined} value={countryOpen ? countrySearch : selectedCountry ? `${selectedCountry.name} (${selectedCountry.code})` : countrySearch} placeholder={m.countrySearch} onFocus={() => { setCountrySearch(""); setCountryOpen(true); setActiveCountryIndex(0); }} onBlur={() => { setCountryOpen(false); setCountryTouched(true); }} onChange={(event) => { setCountrySearch(event.currentTarget.value); setCountryCode(""); setCountryOpen(true); setActiveCountryIndex(0); }} onKeyDown={handleCountryKeyDown} />
+                    {countryOpen && <div className="country-options" id={countryListId} role="listbox">{visibleCountries.length ? visibleCountries.map((country, index) => <button key={country.code} id={`${countryListId}-option-${index}`} type="button" role="option" aria-selected={country.code === countryCode} className={index === activeCountryIndex ? "country-option is-active" : "country-option"} onPointerDown={(event) => event.preventDefault()} onClick={() => selectCountry(country)}><span>{country.name}</span><span className="country-option-code">{country.code}</span></button>) : <p className="country-search-empty" role="status">{m.countryNoResults}</p>}</div>}
+                    <input type="hidden" name="country" value={countryCode} />
+                  </div>
+                  {countryTouched && !countryCode && <span className="field-error" id={`invoice-error-country-${id}`}>{m.countryInvalid}</span>}
+                </label>
                 <label>{m.billingTaxId}<input name="taxId" maxLength={30} /></label>
                 <button className="button button-primary" type="submit" disabled={invoiceStatus === "sending"}>
                   {invoiceStatus === "sending" ? invoiceCopy.sending : invoiceCopy.submit}
                 </button>
               </form>}
-              {invoiceStatus === "sent" && <p className="checkout-notice" role="status">{invoiceTestMode ? invoiceCopy.testSent : invoiceCopy.sent}{invoiceUrl && <> <a href={invoiceUrl} target="_blank" rel="noreferrer">PDF</a></>}</p>}
+              {invoiceStatus === "sent" && invoiceDownloadUrl && <p className="checkout-notice" role="status">{invoiceCopy.sent}{" "}<a className="invoice-download-link" href={invoiceDownloadUrl} target="_blank" rel="noreferrer">{invoiceCopy.link}</a></p>}
               {invoiceStatus === "error" && <p className="checkout-error" role="alert">{invoiceCopy.error}</p>}
             </section>
           )}
-          <ul>{items.map((item) => <li key={item}>{item}</li>)}</ul>
-          {!isTestProduct && <p className="dialog-note">{m.custom}</p>}
+          {!isTestProduct && status !== "success" && <p className="dialog-note">{m.custom}</p>}
           <div className="service-dialog-actions">
             {status !== "ready" && status !== "success" && <button className="button button-primary" type="button" onClick={startCheckout}
               disabled={status === "loading" || !publishableKey || !stripeLoaded}>
               {status === "loading" ? m.loading : m.pay} <Icon name="arrow" />
             </button>}
-            {!isTestProduct && (
+            {!isTestProduct && status !== "success" && (
               <a className="service-link" href={`/${locale}/contact/?${contactParam}=${encodeURIComponent(title)}`}>
                 {m.quote}
               </a>

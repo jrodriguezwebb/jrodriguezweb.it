@@ -80,6 +80,7 @@ async function createStripeCheckout(request, env) {
     mode: "payment",
     ui_mode: "form",
     return_url: `${origin}/${locale}/?checkout=return&session_id={CHECKOUT_SESSION_ID}#${servicesHash}`,
+    customer_creation: "always",
     locale,
     billing_address_collection: "auto",
     "phone_number_collection[enabled]": "false",
@@ -189,8 +190,9 @@ async function createStripeInvoice(request, env) {
   const region = text(d.region, 100), countryInput = text(d.country, 80), taxId = text(d.taxId, 30);
   const countryAliases = { spain: "ES", españa: "ES", france: "FR", francia: "FR", germany: "DE", alemania: "DE", italy: "IT", italia: "IT", portugal: "PT", netherlands: "NL", "países bajos": "NL", ireland: "IE", irlanda: "IE", "united states": "US", "estados unidos": "US", usa: "US", "united kingdom": "GB", "reino unido": "GB" };
   const alias = countryInput.toLowerCase();
-  const country = /^[A-Za-z]{2}$/.test(countryInput) ? countryInput.toUpperCase() : Object.hasOwn(countryAliases, alias) ? countryAliases[alias] : "";
-  if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !line1 || !city || !postalCode || !country) return jsonResponse({ error: "invalid_billing_details" }, 400);
+  const selectedCountryCode = countryInput.match(/\(([A-Za-z]{2})\)$/)?.[1];
+  const country = selectedCountryCode ? selectedCountryCode.toUpperCase() : /^[A-Za-z]{2}$/.test(countryInput) ? countryInput.toUpperCase() : Object.hasOwn(countryAliases, alias) ? countryAliases[alias] : "";
+  if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !line1 || !city || !/^\d+$/.test(postalCode) || !country) return jsonResponse({ error: "invalid_billing_details" }, 400);
 
   const stripe = async (path, params, key) => {
     const response = await fetch(`https://api.stripe.com/v1/${path}`, {
@@ -199,7 +201,22 @@ async function createStripeInvoice(request, env) {
       ...(params ? { body: params } : {}),
     });
     const result = await response.json();
-    if (!response.ok) throw new Error(`stripe_${path.split("/")[0]}_${response.status}`);
+    if (!response.ok) {
+      const safe = (value) => typeof value === "string" ? value.replace(/[^A-Za-z0-9_.-]/g, "").slice(0, 40) : "unknown";
+      const operation = path.split("?")[0].split("/").map((part) => /^(?:cs|pi|in|cus|ii|ch)_[A-Za-z0-9]+$/.test(part) ? "id" : part).join("_");
+      const message = typeof result?.error?.message === "string" ? result.error.message : "";
+      const hint = /unknown parameter/i.test(message) ? "unknown_parameter"
+        : /missing required/i.test(message) ? "missing_parameter"
+          : /no such|does not exist/i.test(message) ? "resource_missing"
+            : /customer/i.test(message) ? "customer_issue"
+              : /payment.?intent/i.test(message) ? "payment_intent_issue"
+                : /invoice/i.test(message) ? "invoice_issue"
+                  : /currency/i.test(message) ? "currency_issue"
+                    : /idempotency/i.test(message) ? "idempotency_issue"
+                      : "unclassified";
+      const requestId = safe(response.headers.get("request-id"));
+      throw new Error(`stripe_${operation}_${response.status}_${safe(result?.error?.type)}_${safe(result?.error?.code)}_${safe(result?.error?.param)}_${hint}_${requestId}`);
+    }
     return result;
   };
   const keyFor = (action) => `invoice-${action}-${sessionId}`;
@@ -215,6 +232,8 @@ async function createStripeInvoice(request, env) {
     const paymentIntentId = typeof session.payment_intent === "string" ? session.payment_intent : session.payment_intent.id;
     const paymentIntent = await stripe(`payment_intents/${paymentIntentId}`);
     if (paymentIntent.status !== "succeeded" || paymentIntent.amount_received !== session.amount_total || paymentIntent.currency !== session.currency) return jsonResponse({ error: "payment_not_verified" }, 403);
+    const referenceId = (value) => typeof value === "string" ? value : value && typeof value.id === "string" ? value.id : null;
+    const paymentIntentCustomerId = referenceId(paymentIntent.customer);
     let invoice = null;
     if (paymentIntent.invoice) {
       invoice = typeof paymentIntent.invoice === "string" ? await stripe(`invoices/${paymentIntent.invoice}`) : paymentIntent.invoice;
@@ -223,13 +242,20 @@ async function createStripeInvoice(request, env) {
       const priorInvoices = await stripe(`invoices/search?${searchQuery.toString()}`);
       invoice = priorInvoices.data?.[0] ?? null;
     }
-    const customer = invoice?.customer
-      ? { id: typeof invoice.customer === "string" ? invoice.customer : invoice.customer.id }
-      : await stripe("customers", new URLSearchParams({
+    const existingCustomerId = referenceId(invoice?.customer) ?? referenceId(session.customer) ?? paymentIntentCustomerId;
+    if (!paymentIntentCustomerId || (existingCustomerId && existingCustomerId !== paymentIntentCustomerId)) {
+      console.error(JSON.stringify({ event: "stripe_invoice_customer_mismatch", paymentIntentHasCustomer: Boolean(paymentIntentCustomerId) }));
+      return jsonResponse({ error: "invoice_customer_mismatch" }, 409);
+    }
+    const customerDetails = new URLSearchParams({
         name, email, "address[line1]": line1, "address[city]": city, "address[postal_code]": postalCode,
         "address[country]": country, ...(region ? { "address[state]": region } : {}),
         "metadata[checkout_session_id]": sessionId,
-      }), keyFor("customer"));
+      });
+    if (existingCustomerId && (!invoice || invoice.status === "draft")) {
+      await stripe(`customers/${existingCustomerId}`, customerDetails, keyFor("customer"));
+    }
+    const customer = { id: existingCustomerId ?? paymentIntentCustomerId };
     invoice = invoice ?? await stripe("invoices", new URLSearchParams({
       customer: customer.id, collection_method: "send_invoice", days_until_due: "1", auto_advance: "false",
       currency: session.currency, description: offer.name, "metadata[checkout_session_id]": sessionId, "metadata[service]": service,

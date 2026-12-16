@@ -268,6 +268,36 @@ body{min-width:280px}.site-frame{min-height:100vh;isolation:isolate}.site-frame[
 }
 .service-dialog-scroll::-webkit-scrollbar-thumb:hover { background: #00b9ec; background-clip: padding-box; }
 .checkout-notice { grid-column: 1 / -1; margin: 0; padding: 12px 16px; border: 1px solid var(--line); border-radius: 12px; color: var(--text) !important; background: #0b1a34; }
+.service-dialog .invoice-request { margin-top: 24px; }
+.service-dialog .new-contact-form label { position: relative; }
+.service-dialog .new-contact-form input[aria-invalid="true"] { border-color: #ff6577; box-shadow: 0 0 0 1px rgba(255, 101, 119, .2); }
+.service-dialog .new-contact-form input[aria-invalid="true"]:focus-visible { outline-color: #ff6577; }
+.service-dialog .field-error { color: #ff8997; font-size: 13px; font-weight: 500; line-height: 1.4; }
+.country-combobox { position: relative; }
+.country-combobox .country-search-input { padding-right: 42px; }
+.country-options {
+  position: absolute;
+  z-index: 8;
+  top: calc(100% + 6px);
+  right: 0;
+  left: 0;
+  max-height: 240px;
+  overflow: auto;
+  padding: 6px;
+  border: 1px solid #315180;
+  border-radius: 10px;
+  background: #0b1a34;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, .4);
+  scrollbar-width: thin;
+  scrollbar-color: #397eaa transparent;
+}
+.country-option { display: flex; width: 100%; justify-content: space-between; gap: 16px; padding: 9px 10px; border: 0; border-radius: 6px; background: transparent; color: var(--text); font: inherit; text-align: left; cursor: pointer; }
+.country-option:hover, .country-option.is-active { background: #142b4c; }
+.country-option-code { color: #9db2c9; font-size: .86em; }
+.country-search-empty { margin: 0; padding: 10px; color: #b6c6d8; font-size: 14px; }
+.invoice-download-link { color: var(--ice); font-weight: 800; text-decoration: underline; text-underline-offset: 3px; }
+.invoice-download-link:hover { color: #00d9f2; }
+.invoice-download-link:focus-visible { outline: 2px solid #00d9f2; outline-offset: 3px; border-radius: 2px; }
 @media (max-width: 900px) {
   .services-grid { grid-template-columns: 1fr; }
   .service-card { min-height: 216px; }

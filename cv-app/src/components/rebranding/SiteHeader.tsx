@@ -95,7 +95,7 @@ export default function SiteHeader({ locale }: { locale: Locale }) {
   const active = page === "about" || page === "sobre-mi" ? "about" : page === "contact" ? "contact" : page === "blog" ? "blog" : activeSection;
   const items: [SiteSection | "blog", string][] = [
     ["home", m.home], ["content", m.content], ["services", m.services],
-    ["about", m.about], ["blog", m.blog], ["contact", m.contact],
+    ["about", "CV"], ["blog", m.blog], ["contact", m.contact],
   ];
   const languageLinks = { locale, path, hash };
 

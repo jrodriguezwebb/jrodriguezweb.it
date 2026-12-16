@@ -3,6 +3,7 @@ import type {Metadata} from "next";
 import {notFound} from "next/navigation";
 import {i18n,type Locale} from "../i18n-config";
 import SitePreferences from "@/components/rebranding/SitePreferences";
+import ScrollReveal from "@/components/rebranding/ScrollReveal";
 import SiteHeader from "@/components/rebranding/SiteHeader";
 import SiteFooter from "@/components/rebranding/SiteFooter";
 import {getMessages} from "@/components/rebranding/messages";
@@ -19,4 +20,4 @@ export function generateMetadata({params}:{params:{lang:Locale}}):Metadata {
     icons: { icon: "/rebranding/favicon.png" },
   };
 }
-export default function LocaleLayout({children,params}:{children:React.ReactNode;params:{lang:Locale}}){if(!i18n.locales.includes(params.lang))notFound();const locale=params.lang,m=getMessages(locale);return <html lang={locale}><body><SitePreferences locale={locale}><a className="skip" href="#main">{m.skip}</a><SiteHeader locale={locale}/><main id="main">{children}</main><SiteFooter locale={locale}/></SitePreferences></body></html>;}
+export default function LocaleLayout({children,params}:{children:React.ReactNode;params:{lang:Locale}}){if(!i18n.locales.includes(params.lang))notFound();const locale=params.lang,m=getMessages(locale);return <html lang={locale}><body><SitePreferences locale={locale}><a className="skip" href="#main">{m.skip}</a><SiteHeader locale={locale}/><main id="main"><ScrollReveal>{children}</ScrollReveal></main><SiteFooter locale={locale}/></SitePreferences></body></html>;}

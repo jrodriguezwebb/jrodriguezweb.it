@@ -20,6 +20,12 @@
         ],
         "createdAt": "2026-12-12T14:22:10.260Z",
         "reason": "Agent retained the bold italic system typography to approximate the supplied mockup in a standalone offline validation HTML, without introducing remote font dependencies. Exception is limited to this prototype."
+      },
+      {
+        "rule": "overused-font",
+        "value": "arial",
+        "createdAt": "2026-12-16T04:08:16.989Z",
+        "reason": "Intentional typeface inside the aria-hidden Albaranes app mockup; it is a visual illustration of a practical business app, not the site's interface typography."
       }
     ]
   }

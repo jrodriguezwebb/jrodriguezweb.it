@@ -14,4 +14,4 @@ export function generateMetadata({params:{lang}}:{params:{lang:Locale}}):Metadat
     path: localizedPages.contact,
   });
 }
-export default function ContactPage({params}:{params:{lang:Locale}}){const m=getMessages(params.lang);return <section className="wrap contact-page" aria-labelledby="contact-page-title"><h1 id="contact-page-title">{m.talk}</h1><p>{m.contactCopy}</p><p>{m.contactPageIntro}</p><a className="text-link" href="mailto:jrodriguezweb.it@gmail.com">jrodriguezweb.it@gmail.com</a><ContactForm locale={params.lang}/></section>;}
+export default function ContactPage({params}:{params:{lang:Locale}}){const m=getMessages(params.lang);return <section className="wrap contact-page" aria-labelledby="contact-page-title"><h1 id="contact-page-title">{m.talk}</h1><p>{m.contactCopy}</p><p>{m.contactPageIntro}</p><ContactForm locale={params.lang}/></section>;}

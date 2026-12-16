@@ -6,8 +6,9 @@ const config = normalizeChannelConfig(channel);
 const freshForMs = 120_000;
 const cacheLifetimeSeconds = 86_400;
 
-function jsonResponse(content) {
+function jsonResponse(content, status = 200) {
   return new Response(JSON.stringify(content), {
+    status,
     headers: {
       "Cache-Control": "no-store",
       "Content-Type": "application/json; charset=utf-8",
@@ -26,6 +27,228 @@ function isCachePayload(value) {
     value.content.channelId === config?.channelId &&
     Array.isArray(value.content.videos),
   );
+}
+
+const checkoutOffers = {
+  "landing-pages": {
+    EUR: { amount: 25_000, name: "SEO landing page" },
+    USD: { amount: 30_000, name: "SEO landing page" },
+  },
+  "ai-chatbots": {
+    EUR: { amount: 29_900, name: "AI chatbot" },
+    USD: { amount: 32_500, name: "AI chatbot" },
+  },
+  "stripe-test-product": {
+    EUR: { amount: 100, name: "Stripe test product", testOnly: true },
+  },
+};
+
+async function createStripeCheckout(request, env) {
+  if (request.method !== "POST") {
+    return new Response("Method not allowed", {
+      status: 405,
+      headers: { Allow: "POST", "Cache-Control": "no-store" },
+    });
+  }
+  if (request.headers.get("origin") !== new URL(request.url).origin) {
+    return jsonResponse({ error: "invalid_origin" }, 403);
+  }
+  if (Number(request.headers.get("content-length")) > 2048) return jsonResponse({ error: "invalid_request" }, 413);
+  if (!env.STRIPE_SECRET_KEY) return jsonResponse({ error: "checkout_unavailable" }, 503);
+
+  let body;
+  try {
+    body = await request.json();
+  } catch {
+    return jsonResponse({ error: "invalid_request" }, 400);
+  }
+
+  const service = typeof body?.service === "string" ? body.service : "";
+  const currency = typeof body?.currency === "string" ? body.currency : "";
+  const locale = typeof body?.locale === "string" ? body.locale : "";
+  const offer = Object.hasOwn(checkoutOffers, service) ? checkoutOffers[service]?.[currency] : null;
+  if (!offer || !["es", "en"].includes(locale)) {
+    return jsonResponse({ error: "invalid_offer" }, 400);
+  }
+  if (offer.testOnly && !env.STRIPE_SECRET_KEY.startsWith("sk_test_")) {
+    return jsonResponse({ error: "test_checkout_requires_test_key" }, 503);
+  }
+
+  const origin = new URL(request.url).origin;
+  const servicesHash = locale === "es" ? "servicios" : "services";
+  const form = new URLSearchParams({
+    mode: "payment",
+    ui_mode: "form",
+    return_url: `${origin}/${locale}/?checkout=return&session_id={CHECKOUT_SESSION_ID}#${servicesHash}`,
+    locale,
+    billing_address_collection: "auto",
+    "phone_number_collection[enabled]": "false",
+    "automatic_tax[enabled]": "false",
+    submit_type: "auto",
+    integration_identifier: "custom_embedded_web_0001",
+    "line_items[0][quantity]": "1",
+    "line_items[0][price_data][currency]": currency.toLowerCase(),
+    "line_items[0][price_data][unit_amount]": String(offer.amount),
+    "line_items[0][price_data][product_data][name]": offer.name,
+    "line_items[0][price_data][product_data][description]": locale === "es"
+      ? "Pago único por el alcance incluido en la oferta inicial."
+      : "One-time payment for the scope included in the starter offer.",
+    "metadata[service]": service,
+    "metadata[locale]": locale,
+    ...(offer.testOnly ? { "metadata[test_product]": "true" } : {}),
+  });
+
+  try {
+    const response = await fetch("https://api.stripe.com/v1/checkout/sessions", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${env.STRIPE_SECRET_KEY}`,
+        "Stripe-Version": "2026-11-18.endive",
+        "Content-Type": "application/x-www-form-urlencoded",
+        "Idempotency-Key": crypto.randomUUID(),
+      },
+      body: form,
+    });
+    const session = await response.json();
+    if (!response.ok || typeof session.client_secret !== "string") {
+      console.error(JSON.stringify({ event: "stripe_checkout_failed", status: response.status, type: session?.error?.type }));
+      return jsonResponse({ error: "checkout_unavailable" }, 502);
+    }
+    return jsonResponse({ clientSecret: session.client_secret });
+  } catch {
+    return jsonResponse({ error: "checkout_unavailable" }, 502);
+  }
+}
+
+async function getStripeCheckoutStatus(request, env) {
+  if (request.method !== "GET") {
+    return new Response("Method not allowed", {
+      status: 405,
+      headers: { Allow: "GET", "Cache-Control": "no-store" },
+    });
+  }
+  const requestUrl = new URL(request.url);
+  const origin = request.headers.get("origin");
+  if (
+    (origin !== null && origin !== requestUrl.origin) ||
+    request.headers.get("sec-fetch-site") === "cross-site" ||
+    request.headers.get("x-requested-with") !== "XMLHttpRequest"
+  ) {
+    return jsonResponse({ error: "invalid_origin" }, 403);
+  }
+  if (!env.STRIPE_SECRET_KEY) return jsonResponse({ error: "checkout_unavailable" }, 503);
+
+  const sessionId = requestUrl.searchParams.get("session_id") ?? "";
+  if (!/^cs_(?:test|live)_[A-Za-z0-9]+$/.test(sessionId)) {
+    return jsonResponse({ error: "invalid_session" }, 400);
+  }
+
+  try {
+    const response = await fetch(`https://api.stripe.com/v1/checkout/sessions/${sessionId}`, {
+      headers: { Authorization: `Bearer ${env.STRIPE_SECRET_KEY}` },
+    });
+    const session = await response.json();
+    const service = session?.metadata?.service;
+    if (!response.ok || !Object.hasOwn(checkoutOffers, service)) {
+      return jsonResponse({ error: "session_unavailable" }, response.status === 404 ? 404 : 502);
+    }
+    const status = ["complete", "open", "expired"].includes(session.status) ? session.status : "open";
+    const paymentStatus = ["paid", "unpaid", "no_payment_required"].includes(session.payment_status)
+      ? session.payment_status
+      : "unpaid";
+    return jsonResponse({ status, paymentStatus });
+  } catch {
+    return jsonResponse({ error: "session_unavailable" }, 502);
+  }
+}
+
+async function createStripeInvoice(request, env) {
+  if (request.method !== "POST") return new Response("Method not allowed", { status: 405, headers: { Allow: "POST", "Cache-Control": "no-store" } });
+  const origin = request.headers.get("origin");
+  if (origin !== new URL(request.url).origin || request.headers.get("sec-fetch-site") === "cross-site" || request.headers.get("x-requested-with") !== "XMLHttpRequest") {
+    return jsonResponse({ error: "invalid_origin" }, 403);
+  }
+  if (Number(request.headers.get("content-length")) > 8192) return jsonResponse({ error: "invalid_request" }, 413);
+  if (!env.STRIPE_SECRET_KEY) return jsonResponse({ error: "invoice_unavailable" }, 503);
+  if (/^(?:sk|rk)_live_/.test(env.STRIPE_SECRET_KEY) && env.STRIPE_INVOICING_LIVE_ENABLED !== "true") {
+    return jsonResponse({ error: "live_invoicing_disabled" }, 503);
+  }
+
+  let body;
+  try {
+    const raw = await request.text();
+    if (new TextEncoder().encode(raw).byteLength > 8192) return jsonResponse({ error: "invalid_request" }, 413);
+    body = JSON.parse(raw);
+  } catch { return jsonResponse({ error: "invalid_request" }, 400); }
+  const sessionId = typeof body?.sessionId === "string" ? body.sessionId : "";
+  const d = body?.details;
+  if (!/^cs_(?:test|live)_[A-Za-z0-9]+$/.test(sessionId) || !d || typeof d !== "object") return jsonResponse({ error: "invalid_request" }, 400);
+  const text = (value, max) => typeof value === "string" ? value.trim().slice(0, max) : "";
+  const name = text(d.name, 150), email = text(d.email, 254).toLowerCase();
+  const line1 = text(d.line1, 200), city = text(d.city, 100), postalCode = text(d.postalCode, 20);
+  const region = text(d.region, 100), countryInput = text(d.country, 80), taxId = text(d.taxId, 30);
+  const countryAliases = { spain: "ES", españa: "ES", france: "FR", francia: "FR", germany: "DE", alemania: "DE", italy: "IT", italia: "IT", portugal: "PT", netherlands: "NL", "países bajos": "NL", ireland: "IE", irlanda: "IE", "united states": "US", "estados unidos": "US", usa: "US", "united kingdom": "GB", "reino unido": "GB" };
+  const alias = countryInput.toLowerCase();
+  const country = /^[A-Za-z]{2}$/.test(countryInput) ? countryInput.toUpperCase() : Object.hasOwn(countryAliases, alias) ? countryAliases[alias] : "";
+  if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !line1 || !city || !postalCode || !country) return jsonResponse({ error: "invalid_billing_details" }, 400);
+
+  const stripe = async (path, params, key) => {
+    const response = await fetch(`https://api.stripe.com/v1/${path}`, {
+      method: params ? "POST" : "GET",
+      headers: { Authorization: `Bearer ${env.STRIPE_SECRET_KEY}`, "Stripe-Version": "2026-11-18.endive", ...(params ? { "Content-Type": "application/x-www-form-urlencoded", "Idempotency-Key": key } : {}) },
+      ...(params ? { body: params } : {}),
+    });
+    const result = await response.json();
+    if (!response.ok) throw new Error(`stripe_${path.split("/")[0]}_${response.status}`);
+    return result;
+  };
+  const keyFor = (action) => `invoice-${action}-${sessionId}`;
+
+  try {
+    const session = await stripe(`checkout/sessions/${sessionId}`);
+    const service = session?.metadata?.service;
+    const offer = checkoutOffers[service]?.[String(session?.currency || "").toUpperCase()];
+    const usesTestKey = /^(?:sk|rk)_test_/.test(env.STRIPE_SECRET_KEY);
+    if (session?.status !== "complete" || session?.payment_status !== "paid" || session?.mode !== "payment" || !offer || (offer.testOnly && !usesTestKey) || !session.payment_intent || !session.amount_total || !session.customer_details?.email) {
+      return jsonResponse({ error: "paid_session_required" }, 403);
+    }
+    const paymentIntentId = typeof session.payment_intent === "string" ? session.payment_intent : session.payment_intent.id;
+    const paymentIntent = await stripe(`payment_intents/${paymentIntentId}`);
+    if (paymentIntent.status !== "succeeded" || paymentIntent.amount_received !== session.amount_total || paymentIntent.currency !== session.currency) return jsonResponse({ error: "payment_not_verified" }, 403);
+    let invoice = null;
+    if (paymentIntent.invoice) {
+      invoice = typeof paymentIntent.invoice === "string" ? await stripe(`invoices/${paymentIntent.invoice}`) : paymentIntent.invoice;
+    } else {
+      const searchQuery = new URLSearchParams({ query: `metadata['checkout_session_id']:'${sessionId}'`, limit: "1" });
+      const priorInvoices = await stripe(`invoices/search?${searchQuery.toString()}`);
+      invoice = priorInvoices.data?.[0] ?? null;
+    }
+    const customer = invoice?.customer
+      ? { id: typeof invoice.customer === "string" ? invoice.customer : invoice.customer.id }
+      : await stripe("customers", new URLSearchParams({
+        name, email, "address[line1]": line1, "address[city]": city, "address[postal_code]": postalCode,
+        "address[country]": country, ...(region ? { "address[state]": region } : {}),
+        "metadata[checkout_session_id]": sessionId,
+      }), keyFor("customer"));
+    invoice = invoice ?? await stripe("invoices", new URLSearchParams({
+      customer: customer.id, collection_method: "send_invoice", days_until_due: "1", auto_advance: "false",
+      currency: session.currency, description: offer.name, "metadata[checkout_session_id]": sessionId, "metadata[service]": service,
+      ...(taxId ? { "custom_fields[0][name]": "Tax ID / VAT", "custom_fields[0][value]": taxId } : {}),
+    }), keyFor("create"));
+    if (invoice.status === "paid") return jsonResponse({ invoicePdf: invoice.invoice_pdf, invoiceUrl: invoice.hosted_invoice_url, testMode: !session.livemode });
+    await stripe("invoiceitems", new URLSearchParams({
+      customer: customer.id, invoice: invoice.id, amount: String(session.amount_total), currency: session.currency,
+      description: offer.name,
+    }), keyFor("item"));
+    if (invoice.status === "draft") await stripe(`invoices/${invoice.id}/finalize`, new URLSearchParams(), keyFor("finalize"));
+    const paidInvoice = invoice.status === "paid" ? invoice : await stripe(`invoices/${invoice.id}/attach_payment`, new URLSearchParams({ payment_intent: paymentIntentId }), keyFor("attach"));
+    if (paidInvoice.status !== "paid") return jsonResponse({ error: "invoice_payment_mismatch" }, 502);
+    const sentInvoice = await stripe(`invoices/${invoice.id}/send`, new URLSearchParams(), keyFor("send"));
+    return jsonResponse({ invoicePdf: sentInvoice.invoice_pdf, invoiceUrl: sentInvoice.hosted_invoice_url, testMode: !session.livemode });
+  } catch (error) {
+    console.error(JSON.stringify({ event: "stripe_invoice_request_failed", reason: error instanceof Error ? error.message : "unknown" }));
+    return jsonResponse({ error: "invoice_unavailable" }, 502);
+  }
 }
 
 async function getYouTubeContent(request) {
@@ -97,6 +320,9 @@ export default {
       }
       return getYouTubeContent(request);
     }
+    if (url.pathname === "/api/stripe-checkout") return createStripeCheckout(request, env);
+    if (url.pathname === "/api/stripe-checkout-status") return getStripeCheckoutStatus(request, env);
+    if (url.pathname === "/api/stripe-invoice-request") return createStripeInvoice(request, env);
 
     return env.ASSETS.fetch(request);
   },

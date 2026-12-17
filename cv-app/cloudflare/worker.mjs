@@ -17,6 +17,47 @@ function jsonResponse(content, status = 200) {
   });
 }
 
+class RequestBodyTooLargeError extends Error {}
+
+async function readJsonBody(request, maxBytes) {
+  const contentLength = request.headers.get("content-length");
+  if (contentLength !== null) {
+    if (!/^\d+$/.test(contentLength)) throw new SyntaxError("Invalid Content-Length.");
+    const declaredLength = Number(contentLength);
+    if (!Number.isSafeInteger(declaredLength)) throw new SyntaxError("Invalid Content-Length.");
+    if (declaredLength > maxBytes) throw new RequestBodyTooLargeError();
+  }
+
+  if (!request.body) throw new SyntaxError("Empty request body.");
+  const reader = request.body.getReader();
+  const chunks = [];
+  let totalBytes = 0;
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      totalBytes += value.byteLength;
+      if (totalBytes > maxBytes) {
+        try {
+          await reader.cancel();
+        } catch {}
+        throw new RequestBodyTooLargeError();
+      }
+      chunks.push(value);
+    }
+  } finally {
+    reader.releaseLock();
+  }
+
+  const bytes = new Uint8Array(totalBytes);
+  let offset = 0;
+  for (const chunk of chunks) {
+    bytes.set(chunk, offset);
+    offset += chunk.byteLength;
+  }
+  return JSON.parse(new TextDecoder().decode(bytes));
+}
+
 function isCachePayload(value) {
   return Boolean(
     value &&
@@ -50,14 +91,13 @@ async function createStripeCheckout(request, env) {
   if (request.headers.get("origin") !== new URL(request.url).origin) {
     return jsonResponse({ error: "invalid_origin" }, 403);
   }
-  if (Number(request.headers.get("content-length")) > 2048) return jsonResponse({ error: "invalid_request" }, 413);
   if (!env.STRIPE_SECRET_KEY) return jsonResponse({ error: "checkout_unavailable" }, 503);
 
   let body;
   try {
-    body = await request.json();
-  } catch {
-    return jsonResponse({ error: "invalid_request" }, 400);
+    body = await readJsonBody(request, 2048);
+  } catch (error) {
+    return jsonResponse({ error: "invalid_request" }, error instanceof RequestBodyTooLargeError ? 413 : 400);
   }
 
   const service = typeof body?.service === "string" ? body.service : "";
@@ -161,7 +201,6 @@ async function createStripeInvoice(request, env) {
   if (origin !== new URL(request.url).origin || request.headers.get("sec-fetch-site") === "cross-site" || request.headers.get("x-requested-with") !== "XMLHttpRequest") {
     return jsonResponse({ error: "invalid_origin" }, 403);
   }
-  if (Number(request.headers.get("content-length")) > 8192) return jsonResponse({ error: "invalid_request" }, 413);
   if (!env.STRIPE_SECRET_KEY) return jsonResponse({ error: "invoice_unavailable" }, 503);
   if (/^(?:sk|rk)_live_/.test(env.STRIPE_SECRET_KEY) && env.STRIPE_INVOICING_LIVE_ENABLED !== "true") {
     return jsonResponse({ error: "live_invoicing_disabled" }, 503);
@@ -169,10 +208,10 @@ async function createStripeInvoice(request, env) {
 
   let body;
   try {
-    const raw = await request.text();
-    if (new TextEncoder().encode(raw).byteLength > 8192) return jsonResponse({ error: "invalid_request" }, 413);
-    body = JSON.parse(raw);
-  } catch { return jsonResponse({ error: "invalid_request" }, 400); }
+    body = await readJsonBody(request, 8192);
+  } catch (error) {
+    return jsonResponse({ error: "invalid_request" }, error instanceof RequestBodyTooLargeError ? 413 : 400);
+  }
   const sessionId = typeof body?.sessionId === "string" ? body.sessionId : "";
   const d = body?.details;
   if (!/^cs_(?:test|live)_[A-Za-z0-9]+$/.test(sessionId) || !d || typeof d !== "object") return jsonResponse({ error: "invalid_request" }, 400);

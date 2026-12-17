@@ -2,7 +2,7 @@
 
 I enjoy using a simple example to make a complex technical idea click almost as much as I enjoy programming. That curiosity is what led me to start jrodriguezweb, a place to share what I’m learning about artificial intelligence and technology.
 
-I’m Jesús Rodríguez, a software developer with more than fourteen years of experience and a passion for computing. I work across web development, applications and cloud computing, from the interface to the services and infrastructure behind it. You can read more about my experience in [my professional profile](https://jrodriguezweb.it/en/#about-me).
+I’m Jesús Rodríguez, a software developer with more than fourteen years of experience and a passion for computing. I work across web development, applications and cloud computing, from the interface to the services and infrastructure behind it. You can read more about my experience in [my professional profile](https://jrodriguezweb.it/en/about/).
 
 I’d been wanting to start this project for a while. Now I’d like you to be part of it, with clear explanations and room for questions.
 

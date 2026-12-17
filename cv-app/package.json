@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start",
+    "start": "npx wrangler dev --config wrangler.jsonc",
     "lint": "next lint",
     "prebuild": "npm run sync:youtube",
     "sync:youtube": "node scripts/sync-youtube.mjs",

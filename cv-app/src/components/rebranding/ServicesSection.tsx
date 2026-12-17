@@ -146,7 +146,7 @@ export default function ServicesSection({ locale }: { locale: Locale }) {
         if (!active) return;
         if (result.status === "complete" && result.paymentStatus === "paid") {
           setCheckoutStatus("success");
-          if (serviceOffers.some((offer) => offer.id === serviceId) || serviceId === "stripe-test-product") {
+          if (serviceOffers.some((offer) => offer.id === serviceId)) {
             setReturnedService(serviceId);
             setReturnedSessionId(sessionId);
           }
@@ -170,8 +170,6 @@ export default function ServicesSection({ locale }: { locale: Locale }) {
     maximumFractionDigits: 0,
     useGrouping: true,
   });
-  const showStripeTestProduct = process.env.NEXT_PUBLIC_ENABLE_STRIPE_TEST_PRODUCT === "true";
-
   return (
     <section className="wrap services-section" id={sectionId(locale, "services")} aria-labelledby="services-title">
       <header className="services-heading">
@@ -233,21 +231,6 @@ export default function ServicesSection({ locale }: { locale: Locale }) {
             </li>
           );
         })}
-        {showStripeTestProduct && (
-          <li className="service-card stripe-test-card">
-            <div className="service-card-copy">
-              <h3>{locale === "es" ? "Producto de prueba Stripe" : "Stripe test product"}</h3>
-              <p>{locale === "es" ? "Comprueba el proceso de pago en modo de prueba." : "Try the checkout flow in test mode."}</p>
-              <div className="service-card-footer">
-                <p className="service-price"><strong>1 €</strong></p>
-                <ServicePurchase locale={locale} service="stripe-test-product" title={locale === "es" ? "Producto de prueba Stripe" : "Stripe test product"} currency="EUR" amount={1}
-                  checkoutSuccess={returnedService === "stripe-test-product"} checkoutSessionId={returnedSessionId ?? undefined}
-                  invoiceCopy={{ prompt: m.invoiceRequest, submit: m.invoiceSubmit, sending: m.invoiceSending, sent: m.invoiceSent, link: m.invoiceDownloadLink, error: m.invoiceError }} />
-              </div>
-            </div>
-            <div className="service-art stripe-test-art" aria-hidden="true"><span>TEST</span><strong>€1</strong></div>
-          </li>
-        )}
       </ul>
     </section>
   );

@@ -1,4 +1,5 @@
 import type {Locale} from "@/app/i18n-config";
+import Image from "next/image";
 import Icon from "./Icon";
 import {getMessages} from "./messages";
 import {socialLinks} from "./social-links";
@@ -15,7 +16,7 @@ export default function SiteFooter({locale}: {locale: Locale}) {
     <>
       <footer className="wrap site-footer">
         <div className="footer-brand">
-          <img src="/rebranding/favicon.png" alt="" width="40" height="40"/>
+          <Image src="/rebranding/favicon-brand.webp" alt="" width={40} height={40}/>
           <div><strong>jrodriguezweb.it</strong><br/>{m.footerTagline}</div>
         </div>
         <div className="socials footer-socials">

@@ -6,11 +6,12 @@ import { getMessages } from "./messages";
 import PostShare from "./PostShare";
 import { socialLinks } from "./social-links";
 
-export default function PostArticle({ locale, title, description, published, canonicalUrl, markdown }: {
+export default function PostArticle({ locale, title, description, published, image, canonicalUrl, markdown }: {
   locale: Locale;
   title: string;
   description: string;
   published: string;
+  image: string;
   canonicalUrl: string;
   markdown: string;
 }) {
@@ -24,6 +25,7 @@ export default function PostArticle({ locale, title, description, published, can
     "@type": "BlogPosting",
     headline: title,
     description,
+    image: new URL(image, "https://jrodriguezweb.it").href,
     inLanguage: locale,
     url: canonicalUrl,
     datePublished: published,
@@ -43,7 +45,28 @@ export default function PostArticle({ locale, title, description, published, can
         <h1>{title}</h1>
         <p>{author} · <time dateTime={published}>{publishedLabel}</time></p>
       </header>
-      <div className="blog-body"><Markdown skipHtml>{body}</Markdown></div>
+      <div className="blog-body">
+        <Markdown
+          skipHtml
+          components={{
+            a: ({ href, title: linkTitle, children }) => {
+              const external = href?.startsWith("https://") || href?.startsWith("http://");
+              return (
+                <a
+                  href={href}
+                  title={linkTitle}
+                  target={external ? "_blank" : undefined}
+                  rel={external ? "noopener noreferrer" : undefined}
+                >
+                  {children}
+                </a>
+              );
+            },
+          }}
+        >
+          {body}
+        </Markdown>
+      </div>
       <PostShare locale={locale} canonicalUrl={canonicalUrl} title={title} copyDestinations={copyDestinations} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{
         __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),

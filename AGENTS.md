@@ -55,3 +55,12 @@ El archivo `-descripcion.txt` debe contener cinco secciones independientes, iden
 - Elegir la extensión según el propósito editorial. No imponer un mínimo de palabras por SEO ni convertir la longitud acordada para una entrega en una regla universal.
 - El TXT SEO debe incluir título, metadescripción, slug propuesto, frase clave principal, términos secundarios, extracto, enlaces relevantes y fuentes cuando sean necesarias.
 - Entregar ambos archivos como borradores listos para publicar, con enlaces directos a cada uno. Su preparación no implica publicación ni despliegue automáticos.
+
+### Miniatura social obligatoria para cada post
+
+- Cada post publicado debe tener una miniatura propia y relacionada directamente con su tema; no reutilizar el banner general del sitio como imagen social del artículo.
+- Guardar la imagen en `cv-app/public/rebranding/blog/` con un nombre descriptivo basado en el tema o slug del post, y declarar su ruta pública en el campo obligatorio `image` de `cv-app/src/data/blog.ts`.
+- Las traducciones del mismo artículo pueden compartir la miniatura; cada artículo distinto debe tener su propia imagen.
+- Usar esa imagen en los metadatos Open Graph (`og:image`) y Twitter (`twitter:image`), y en la propiedad `image` del JSON-LD `BlogPosting`.
+- Preparar la imagen en formato apaisado cercano a 1,91:1 y con al menos 1200 × 630 píxeles para que las vistas previas sociales tengan buena resolución.
+- Antes de publicar el post, comprobar que la ruta de la imagen existe y que los metadatos de ambas traducciones apuntan a la miniatura correcta.

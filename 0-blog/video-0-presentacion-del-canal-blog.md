@@ -2,7 +2,7 @@
 
 Hay algo que disfruto casi tanto como programar: conseguir que una idea tecnológica compleja se entienda con un ejemplo sencillo. De esa curiosidad nace jrodriguezweb, un espacio para compartir lo que voy aprendiendo sobre inteligencia artificial y tecnología.
 
-Soy Jesús Rodríguez, desarrollador de software con más de catorce años de experiencia y un apasionado de la computación. Trabajo con desarrollo web, aplicaciones y cloud, desde la interfaz hasta los servicios y la infraestructura que la sostienen. Puedes conocer ese recorrido en [mi perfil profesional](https://jrodriguezweb.it/es/#sobre-mi).
+Soy Jesús Rodríguez, desarrollador de software con más de catorce años de experiencia y un apasionado de la computación. Trabajo con desarrollo web, aplicaciones y cloud, desde la interfaz hasta los servicios y la infraestructura que la sostienen. Puedes conocer ese recorrido en [mi perfil profesional](/es/sobre-mi/).
 
 Llevaba tiempo queriendo arrancar este proyecto. Ahora quiero hacerlo contigo, con explicaciones claras y espacio para preguntar.
 

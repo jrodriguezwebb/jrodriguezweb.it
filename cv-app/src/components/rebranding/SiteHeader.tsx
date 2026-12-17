@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import type { Locale } from "@/app/i18n-config";
@@ -103,7 +104,7 @@ export default function SiteHeader({ locale }: { locale: Locale }) {
     <header className="site-header">
       <div className="wrap header-inner">
         <a className="brand" href={`/${locale}/${sectionHash(locale, "home")}`} aria-label={`jrodriguezweb.it, ${m.home}`}>
-          <img src="/rebranding/favicon.png" alt="" width="65" height="65" />
+          <Image src="/rebranding/favicon-brand.webp" alt="" width={65} height={65} />
           <span className="brand-name">jrodriguezweb<span>.it</span></span>
         </a>
         <button className="menu-toggle" ref={button} aria-controls="main-nav" aria-expanded={open}

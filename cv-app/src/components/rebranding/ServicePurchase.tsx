@@ -7,7 +7,7 @@ import Icon from "./Icon";
 import Modal from "./Modal";
 import isoCountryCodes from "../../data/iso-countries.json";
 
-type Service = "landing-pages" | "ai-chatbots" | "stripe-test-product";
+type Service = "landing-pages" | "ai-chatbots";
 type InvoiceCopy = { prompt: string; submit: string; sending: string; sent: string; link: string; error: string };
 type CheckoutFormConfirmEvent = { source: string; [key: string]: unknown };
 type CheckoutForm = {
@@ -65,8 +65,6 @@ const copy = {
       "Procesamiento de hasta 5 documentos empresariales para su base de conocimiento.",
       "Derivación de consultas a tu email o a un enlace de pago.",
     ],
-    testTitle: "Producto de prueba Stripe",
-    testItems: ["Pago de 1 € en modo de prueba para comprobar el flujo de Stripe. No se realizará un cargo real."],
     custom: "Si tu idea requiere más de lo incluido, consúltanos y te prepararemos un presupuesto a medida.",
     pay: "Pagar ahora",
     singlePayment: (price: string) => `Pago único de ${price}`,
@@ -98,8 +96,6 @@ const copy = {
       "Processing of up to 5 business documents for its knowledge base.",
       "Route enquiries to your email or a payment link.",
     ],
-    testTitle: "Stripe test product",
-    testItems: ["€1 payment in Stripe test mode to check the checkout flow. No real charge will be made."],
     custom: "If your idea needs more than what’s included, get in touch for a tailored quote.",
     pay: "Pay now",
     singlePayment: (price: string) => `One-time payment of ${price}`,
@@ -158,14 +154,13 @@ export default function ServicePurchase({
   const countryInput = useRef<HTMLInputElement>(null);
   const id = useId();
   const m = copy[locale];
-  const isTestProduct = service === "stripe-test-product";
   const isLanding = service === "landing-pages";
-  const heading = isTestProduct ? m.testTitle : isLanding ? m.landingTitle : m.chatbotTitle;
-  const items = isTestProduct ? m.testItems : isLanding ? m.landingItems : m.chatbotItems;
+  const heading = isLanding ? m.landingTitle : m.chatbotTitle;
+  const items = isLanding ? m.landingItems : m.chatbotItems;
   const contactParam = locale === "es" ? "asunto" : "subject";
   const formattedAmount = new Intl.NumberFormat(locale === "es" ? "es-ES" : "en-IE", {
     style: "currency",
-    currency: isTestProduct ? "EUR" : currency,
+    currency,
     maximumFractionDigits: 0,
   }).format(amount);
   const countryNames = new Intl.DisplayNames([locale], { type: "region" });
@@ -361,7 +356,7 @@ export default function ServicePurchase({
           <p className="dialog-status">{heading}</p>
           <h2 id={`service-dialog-title-${id}`}>{title}</h2>
           <p className="service-dialog-price">{m.singlePayment(formattedAmount)}</p>
-          <ul>{items.map((item) => <li key={item}>{item}</li>)}</ul>
+          {items.length > 0 && <ul>{items.map((item) => <li key={item}>{item}</li>)}</ul>}
           {status === "success" && <p className="checkout-notice" role="status">{m.checkoutSuccess}</p>}
           {status === "success" && invoiceCopy && checkoutSessionId && (
             <section className="invoice-request">
@@ -399,13 +394,13 @@ export default function ServicePurchase({
               {invoiceStatus === "error" && <p className="checkout-error" role="alert">{invoiceCopy.error}</p>}
             </section>
           )}
-          {!isTestProduct && status !== "success" && <p className="dialog-note">{m.custom}</p>}
+          {status !== "success" && <p className="dialog-note">{m.custom}</p>}
           <div className="service-dialog-actions">
             {status !== "ready" && status !== "success" && <button className="button button-primary" type="button" onClick={startCheckout}
               disabled={status === "loading" || !publishableKey || !stripeLoaded}>
               {status === "loading" ? m.loading : m.pay} <Icon name="arrow" />
             </button>}
-            {!isTestProduct && status !== "success" && (
+            {status !== "success" && (
               <a className="service-link" href={`/${locale}/contact/?${contactParam}=${encodeURIComponent(title)}`}>
                 {m.quote}
               </a>

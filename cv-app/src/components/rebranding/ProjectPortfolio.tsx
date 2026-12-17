@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import type { Locale } from "@/app/i18n-config";
 
@@ -56,10 +57,10 @@ const copy = {
 
 function ProjectVisual({ project, locale }: { project: Project; locale: Locale }) {
   if (project.image && project.id !== "vibe") {
-    return <div className={`project-visual visual-screenshot visual-${project.id}`}><img src={project.image} alt={locale === "es" ? `Captura de ${project.name}` : `${project.name} screenshot`} loading="lazy" /></div>;
+    return <div className={`project-visual visual-screenshot visual-${project.id}`}><Image src={project.image} alt={locale === "es" ? `Captura de ${project.name}` : `${project.name} screenshot`} fill sizes="(max-width: 760px) 100vw, (max-width: 1100px) 50vw, 33vw" /></div>;
   }
   if (project.image) {
-    return <div className="project-visual visual-vibe"><img src={project.image} alt={locale === "es" ? "Pantalla original de recuperación de Vibe" : "Original Vibe recovery screen"} /></div>;
+    return <div className="project-visual visual-vibe"><Image src={project.image} alt={locale === "es" ? "Pantalla original de recuperación de Vibe" : "Original Vibe recovery screen"} width={368} height={763} /></div>;
   }
   return (
     <div className="project-visual visual-albaranes" aria-hidden="true">

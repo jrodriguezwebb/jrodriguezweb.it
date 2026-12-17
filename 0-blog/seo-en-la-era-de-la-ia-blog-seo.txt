@@ -1,0 +1,28 @@
+TÍTULO SEO
+SEO en la era de la inteligencia artificial: destacar en un mar de contenido
+
+METADESCRIPCIÓN
+La IA generativa facilita publicar a gran escala. Descubre cómo un SEO útil y contenido original ayudan a destacar en buscadores y redes.
+
+SLUG PROPUESTO
+seo-en-la-era-de-la-ia
+
+FRASE CLAVE PRINCIPAL
+SEO en la era de la inteligencia artificial
+
+TÉRMINOS SECUNDARIOS
+SEO en la era de la IA, SEO para buscadores con inteligencia artificial, contenido útil y original, contenido generado con IA, estrategia SEO, visibilidad en redes sociales, abuso de contenido a gran escala
+
+EXTRACTO
+La IA generativa ha llenado la web de publicaciones posibles. En este artículo explico cómo un SEO bien planteado ayuda a que el contenido útil, original y pensado para personas encuentre a su audiencia.
+
+ENLACES RELEVANTES
+Guía de Google para las funciones de IA en Search
+https://developers.google.com/search/docs/fundamentals/ai-optimization-guide
+
+Crear contenido útil, fiable y pensado para las personas
+https://developers.google.com/search/docs/fundamentals/creating-helpful-content
+
+FUENTES
+Políticas de spam de Google Search
+https://developers.google.com/search/docs/essentials/spam-policies

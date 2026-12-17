@@ -34,7 +34,7 @@ export function localizedAlternates(locale: Locale, suffix = ""): Metadata["alte
 const graphLocale = { es: "es_ES", en: "en_GB" } as const;
 
 export function pageMetadata({
-  locale, title, description, path, article, languages,
+  locale, title, description, path, article, languages, image,
 }: {
   locale: Locale;
   title: string;
@@ -42,12 +42,15 @@ export function pageMetadata({
   path: string;
   article?: { published: string; languages: Partial<Record<Locale, string>> };
   languages?: Partial<Record<Locale, string>>;
+  image?: string;
 }): Metadata {
   const url = `/${locale}/${path}`;
   const otherLocale = locale === "es" ? "en" : "es";
+  const socialImage = image ?? "/rebranding/banner-linkedin.png";
   return {
     title,
     description,
+    authors: [{ name: "Jesús Rodríguez", url: authorUrl(locale) }],
     alternates: article
       ? { canonical: url, languages: article.languages }
       : languages
@@ -59,7 +62,7 @@ export function pageMetadata({
       url,
       siteName: "jrodriguezweb.it",
       locale: graphLocale[locale],
-      images: ["/rebranding/banner-linkedin.png"],
+      images: [socialImage],
       ...(article
         ? { type: "article", publishedTime: article.published, authors: [authorUrl(locale)] }
         : { type: "website" }),
@@ -69,7 +72,7 @@ export function pageMetadata({
       card: "summary_large_image",
       title,
       description,
-      images: ["/rebranding/banner-linkedin.png"],
+      images: [socialImage],
     },
   };
 }

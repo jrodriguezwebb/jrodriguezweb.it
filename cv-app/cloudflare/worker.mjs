@@ -38,9 +38,6 @@ const checkoutOffers = {
     EUR: { amount: 29_900, name: "AI chatbot" },
     USD: { amount: 32_500, name: "AI chatbot" },
   },
-  "stripe-test-product": {
-    EUR: { amount: 100, name: "Stripe test product", testOnly: true },
-  },
 };
 
 async function createStripeCheckout(request, env) {
@@ -70,10 +67,6 @@ async function createStripeCheckout(request, env) {
   if (!offer || !["es", "en"].includes(locale)) {
     return jsonResponse({ error: "invalid_offer" }, 400);
   }
-  if (offer.testOnly && !env.STRIPE_SECRET_KEY.startsWith("sk_test_")) {
-    return jsonResponse({ error: "test_checkout_requires_test_key" }, 503);
-  }
-
   const origin = new URL(request.url).origin;
   const servicesHash = locale === "es" ? "servicios" : "services";
   const form = new URLSearchParams({
@@ -96,7 +89,6 @@ async function createStripeCheckout(request, env) {
       : "One-time payment for the scope included in the starter offer.",
     "metadata[service]": service,
     "metadata[locale]": locale,
-    ...(offer.testOnly ? { "metadata[test_product]": "true" } : {}),
   });
 
   try {
@@ -225,8 +217,7 @@ async function createStripeInvoice(request, env) {
     const session = await stripe(`checkout/sessions/${sessionId}`);
     const service = session?.metadata?.service;
     const offer = checkoutOffers[service]?.[String(session?.currency || "").toUpperCase()];
-    const usesTestKey = /^(?:sk|rk)_test_/.test(env.STRIPE_SECRET_KEY);
-    if (session?.status !== "complete" || session?.payment_status !== "paid" || session?.mode !== "payment" || !offer || (offer.testOnly && !usesTestKey) || !session.payment_intent || !session.amount_total || !session.customer_details?.email) {
+    if (session?.status !== "complete" || session?.payment_status !== "paid" || session?.mode !== "payment" || !offer || !session.payment_intent || !session.amount_total || !session.customer_details?.email) {
       return jsonResponse({ error: "paid_session_required" }, 403);
     }
     const paymentIntentId = typeof session.payment_intent === "string" ? session.payment_intent : session.payment_intent.id;
@@ -337,6 +328,12 @@ async function getYouTubeContent(request) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (url.hostname === "www.jrodriguezweb.it" || (url.hostname === "jrodriguezweb.it" && url.protocol === "http:")) {
+      url.protocol = "https:";
+      url.hostname = "jrodriguezweb.it";
+      url.port = "";
+      return Response.redirect(url.toString(), 301);
+    }
     if (url.pathname === "/api/youtube-videos") {
       if (request.method !== "GET") {
         return new Response("Method not allowed", {

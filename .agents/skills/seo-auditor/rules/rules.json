@@ -1,0 +1,2043 @@
+{
+  "schema_version": "1.0.0",
+  "categories": [
+    "technical_seo",
+    "on_page",
+    "performance",
+    "structured_data",
+    "content",
+    "eeat",
+    "geo_aeo",
+    "local",
+    "international",
+    "video",
+    "accessibility",
+    "security",
+    "analytics",
+    "framework"
+  ],
+  "rules": [
+    {
+      "id": "TECH-001",
+      "category": "technical_seo",
+      "name": "HTTPS and host consolidation",
+      "description": "HTTPS and host consolidation. A consistent secure origin reduces duplicate entry points and protects the connection; it does not guarantee ranking.",
+      "rationale": "A consistent secure origin reduces duplicate entry points and protects the connection; it does not guarantee ranking.",
+      "severity": "HIGH",
+      "impact": "HTTPS is a documented page-experience consideration; mixed hosts can split crawl and measurement signals.",
+      "applicability": "Public production origins.",
+      "verification": "Send GET requests to the preferred URL and in-scope HTTP/HTTPS and www/non-www variants; record every response and same-site redirect hop through the final URL.",
+      "evidence": "Per-hop status, Location, final URL, all response headers with sensitive values redacted, method and timestamp.",
+      "recommendation": "Serve the preferred HTTPS host and align internal URLs, canonicals and sitemaps.",
+      "effort": "M",
+      "references": [
+        "https://developers.google.com/search/docs/essentials",
+        "https://developers.google.com/search/docs/crawling-indexing",
+        "https://developers.google.com/search/docs/appearance/page-experience"
+      ],
+      "check_type": "external",
+      "classification": "best_practice"
+    },
+    {
+      "id": "TECH-002",
+      "category": "technical_seo",
+      "name": "Important URL response status",
+      "description": "Important URL response status. Search engines use HTTP responses to determine whether a resource is available and how to process it.",
+      "rationale": "Search engines use HTTP responses to determine whether a resource is available and how to process it.",
+      "severity": "CRITICAL",
+      "impact": "A failing or misleading status can prevent retrieval or misrepresent page availability.",
+      "applicability": "Public landing pages and important assets.",
+      "verification": "Use GET for every in-scope sitemap URL and approved crawl target; record exact status, response content type/body, timestamp and redirect chain; compare with intended resource state and detect soft 404s.",
+      "evidence": "Per-URL status, response body/content type, each Location hop, final URL, method and timestamp.",
+      "recommendation": "Return a truthful 200 for live pages, 301/308 for permanent moves, or 404/410 for removed content.",
+      "effort": "S",
+      "references": [
+        "https://developers.google.com/search/docs/essentials",
+        "https://developers.google.com/search/docs/crawling-indexing"
+      ],
+      "check_type": "external",
+      "classification": "eligibility_requirement"
+    },
+    {
+      "id": "TECH-003",
+      "category": "technical_seo",
+      "name": "Robots.txt availability and syntax",
+      "description": "Robots.txt availability and syntax. Robots.txt controls crawling access and can prevent discovery of content.",
+      "rationale": "Robots.txt controls crawling access and can prevent discovery of content.",
+      "severity": "HIGH",
+      "impact": "An accidental crawl block can hide key content from crawling.",
+      "applicability": "Sites with a robots.txt file or crawler restrictions.",
+      "verification": "Fetch /robots.txt from the production origin; parse directives for named crawlers and paths.",
+      "evidence": "File body, HTTP status, parsed rules and tested URLs.",
+      "recommendation": "Remove unintended disallows; keep rules scoped to the intended crawler and path.",
+      "effort": "S",
+      "references": [
+        "https://developers.google.com/search/docs/crawling-indexing/robots/intro",
+        "https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag"
+      ],
+      "check_type": "automatic",
+      "classification": "best_practice"
+    },
+    {
+      "id": "TECH-004",
+      "category": "technical_seo",
+      "name": "Robots directives match index intent",
+      "description": "Robots directives match index intent. Indexing directives only work when the crawler can fetch the resource.",
+      "rationale": "Indexing directives only work when the crawler can fetch the resource.",
+      "severity": "CRITICAL",
+      "impact": "A leaked noindex can exclude intended public pages; a robots block can hide directives from crawlers.",
+      "applicability": "Public HTML pages and indexable documents.",
+      "verification": "Inspect rendered robots meta and X-Robots-Tag headers; verify crawler access to each directive-bearing URL.",
+      "evidence": "Response HTML/header and page's intended index policy.",
+      "recommendation": "Remove unintended noindex; allow crawling when a crawler must read the directive.",
+      "effort": "M",
+      "references": [
+        "https://developers.google.com/search/docs/crawling-indexing/robots/intro",
+        "https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag"
+      ],
+      "check_type": "hybrid",
+      "classification": "eligibility_requirement"
+    },
+    {
+      "id": "TECH-005",
+      "category": "technical_seo",
+      "name": "Canonical selection is consistent",
+      "description": "Canonical selection is consistent. Canonical annotations are hints, so consistent signals make the intended representative easier to identify.",
+      "rationale": "Canonical annotations are hints, so consistent signals make the intended representative easier to identify.",
+      "severity": "HIGH",
+      "impact": "Conflicting canonical signals can lead search engines to select an unexpected URL.",
+      "applicability": "Sites with duplicate/variant URLs or canonical annotations.",
+      "verification": "Compare canonical target, redirects, sitemap inclusion and internal link targets.",
+      "evidence": "HTML canonical, target response, sitemap membership and sample links.",
+      "recommendation": "Use one absolute preferred URL; link internally to it and align redirects and sitemap signals.",
+      "effort": "M",
+      "references": [
+        "https://developers.google.com/search/docs/crawling-indexing/canonicalization",
+        "https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls"
+      ],
+      "check_type": "hybrid",
+      "classification": "best_practice"
+    },
+    {
+      "id": "TECH-006",
+      "category": "technical_seo",
+      "name": "XML sitemap URL quality",
+      "description": "XML sitemap URL quality. Sitemaps help discovery but do not guarantee crawling, indexing or ranking.",
+      "rationale": "Sitemaps help discovery but do not guarantee crawling, indexing or ranking.",
+      "severity": "MEDIUM",
+      "impact": "Non-canonical, blocked or failing sitemap entries reduce sitemap usefulness and can mislead monitoring.",
+      "applicability": "Sites publishing XML sitemaps.",
+      "verification": "Parse sitemap indexes/files and fetch every in-scope loc URL; state explicitly when limits leave URLs unchecked.",
+      "evidence": "Sitemap URL and count plus each loc URL status, redirect chain, canonical and robots state.",
+      "recommendation": "List only intended canonical URLs that are accessible and return successful responses; remove redirects and deleted URLs.",
+      "effort": "S",
+      "references": [
+        "https://developers.google.com/search/docs/crawling-indexing/sitemaps/overview"
+      ],
+      "check_type": "automatic",
+      "classification": "best_practice"
+    },
+    {
+      "id": "TECH-007",
+      "category": "technical_seo",
+      "name": "Crawlable internal links",
+      "description": "Crawlable internal links. Crawlable links help search engines discover destinations and understand site structure.",
+      "rationale": "Crawlable links help search engines discover destinations and understand site structure.",
+      "severity": "HIGH",
+      "impact": "Important pages linked only through scripts or non-link controls may be harder to discover.",
+      "applicability": "Public navigation and links to important pages.",
+      "verification": "Inspect anchors for href destinations in source and rendered DOM; follow key paths.",
+      "evidence": "Source/DOM snippets and destination status.",
+      "recommendation": "Use ordinary anchor elements with valid href targets for crawlable navigation.",
+      "effort": "M",
+      "references": [
+        "https://developers.google.com/search/docs/crawling-indexing/links-crawlable"
+      ],
+      "check_type": "hybrid",
+      "classification": "best_practice"
+    },
+    {
+      "id": "TECH-008",
+      "category": "technical_seo",
+      "name": "Orphan pages and navigation depth",
+      "description": "Orphan pages and navigation depth. Internal paths expose pages to both crawlers and visitors; a sitemap alone is not a substitute for useful navigation.",
+      "rationale": "Internal paths expose pages to both crawlers and visitors; a sitemap alone is not a substitute for useful navigation.",
+      "severity": "MEDIUM",
+      "impact": "Important URLs without internal paths may receive weak discovery and poor user navigation.",
+      "applicability": "Sites with inventories, sitemaps or route manifests.",
+      "verification": "Compare a crawlable site crawl with the declared URL inventory; measure shortest click depth.",
+      "evidence": "Orphan URL set, source inventory and depth report.",
+      "recommendation": "Add contextual links or adjust information architecture for pages that matter to users.",
+      "effort": "M",
+      "references": [
+        "https://developers.google.com/search/docs/crawling-indexing/links-crawlable"
+      ],
+      "check_type": "external",
+      "classification": "best_practice"
+    },
+    {
+      "id": "TECH-009",
+      "category": "technical_seo",
+      "name": "Broken links and redirect chains",
+      "description": "Broken links and redirect chains. Consistent destinations improve navigation and reduce avoidable requests.",
+      "rationale": "Consistent destinations improve navigation and reduce avoidable requests.",
+      "severity": "MEDIUM",
+      "impact": "Broken destinations waste user journeys; long redirect paths add latency and obscure the preferred destination.",
+      "applicability": "Public pages with internal or external links.",
+      "verification": "Crawl links and inspect redirect hops and final status.",
+      "evidence": "Source URL, anchor, hop chain and final response.",
+      "recommendation": "Fix the destination or update the link to the final working URL; keep necessary redirects short.",
+      "effort": "M",
+      "references": [
+        "https://developers.google.com/search/docs/essentials",
+        "https://developers.google.com/search/docs/crawling-indexing"
+      ],
+      "check_type": "automatic",
+      "classification": "best_practice"
+    },
+    {
+      "id": "TECH-010",
+      "category": "technical_seo",
+      "name": "Duplicate and parameter URL control",
+      "description": "Duplicate and parameter URL control. Duplicate content is not automatically a spam violation, but repeated URL variants can impair crawl efficiency and measurement.",
+      "rationale": "Duplicate content is not automatically a spam violation, but repeated URL variants can impair crawl efficiency and measurement.",
+      "severity": "MEDIUM",
+      "impact": "Unbounded duplicates can consume crawl resources and complicate canonical selection.",
+      "applicability": "Faceted catalogs, query-parameter pages, print pages or tracking URLs.",
+      "verification": "Cluster similar URL responses and inspect parameter paths, canonical targets and index state.",
+      "evidence": "Sample duplicate clusters, query pattern, canonical and selected URL.",
+      "recommendation": "Keep valuable distinct pages crawlable; consolidate or control non-distinct variants deliberately.",
+      "effort": "L",
+      "references": [
+        "https://developers.google.com/search/docs/crawling-indexing/canonicalization",
+        "https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls"
+      ],
+      "check_type": "hybrid",
+      "classification": "best_practice"
+    },
+    {
+      "id": "TECH-011",
+      "category": "technical_seo",
+      "name": "JavaScript-rendered content availability",
+      "description": "JavaScript-rendered content availability. Google processes JavaScript but rendering can have operational limits and delayed processing.",
+      "rationale": "Google processes JavaScript but rendering can have operational limits and delayed processing.",
+      "severity": "HIGH",
+      "impact": "Critical text, metadata or links absent after rendering may not be understood or indexed as intended.",
+      "applicability": "Client-rendered or hydrated pages.",
+      "verification": "Compare initial HTTP HTML with rendered DOM and inspect crawler rendering where possible.",
+      "evidence": "HTML snapshot, rendered DOM, console/network errors and route.",
+      "recommendation": "Make critical content, links and metadata reliably available; resolve render-blocking errors.",
+      "effort": "L",
+      "references": [
+        "https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics"
+      ],
+      "check_type": "hybrid",
+      "classification": "best_practice"
+    },
+    {
+      "id": "TECH-012",
+      "category": "technical_seo",
+      "name": "Mobile and responsive content parity",
+      "description": "Mobile and responsive content parity. Mobile usability and content availability are part of reliable crawling and user experience.",
+      "rationale": "Mobile usability and content availability are part of reliable crawling and user experience.",
+      "severity": "HIGH",
+      "impact": "Missing primary content or metadata in the mobile version can affect indexing and user access.",
+      "applicability": "Responsive sites and sites with device-specific templates.",
+      "verification": "Compare mobile and desktop rendered content, links, robots metadata and structured data.",
+      "evidence": "Device snapshots and URL inspection evidence.",
+      "recommendation": "Keep essential content and signals available in the version users and crawlers receive.",
+      "effort": "M",
+      "references": [
+        "https://developers.google.com/search/docs/essentials",
+        "https://developers.google.com/search/docs/fundamentals/seo-starter-guide"
+      ],
+      "check_type": "hybrid",
+      "classification": "best_practice"
+    },
+    {
+      "id": "TECH-013",
+      "category": "technical_seo",
+      "name": "Crawl budget evidence threshold",
+      "description": "Crawl budget evidence threshold. Google says crawl-budget guidance is mainly relevant to very large or rapidly changing sites.",
+      "rationale": "Google says crawl-budget guidance is mainly relevant to very large or rapidly changing sites.",
+      "severity": "LOW",
+      "impact": "Premature crawl-budget work can waste effort on small sites without a demonstrated crawl constraint.",
+      "applicability": "Very large or frequently updated sites with server-log or Search Console evidence.",
+      "verification": "Review verified crawler logs, inventory size, crawl stats and URL duplication before asserting a budget issue.",
+      "evidence": "Crawl stats, log sample, URL scale and affected pages.",
+      "recommendation": "Prioritize only when evidence shows important URLs are not being crawled efficiently.",
+      "effort": "M",
+      "references": [
+        "https://search.google.com/search-console/about",
+        "https://support.google.com/webmasters/answer/7440203"
+      ],
+      "check_type": "manual",
+      "classification": "best_practice"
+    },
+    {
+      "id": "TECH-014",
+      "category": "technical_seo",
+      "name": "Pagination and sequence discovery",
+      "description": "Pagination and sequence discovery. Crawlable links allow discovery of content beyond the first page.",
+      "rationale": "Crawlable links allow discovery of content beyond the first page.",
+      "severity": "MEDIUM",
+      "impact": "Pages in a series may be undiscovered if users and crawlers cannot follow sequence links.",
+      "applicability": "Paginated lists and multi-page content.",
+      "verification": "Inspect href navigation, page canonical/index policy and next/previous access across the sequence.",
+      "evidence": "Sample page series, links and response statuses.",
+      "recommendation": "Provide useful crawlable links between sequence pages; do not rely on obsolete rel next/prev as a Google signal.",
+      "effort": "M",
+      "references": [
+        "https://developers.google.com/search/docs/crawling-indexing/links-crawlable"
+      ],
+      "check_type": "hybrid",
+      "classification": "best_practice"
+    },
+    {
+      "id": "TECH-015",
+      "category": "technical_seo",
+      "name": "Deleted and moved URL handling",
+      "description": "Deleted and moved URL handling. Search engines rely on correct responses and updated URL signals to refresh or remove results.",
+      "rationale": "Search engines rely on correct responses and updated URL signals to refresh or remove results.",
+      "severity": "HIGH",
+      "impact": "Stale internal links and sitemaps can keep obsolete URLs in circulation.",
+      "applicability": "Sites with migrations, content removals or URL changes.",
+      "verification": "Compare old/new URL inventory; inspect redirects, 404/410 pages and updated sitemap state.",
+      "evidence": "Old URL, new target, response chain and sitemap record.",
+      "recommendation": "Redirect only when a relevant replacement exists; otherwise return a truthful 404/410 and update references.",
+      "effort": "M",
+      "references": [
+        "https://www.bing.com/webmasters/help/webmaster-guidelines-30fba23a"
+      ],
+      "check_type": "hybrid",
+      "classification": "best_practice"
+    },
+    {
+      "id": "ONPAGE-001",
+      "category": "on_page",
+      "name": "Unique descriptive title element",
+      "description": "Unique descriptive title element. Search engines may rewrite title links, but clear titles help users and search engines understand a page.",
+      "rationale": "Search engines may rewrite title links, but clear titles help users and search engines understand a page.",
+      "severity": "MEDIUM",
+      "impact": "A distinct title helps identify page purpose and can inform search title links.",
+      "applicability": "Indexable HTML pages.",
+      "verification": "Extract title elements across page templates and compare for empty, duplicate or generic values.",
+      "evidence": "Page URL and exact title output.",
+      "recommendation": "Write accurate page-specific titles; do not target a universal character count.",
+      "effort": "S",
+      "references": [
+        "https://developers.google.com/search/docs/appearance/snippet",
+        "https://developers.google.com/search/docs/appearance/title-link"
+      ],
+      "check_type": "automatic",
+      "classification": "best_practice"
+    },
+    {
+      "id": "ONPAGE-002",
+      "category": "on_page",
+      "name": "Meta description usefulness",
+      "description": "Meta description usefulness. Google primarily generates snippets from page content and sometimes uses the meta description.",
+      "rationale": "Google primarily generates snippets from page content and sometimes uses the meta description.",
+      "severity": "LOW",
+      "impact": "A relevant description can help users understand a result when a search engine chooses it as a snippet.",
+      "applicability": "Pages where a concise summary is useful.",
+      "verification": "Extract meta description and manually compare it with visible page content and unique page intent.",
+      "evidence": "Description text, page content and duplicate report.",
+      "recommendation": "Write a concise, accurate summary; do not promise it will appear or enforce a fixed length.",
+      "effort": "S",
+      "references": [
+        "https://developers.google.com/search/docs/appearance/snippet",
+        "https://developers.google.com/search/docs/appearance/title-link"
+      ],
+      "check_type": "hybrid",
+      "classification": "best_practice"
+    },
+    {
+      "id": "ONPAGE-003",
+      "category": "on_page",
+      "name": "Main heading and page topic clarity",
+      "description": "Main heading and page topic clarity. Prominent, descriptive language helps people understand the page.",
+      "rationale": "Prominent, descriptive language helps people understand the page.",
+      "severity": "MEDIUM",
+      "impact": "A clear main heading helps readers orient and supports coherent page presentation.",
+      "applicability": "Public content and landing pages.",
+      "verification": "Review heading text and main content for topic alignment.",
+      "evidence": "Heading outline and rendered main content.",
+      "recommendation": "Use a descriptive heading that matches the actual page; avoid keyword repetition.",
+      "effort": "S",
+      "references": [
+        "https://developers.google.com/search/docs/essentials",
+        "https://developers.google.com/search/docs/fundamentals/seo-starter-guide"
+      ],
+      "check_type": "manual",
+      "classification": "best_practice"
+    },
+    {
+      "id": "ONPAGE-004",
+      "category": "on_page",
+      "name": "Heading hierarchy for navigation",
+      "description": "Heading hierarchy for navigation. Heading structure supports comprehension; there is no universal SEO-required heading count.",
+      "rationale": "Heading structure supports comprehension; there is no universal SEO-required heading count.",
+      "severity": "LOW",
+      "impact": "A coherent outline helps people scan and assistive technology users navigate content.",
+      "applicability": "Long-form and structured content pages.",
+      "verification": "Inspect heading order and whether headings label meaningful sections.",
+      "evidence": "Rendered heading outline and manual review notes.",
+      "recommendation": "Organize headings by content relationships; do not enforce an arbitrary H1 count.",
+      "effort": "S",
+      "references": [
+        "https://developers.google.com/search/docs/essentials",
+        "https://developers.google.com/search/docs/fundamentals/seo-starter-guide"
+      ],
+      "check_type": "hybrid",
+      "classification": "best_practice"
+    },
+    {
+      "id": "ONPAGE-005",
+      "category": "on_page",
+      "name": "Search intent and terminology fit",
+      "description": "Search intent and terminology fit. Google recommends using words people use to look for the content, without implying a density formula.",
+      "rationale": "Google recommends using words people use to look for the content, without implying a density formula.",
+      "severity": "MEDIUM",
+      "impact": "Natural terminology aligned with user needs can improve relevance and clarity.",
+      "applicability": "Pages targeted to known search or discovery tasks.",
+      "verification": "Review available query/result evidence against page purpose and wording.",
+      "evidence": "Search queries, result examples, page content and stated assumptions.",
+      "recommendation": "Use accurate terms naturally in prominent locations; remove keyword stuffing.",
+      "effort": "M",
+      "references": [
+        "https://developers.google.com/search/docs/essentials",
+        "https://developers.google.com/search/docs/fundamentals/seo-starter-guide"
+      ],
+      "check_type": "manual",
+      "classification": "best_practice"
+    },
+    {
+      "id": "ONPAGE-006",
+      "category": "on_page",
+      "name": "Informative image alternatives",
+      "description": "Informative image alternatives. Alt text improves accessibility and helps search engines understand images.",
+      "rationale": "Alt text improves accessibility and helps search engines understand images.",
+      "severity": "MEDIUM",
+      "impact": "Text alternatives convey image meaning when images cannot be seen and help interpret image content.",
+      "applicability": "Pages with informative images.",
+      "verification": "Review alt text against the image purpose and surrounding copy; confirm decorative images use empty alt where appropriate.",
+      "evidence": "Image URL, alt value, visual context and reviewer note.",
+      "recommendation": "Describe purpose or information concisely; avoid redundant or keyword-stuffed alt text.",
+      "effort": "S",
+      "references": [
+        "https://developers.google.com/search/docs/appearance/google-images"
+      ],
+      "check_type": "hybrid",
+      "classification": "best_practice"
+    },
+    {
+      "id": "ONPAGE-007",
+      "category": "on_page",
+      "name": "Descriptive internal anchor text",
+      "description": "Descriptive internal anchor text. Google uses link text to understand pages users may reach through links.",
+      "rationale": "Google uses link text to understand pages users may reach through links.",
+      "severity": "MEDIUM",
+      "impact": "Clear link labels help people and crawlers understand destination context.",
+      "applicability": "Pages with internal links.",
+      "verification": "Extract anchors and inspect generic, empty or mismatched labels.",
+      "evidence": "Source URL, anchor text and destination.",
+      "recommendation": "Use concise descriptive labels that accurately represent destination content.",
+      "effort": "S",
+      "references": [
+        "https://developers.google.com/search/docs/crawling-indexing/links-crawlable"
+      ],
+      "check_type": "hybrid",
+      "classification": "best_practice"
+    },
+    {
+      "id": "ONPAGE-008",
+      "category": "on_page",
+      "name": "Breadcrumb usability and markup",
+      "description": "Breadcrumb usability and markup. Breadcrumb structured data can make a page eligible for a supported result display.",
+      "rationale": "Breadcrumb structured data can make a page eligible for a supported result display.",
+      "severity": "LOW",
+      "impact": "Breadcrumbs can clarify hierarchy and may support a Google breadcrumb feature when valid.",
+      "applicability": "Hierarchical pages where breadcrumbs aid navigation.",
+      "verification": "Compare visible breadcrumb path with URL/site hierarchy and BreadcrumbList JSON-LD if present.",
+      "evidence": "Breadcrumb UI, link targets and structured data validation.",
+      "recommendation": "Keep visible and marked-up paths consistent; implement only where meaningful.",
+      "effort": "S",
+      "references": [
+        "https://developers.google.com/search/docs/appearance/structured-data/search-gallery"
+      ],
+      "check_type": "hybrid",
+      "classification": "eligibility_requirement"
+    },
+    {
+      "id": "ONPAGE-009",
+      "category": "on_page",
+      "name": "Document language declaration",
+      "description": "Document language declaration. Language declarations support assistive technologies and interoperable interpretation.",
+      "rationale": "Language declarations support assistive technologies and interoperable interpretation.",
+      "severity": "LOW",
+      "impact": "Correct language metadata supports browsers, assistive technology and language processing.",
+      "applicability": "HTML documents and multilingual pages.",
+      "verification": "Inspect html lang and sample content-language consistency.",
+      "evidence": "Rendered `<html lang>` value and text sample.",
+      "recommendation": "Set a valid BCP 47 language tag and declare meaningful language changes where needed.",
+      "effort": "XS",
+      "references": [
+        "https://www.w3.org/TR/WCAG22/",
+        "https://www.w3.org/WAI/WCAG22/quickref/"
+      ],
+      "check_type": "automatic",
+      "classification": "best_practice"
+    },
+    {
+      "id": "ONPAGE-010",
+      "category": "on_page",
+      "name": "Social preview metadata",
+      "description": "Social preview metadata. Social metadata affects platform previews, not Google snippet or ranking guarantees.",
+      "rationale": "Social metadata affects platform previews, not Google snippet or ranking guarantees.",
+      "severity": "LOW",
+      "impact": "Open Graph and X Card fields can shape link previews on social platforms.",
+      "applicability": "Pages commonly shared externally.",
+      "verification": "Extract og:title, og:description, og:image and X card tags; verify image URL response.",
+      "evidence": "Meta tags and image URL status/dimensions.",
+      "recommendation": "Use accurate page-specific preview text and accessible, representative images.",
+      "effort": "S",
+      "references": [
+        "https://ogp.me/"
+      ],
+      "check_type": "automatic",
+      "classification": "best_practice"
+    },
+    {
+      "id": "PERF-001",
+      "category": "performance",
+      "name": "Field LCP threshold",
+      "description": "Field LCP threshold. LCP ≤2.5 seconds at p75 is the documented good threshold; passing does not guarantee rank.",
+      "rationale": "LCP ≤2.5 seconds at p75 is the documented good threshold; passing does not guarantee rank.",
+      "severity": "MEDIUM",
+      "impact": "Slow loading experience may affect users; Core Web Vitals are used by Google's ranking systems among broader page-experience signals.",
+      "applicability": "Pages with field data or sufficient visits.",
+      "verification": "Inspect CrUX/Search Console field data at p75 by mobile/desktop for LCP.",
+      "evidence": "Source, date range, device segment and p75 LCP.",
+      "recommendation": "Investigate the LCP element and its resource priority; confirm with field data after release.",
+      "effort": "L",
+      "references": [
+        "https://web.dev/articles/lcp"
+      ],
+      "check_type": "external",
+      "classification": "ranking_factor"
+    },
+    {
+      "id": "PERF-002",
+      "category": "performance",
+      "name": "Field INP threshold",
+      "description": "Field INP threshold. INP ≤200ms at p75 is the documented good threshold; lab checks alone cannot prove field status.",
+      "rationale": "INP ≤200ms at p75 is the documented good threshold; lab checks alone cannot prove field status.",
+      "severity": "MEDIUM",
+      "impact": "Slow responsiveness can make interactions frustrating; INP is a Core Web Vital used in page experience.",
+      "applicability": "Interactive pages with field data.",
+      "verification": "Inspect field INP at p75 by device; use interaction diagnostics to locate long tasks.",
+      "evidence": "Source, date range, device segment, INP and interaction evidence.",
+      "recommendation": "Reduce blocking work and validate representative interactions; remeasure field data.",
+      "effort": "L",
+      "references": [
+        "https://web.dev/articles/inp"
+      ],
+      "check_type": "external",
+      "classification": "ranking_factor"
+    },
+    {
+      "id": "PERF-003",
+      "category": "performance",
+      "name": "Field CLS threshold",
+      "description": "Field CLS threshold. CLS ≤0.1 at p75 is the documented good threshold, not a rank guarantee.",
+      "rationale": "CLS ≤0.1 at p75 is the documented good threshold, not a rank guarantee.",
+      "severity": "MEDIUM",
+      "impact": "Unexpected movement can disrupt reading and interaction; CLS is a Core Web Vital.",
+      "applicability": "Pages with field data or visual instability.",
+      "verification": "Inspect field CLS at p75 by device and identify layout-shift sources.",
+      "evidence": "Source, date range, device segment, p75 CLS and shift evidence.",
+      "recommendation": "Reserve media/ad space and stabilize dynamic content, then remeasure.",
+      "effort": "M",
+      "references": [
+        "https://web.dev/articles/cls"
+      ],
+      "check_type": "external",
+      "classification": "ranking_factor"
+    },
+    {
+      "id": "PERF-004",
+      "category": "performance",
+      "name": "Lab and field data clearly separated",
+      "description": "Lab and field data clearly separated. Lab tools diagnose controlled scenarios; field data describes real visits.",
+      "rationale": "Lab tools diagnose controlled scenarios; field data describes real visits.",
+      "severity": "HIGH",
+      "impact": "Conflating a lab run with real-user CWV can lead to incorrect claims and decisions.",
+      "applicability": "Any report using Lighthouse, PSI, CrUX or Search Console metrics.",
+      "verification": "Label each metric's source, conditions, device and time window.",
+      "evidence": "Lighthouse report or CrUX/Search Console data and report labels.",
+      "recommendation": "Report lab diagnostics and field user metrics in separate sections.",
+      "effort": "XS",
+      "references": [
+        "https://pagespeed.web.dev/",
+        "https://developer.chrome.com/docs/crux"
+      ],
+      "check_type": "manual",
+      "classification": "best_practice"
+    },
+    {
+      "id": "PERF-005",
+      "category": "performance",
+      "name": "LCP image discovery and priority",
+      "description": "LCP image discovery and priority. LCP depends on resource discovery, loading and presentation phases.",
+      "rationale": "LCP depends on resource discovery, loading and presentation phases.",
+      "severity": "MEDIUM",
+      "impact": "Late discovery or low priority of the LCP resource can delay visible content.",
+      "applicability": "Pages whose LCP element is an image or background image.",
+      "verification": "Inspect waterfall, preload/fetch priority and rendered LCP element in lab diagnostics.",
+      "evidence": "Waterfall, LCP element URL and request timing.",
+      "recommendation": "Make the resource discoverable early and prioritize only the actual LCP candidate.",
+      "effort": "M",
+      "references": [
+        "https://web.dev/articles/lcp"
+      ],
+      "check_type": "hybrid",
+      "classification": "best_practice"
+    },
+    {
+      "id": "PERF-006",
+      "category": "performance",
+      "name": "Image payload sizing and delivery",
+      "description": "Image payload sizing and delivery. Efficient image delivery improves user experience and supports discoverable image content.",
+      "rationale": "Efficient image delivery improves user experience and supports discoverable image content.",
+      "severity": "MEDIUM",
+      "impact": "Oversized or poorly encoded images add transfer work and can delay rendering.",
+      "applicability": "Pages with large image payloads.",
+      "verification": "Inspect image dimensions, formats, compression and responsive source selection.",
+      "evidence": "Image URL, transfer bytes, intrinsic/display dimensions and device.",
+      "recommendation": "Serve appropriately sized, compressed responsive images with quality suitable for the asset.",
+      "effort": "M",
+      "references": [
+        "https://developers.google.com/search/docs/appearance/google-images"
+      ],
+      "check_type": "hybrid",
+      "classification": "best_practice"
+    },
+    {
+      "id": "PERF-007",
+      "category": "performance",
+      "name": "Font loading and layout stability",
+      "description": "Font loading and layout stability. Font loading strategy affects rendering and visual stability.",
+      "rationale": "Font loading strategy affects rendering and visual stability.",
+      "severity": "LOW",
+      "impact": "Font swaps or blocking font requests can delay text rendering or cause movement.",
+      "applicability": "Pages loading custom fonts.",
+      "verification": "Inspect font request waterfall, FOIT/FOUT and layout shift in lab/browser traces.",
+      "evidence": "Font requests, CSS, trace and resulting shift.",
+      "recommendation": "Subset/serve required font files, cache appropriately and reserve compatible metrics when needed.",
+      "effort": "M",
+      "references": [
+        "https://pagespeed.web.dev/",
+        "https://developer.chrome.com/docs/crux"
+      ],
+      "check_type": "hybrid",
+      "classification": "best_practice"
+    },
+    {
+      "id": "PERF-008",
+      "category": "performance",
+      "name": "Render-blocking resource impact",
+      "description": "Render-blocking resource impact. Critical rendering path diagnosis can identify concrete sources of delay.",
+      "rationale": "Critical rendering path diagnosis can identify concrete sources of delay.",
+      "severity": "MEDIUM",
+      "impact": "Blocking CSS or JavaScript can delay initial rendering on constrained devices.",
+      "applicability": "Pages with significant render delay in lab diagnostics.",
+      "verification": "Use a waterfall and performance trace to identify blocking requests and unused work.",
+      "evidence": "Lab trace, request timing and dependency chain.",
+      "recommendation": "Inline only necessary critical styles and defer/split non-critical work based on evidence.",
+      "effort": "L",
+      "references": [
+        "https://pagespeed.web.dev/",
+        "https://developer.chrome.com/docs/crux"
+      ],
+      "check_type": "hybrid",
+      "classification": "best_practice"
+    },
+    {
+      "id": "PERF-009",
+      "category": "performance",
+      "name": "Third-party script cost",
+      "description": "Third-party script cost. Third-party dependencies can affect page performance and user experience.",
+      "rationale": "Third-party dependencies can affect page performance and user experience.",
+      "severity": "MEDIUM",
+      "impact": "Third-party scripts can add network requests and main-thread work outside site control.",
+      "applicability": "Pages using analytics, ads, embeds or widgets.",
+      "verification": "Compare traces with scripts enabled and inspect long tasks and transfer costs.",
+      "evidence": "Script origins, transfer sizes, long tasks and consent behavior.",
+      "recommendation": "Remove unused tags, load when needed, or reduce scope after owner review.",
+      "effort": "M",
+      "references": [
+        "https://pagespeed.web.dev/",
+        "https://developer.chrome.com/docs/crux"
+      ],
+      "check_type": "hybrid",
+      "classification": "best_practice"
+    },
+    {
+      "id": "PERF-010",
+      "category": "performance",
+      "name": "Cache and compression behavior",
+      "description": "Cache and compression behavior. Caching and compression reduce avoidable transfer work when configured safely.",
+      "rationale": "Caching and compression reduce avoidable transfer work when configured safely.",
+      "severity": "LOW",
+      "impact": "Inefficient caching or transfer encoding can increase repeat-load and transfer costs.",
+      "applicability": "Public static assets and cacheable pages.",
+      "verification": "Inspect cache-control, content-encoding and repeat navigation network requests.",
+      "evidence": "Response headers and transfer sizes.",
+      "recommendation": "Configure safe long-lived caching for fingerprinted assets and suitable compression at the edge/server.",
+      "effort": "M",
+      "references": [
+        "https://pagespeed.web.dev/",
+        "https://developer.chrome.com/docs/crux"
+      ],
+      "check_type": "external",
+      "classification": "best_practice"
+    },
+    {
+      "id": "SCHEMA-001",
+      "category": "structured_data",
+      "name": "JSON-LD syntax and parseability",
+      "description": "JSON-LD syntax and parseability. A syntactically valid block is a prerequisite to interpret its structured data.",
+      "rationale": "A syntactically valid block is a prerequisite to interpret its structured data.",
+      "severity": "MEDIUM",
+      "impact": "Malformed data is not reliably consumed by validators or search systems.",
+      "applicability": "Pages containing JSON-LD.",
+      "verification": "Parse every JSON-LD block and validate output in relevant tools.",
+      "evidence": "Script block, parser errors and validation result.",
+      "recommendation": "Fix syntax and encoding; rerun generic and feature-specific validators.",
+      "effort": "S",
+      "references": [
+        "https://schema.org/docs/developers.html",
+        "https://developers.google.com/search/docs/appearance/structured-data/sd-policies"
+      ],
+      "check_type": "automatic",
+      "classification": "eligibility_requirement"
+    },
+    {
+      "id": "SCHEMA-002",
+      "category": "structured_data",
+      "name": "Schema.org type/property validity",
+      "description": "Schema.org type/property validity. Schema.org defines vocabulary validity separately from search-engine feature use.",
+      "rationale": "Schema.org defines vocabulary validity separately from search-engine feature use.",
+      "severity": "LOW",
+      "impact": "Invalid vocabulary terms reduce interoperability and semantic clarity.",
+      "applicability": "Pages using Schema.org markup.",
+      "verification": "Validate types and properties using Schema Markup Validator or vocabulary definitions.",
+      "evidence": "Type/property path and validator output.",
+      "recommendation": "Use current Schema.org terms with correct value types and domain/range context.",
+      "effort": "S",
+      "references": [
+        "https://schema.org/docs/developers.html",
+        "https://developers.google.com/search/docs/appearance/structured-data/sd-policies"
+      ],
+      "check_type": "automatic",
+      "classification": "best_practice"
+    },
+    {
+      "id": "SCHEMA-003",
+      "category": "structured_data",
+      "name": "Markup matches visible content",
+      "description": "Markup matches visible content. Google policies require markup to represent visible, accurate page content.",
+      "rationale": "Google policies require markup to represent visible, accurate page content.",
+      "severity": "HIGH",
+      "impact": "Misleading or hidden structured data can lose rich-result eligibility or trigger a manual action.",
+      "applicability": "All pages with structured data.",
+      "verification": "Compare every material property against visible text, media and page purpose.",
+      "evidence": "Markup field, matching UI/content location and discrepancy.",
+      "recommendation": "Remove inaccurate or hidden claims; keep values current and representative.",
+      "effort": "M",
+      "references": [
+        "https://schema.org/docs/developers.html",
+        "https://developers.google.com/search/docs/appearance/structured-data/sd-policies"
+      ],
+      "check_type": "hybrid",
+      "classification": "eligibility_requirement"
+    },
+    {
+      "id": "SCHEMA-004",
+      "category": "structured_data",
+      "name": "Current Google feature eligibility",
+      "description": "Current Google feature eligibility. Google supports a specific subset for search features and can change feature availability.",
+      "rationale": "Google supports a specific subset for search features and can change feature availability.",
+      "severity": "MEDIUM",
+      "impact": "A Schema.org type that Google does not use for a supported feature may not create a rich result.",
+      "applicability": "Any markup intended for Google result enhancement.",
+      "verification": "Check the current Search Gallery and feature documentation for type, properties and page eligibility.",
+      "evidence": "Type, feature docs version/date and test result.",
+      "recommendation": "Use only documented feature requirements; describe other markup as semantic data only.",
+      "effort": "S",
+      "references": [
+        "https://developers.google.com/search/docs/appearance/structured-data/search-gallery"
+      ],
+      "check_type": "external",
+      "classification": "eligibility_requirement"
+    },
+    {
+      "id": "SCHEMA-005",
+      "category": "structured_data",
+      "name": "Organization and Person entity identity",
+      "description": "Organization and Person entity identity. Entity descriptions are useful semantics; they are not a ranking shortcut.",
+      "rationale": "Entity descriptions are useful semantics; they are not a ranking shortcut.",
+      "severity": "LOW",
+      "impact": "Accurate organization/author data can clarify entity identity across pages.",
+      "applicability": "Sites with identifiable organizations, people or publishers.",
+      "verification": "Inspect fields, stable URL/@id and links against first-party identity information.",
+      "evidence": "JSON-LD entity and matching about/contact/author page.",
+      "recommendation": "Provide only accurate identity properties; do not assume organization markup grants a rich result.",
+      "effort": "M",
+      "references": [
+        "https://developers.google.com/search/docs/appearance/structured-data/organization"
+      ],
+      "check_type": "hybrid",
+      "classification": "best_practice"
+    },
+    {
+      "id": "SCHEMA-006",
+      "category": "structured_data",
+      "name": "Article and BlogPosting fields",
+      "description": "Article and BlogPosting fields. Article markup has feature-specific guidelines and must match page content.",
+      "rationale": "Article markup has feature-specific guidelines and must match page content.",
+      "severity": "MEDIUM",
+      "impact": "Incorrect article properties may produce inconsistent publisher/date context or fail supported use cases.",
+      "applicability": "News, editorial and blog article pages.",
+      "verification": "Compare headline, image, dates and author properties to the visible byline and actual publication record.",
+      "evidence": "JSON-LD values and visible article fields.",
+      "recommendation": "Align markup with the article; preserve truthful dates and authorship.",
+      "effort": "S",
+      "references": [
+        "https://developers.google.com/search/docs/appearance/structured-data/article"
+      ],
+      "check_type": "hybrid",
+      "classification": "eligibility_requirement"
+    },
+    {
+      "id": "SCHEMA-007",
+      "category": "structured_data",
+      "name": "Product and Offer accuracy",
+      "description": "Product and Offer accuracy. Product features require accurate, current details and may use page/feed data.",
+      "rationale": "Product features require accurate, current details and may use page/feed data.",
+      "severity": "HIGH",
+      "impact": "Stale price, availability or offer data can mislead users and undermine merchant-result eligibility.",
+      "applicability": "Ecommerce product and offer pages.",
+      "verification": "Compare price, currency, availability, identifiers and variants across page, feed and markup.",
+      "evidence": "Page display, product feed and structured-data values.",
+      "recommendation": "Sync current values, identify variants and remove offers no longer available.",
+      "effort": "M",
+      "references": [
+        "https://developers.google.com/search/docs/appearance/structured-data/product"
+      ],
+      "check_type": "hybrid",
+      "classification": "eligibility_requirement"
+    },
+    {
+      "id": "SCHEMA-008",
+      "category": "structured_data",
+      "name": "LocalBusiness data accuracy",
+      "description": "LocalBusiness data accuracy. Google requires eligible, accurate LocalBusiness data and feature-specific properties.",
+      "rationale": "Google requires eligible, accurate LocalBusiness data and feature-specific properties.",
+      "severity": "HIGH",
+      "impact": "Inaccurate location or business details can misrepresent a real entity and affect local feature eligibility.",
+      "applicability": "Eligible businesses with a real customer location or service-area profile.",
+      "verification": "Compare name/address/contact/hours to visible page and verified business details.",
+      "evidence": "JSON-LD, location page and first-party business profile.",
+      "recommendation": "Mark up only authentic locations; use specific subtypes and current required fields.",
+      "effort": "M",
+      "references": [
+        "https://developers.google.com/search/docs/appearance/structured-data/local-business"
+      ],
+      "check_type": "hybrid",
+      "classification": "eligibility_requirement"
+    },
+    {
+      "id": "SCHEMA-009",
+      "category": "structured_data",
+      "name": "FAQPage and HowTo feature assumptions",
+      "description": "FAQPage and HowTo feature assumptions. Google restricts FAQ rich results and removed HowTo rich results; Schema.org semantics remain separate.",
+      "rationale": "Google restricts FAQ rich results and removed HowTo rich results; Schema.org semantics remain separate.",
+      "severity": "INFO",
+      "impact": "Outdated recommendations can misallocate work or promise a feature that is no longer generally shown.",
+      "applicability": "Sites using FAQPage or legacy HowTo markup.",
+      "verification": "Check current Google Search Gallery and FAQ policy; identify actual target audience/eligibility.",
+      "evidence": "Markup type, current feature policy and report claim.",
+      "recommendation": "Do not pitch FAQ markup for general rich-result gains; remove obsolete HowTo feature claims.",
+      "effort": "XS",
+      "references": [
+        "https://developers.google.com/search/blog/2023/08/howto-faq-changes"
+      ],
+      "check_type": "manual",
+      "classification": "best_practice"
+    },
+    {
+      "id": "SCHEMA-010",
+      "category": "structured_data",
+      "name": "Rich result validation and indexed URL review",
+      "description": "Rich result validation and indexed URL review. Valid markup only creates eligibility; display is not guaranteed.",
+      "rationale": "Valid markup only creates eligibility; display is not guaranteed.",
+      "severity": "MEDIUM",
+      "impact": "Local validation does not establish that Google can fetch, index or display the page.",
+      "applicability": "Pages targeting a supported rich-result feature.",
+      "verification": "Run Rich Results Test and, where access permits, inspect indexed URL and Search Console enhancement report.",
+      "evidence": "Test URL, result, URL Inspection evidence and date.",
+      "recommendation": "Document syntax/policy issues separately from indexing and actual result appearance.",
+      "effort": "S",
+      "references": [
+        "https://developers.google.com/search/docs/appearance/structured-data/search-gallery"
+      ],
+      "check_type": "hybrid",
+      "classification": "eligibility_requirement"
+    },
+    {
+      "id": "CONTENT-001",
+      "category": "content",
+      "name": "Page satisfies a clear user purpose",
+      "description": "Page satisfies a clear user purpose. Google's guidance prioritizes helpful, reliable content created for people.",
+      "rationale": "Google's guidance prioritizes helpful, reliable content created for people.",
+      "severity": "HIGH",
+      "impact": "A page that does not meet its visitor's need offers weak value and may be unhelpful.",
+      "applicability": "Public editorial, commercial and service pages.",
+      "verification": "Review the audience/task, page body and available query/result evidence manually.",
+      "evidence": "Page content, query evidence and evaluator notes.",
+      "recommendation": "Clarify page purpose and improve the material users need to complete the task.",
+      "effort": "M",
+      "references": [
+        "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
+      ],
+      "check_type": "manual",
+      "classification": "best_practice"
+    },
+    {
+      "id": "CONTENT-002",
+      "category": "content",
+      "name": "Original contribution beyond source material",
+      "description": "Original contribution beyond source material. Scaled or scraped content without added value can be abusive; no minimum word count is specified.",
+      "rationale": "Scaled or scraped content without added value can be abusive; no minimum word count is specified.",
+      "severity": "HIGH",
+      "impact": "Copying or lightly rewriting sources adds little value and can violate spam policies.",
+      "applicability": "Pages derived from third-party material, feeds or other pages.",
+      "verification": "Compare material claims and structure with cited sources; identify original reporting, analysis or tools.",
+      "evidence": "Source URLs, text comparison and unique contribution evidence.",
+      "recommendation": "Add original analysis or remove pages without independent user value.",
+      "effort": "M",
+      "references": [
+        "https://developers.google.com/search/docs/essentials/spam-policies"
+      ],
+      "check_type": "manual",
+      "classification": "best_practice"
+    },
+    {
+      "id": "CONTENT-003",
+      "category": "content",
+      "name": "Accurate claims and citations",
+      "description": "Accurate claims and citations. Reliability and accuracy matter; audits must distinguish evidence from hypothesis.",
+      "rationale": "Reliability and accuracy matter; audits must distinguish evidence from hypothesis.",
+      "severity": "HIGH",
+      "impact": "Unverified claims can mislead users, especially in high-impact topics.",
+      "applicability": "Informational content with factual, health, financial, legal or safety claims.",
+      "verification": "Check key claims against primary/current sources and qualified review where relevant.",
+      "evidence": "Claim list, cited source, access date and reviewer qualification.",
+      "recommendation": "Correct or qualify unsupported claims and add relevant authoritative citations.",
+      "effort": "M",
+      "references": [
+        "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
+      ],
+      "check_type": "manual",
+      "classification": "best_practice"
+    },
+    {
+      "id": "CONTENT-004",
+      "category": "content",
+      "name": "Search intent overlap and cannibalization review",
+      "description": "Search intent overlap and cannibalization review. Search data can reveal overlap but does not by itself prove a ranking cause.",
+      "rationale": "Search data can reveal overlap but does not by itself prove a ranking cause.",
+      "severity": "MEDIUM",
+      "impact": "Pages serving the same task may confuse users and cause an unclear content architecture.",
+      "applicability": "Sites with multiple related URLs and query data.",
+      "verification": "Cluster queries/pages by user task; compare intent before recommending consolidation.",
+      "evidence": "GSC queries, landing URLs, page purposes and comparison window.",
+      "recommendation": "Merge, differentiate or interlink based on distinct user needs; do not consolidate by keyword overlap alone.",
+      "effort": "L",
+      "references": [
+        "https://support.google.com/webmasters/answer/7576553",
+        "https://support.google.com/analytics/answer/10737381"
+      ],
+      "check_type": "manual",
+      "classification": "best_practice"
+    },
+    {
+      "id": "CONTENT-005",
+      "category": "content",
+      "name": "Useful internal topic relationships",
+      "description": "Useful internal topic relationships. Topic clusters are an optional information architecture pattern, not a mandatory ranking mechanism.",
+      "rationale": "Topic clusters are an optional information architecture pattern, not a mandatory ranking mechanism.",
+      "severity": "LOW",
+      "impact": "Helpful relationships improve navigation between related tasks.",
+      "applicability": "Multi-page editorial or service sites.",
+      "verification": "Review whether contextual links connect hub and supporting pages naturally.",
+      "evidence": "Link graph sample and user journey.",
+      "recommendation": "Create hubs and links only where they help users navigate related content.",
+      "effort": "M",
+      "references": [
+        "https://developers.google.com/search/docs/crawling-indexing/links-crawlable"
+      ],
+      "check_type": "manual",
+      "classification": "best_practice"
+    },
+    {
+      "id": "CONTENT-006",
+      "category": "content",
+      "name": "Meaningful editorial updates",
+      "description": "Meaningful editorial updates. Accurate information matters; artificial date changes do not demonstrate freshness.",
+      "rationale": "Accurate information matters; artificial date changes do not demonstrate freshness.",
+      "severity": "MEDIUM",
+      "impact": "Stale or misleading dates can reduce reader trust and give inaccurate freshness cues.",
+      "applicability": "Pages containing time-sensitive information or visible update dates.",
+      "verification": "Compare claims, source dates and modified timestamps against actual editorial changes.",
+      "evidence": "Displayed date, metadata and change history.",
+      "recommendation": "Update substantive content and dates truthfully; avoid changing dates without material revisions.",
+      "effort": "S",
+      "references": [
+        "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
+      ],
+      "check_type": "hybrid",
+      "classification": "best_practice"
+    },
+    {
+      "id": "CONTENT-007",
+      "category": "content",
+      "name": "Responsible AI-assisted publication",
+      "description": "Responsible AI-assisted publication. Policy focus is on value and manipulative use, not the mere use of an AI tool.",
+      "rationale": "Policy focus is on value and manipulative use, not the mere use of an AI tool.",
+      "severity": "HIGH",
+      "impact": "Unreviewed scaled output may publish inaccurate, repetitive or low-value pages.",
+      "applicability": "Pages created with automation or generative AI at scale.",
+      "verification": "Sample for factual review, originality, editorial ownership, added value and spam-policy risk.",
+      "evidence": "Workflow description, review record and sample pages.",
+      "recommendation": "Add human subject review and usefulness controls; remove manipulative scaled output.",
+      "effort": "M",
+      "references": [
+        "https://developers.google.com/search/docs/essentials/spam-policies"
+      ],
+      "check_type": "manual",
+      "classification": "best_practice"
+    },
+    {
+      "id": "CONTENT-008",
+      "category": "content",
+      "name": "No unsupported length or density target",
+      "description": "No unsupported length or density target. Official guidance does not establish a universal minimum length or keyword-density threshold.",
+      "rationale": "Official guidance does not establish a universal minimum length or keyword-density threshold.",
+      "severity": "INFO",
+      "impact": "Arbitrary word counts and keyword density can distort content quality.",
+      "applicability": "All editorial optimization plans.",
+      "verification": "Check recommendations for fixed minimum word counts or density formulas.",
+      "evidence": "Plan text and cited basis.",
+      "recommendation": "Tie scope to user purpose, evidence and coverage rather than a universal count.",
+      "effort": "XS",
+      "references": [
+        "https://developers.google.com/search/docs/essentials",
+        "https://developers.google.com/search/docs/fundamentals/seo-starter-guide"
+      ],
+      "check_type": "manual",
+      "classification": "best_practice"
+    },
+    {
+      "id": "EEAT-001",
+      "category": "eeat",
+      "name": "Accurate and visible authorship",
+      "description": "Accurate and visible authorship. Google encourages accurate authorship where readers would expect it; E-E-A-T itself is not a specific ranking factor.",
+      "rationale": "Google encourages accurate authorship where readers would expect it; E-E-A-T itself is not a specific ranking factor.",
+      "severity": "MEDIUM",
+      "impact": "Clear authorship can help readers understand who stands behind content.",
+      "applicability": "Editorial and advisory pages where attribution is expected.",
+      "verification": "Compare byline and author profile with actual creator/reviewer identity.",
+      "evidence": "Byline, profile URL and publisher record.",
+      "recommendation": "Add truthful bylines and profiles; do not invent credentials or authors.",
+      "effort": "S",
+      "references": [
+        "https://developers.google.com/search/docs/fundamentals/creating-helpful-content",
+        "https://developers.google.com/search/docs/ranking/principles-for-ranking-results"
+      ],
+      "check_type": "manual",
+      "classification": "best_practice"
+    },
+    {
+      "id": "EEAT-002",
+      "category": "eeat",
+      "name": "Evidence of first-hand experience",
+      "description": "Evidence of first-hand experience. Experience is one quality concept, not a checklist-based ranking factor.",
+      "rationale": "Experience is one quality concept, not a checklist-based ranking factor.",
+      "severity": "MEDIUM",
+      "impact": "Demonstrable experience can make reviews and advice more useful and trustworthy.",
+      "applicability": "Reviews, case studies and experience-based claims.",
+      "verification": "Inspect method, artifacts, tests, original images and stated limitations.",
+      "evidence": "Testing evidence, method and claim-to-evidence mapping.",
+      "recommendation": "Describe genuine experience and method; remove unsupported first-hand claims.",
+      "effort": "M",
+      "references": [
+        "https://developers.google.com/search/docs/fundamentals/creating-helpful-content",
+        "https://developers.google.com/search/docs/ranking/principles-for-ranking-results"
+      ],
+      "check_type": "manual",
+      "classification": "best_practice"
+    },
+    {
+      "id": "EEAT-003",
+      "category": "eeat",
+      "name": "Expert review for high-impact topics",
+      "description": "Expert review for high-impact topics. Google notes systems give more weight to strong E-E-A-T for topics that can significantly affect people.",
+      "rationale": "Google notes systems give more weight to strong E-E-A-T for topics that can significantly affect people.",
+      "severity": "HIGH",
+      "impact": "Errors in health, finance, legal or safety material can cause significant harm.",
+      "applicability": "YMYL content and material claims.",
+      "verification": "Check reviewer qualifications, review date and alignment with authoritative consensus.",
+      "evidence": "Reviewer identity/qualification, sources and change log.",
+      "recommendation": "Obtain an appropriate qualified review and disclose the scope accurately.",
+      "effort": "M",
+      "references": [
+        "https://developers.google.com/search/docs/fundamentals/creating-helpful-content",
+        "https://developers.google.com/search/docs/ranking/principles-for-ranking-results"
+      ],
+      "check_type": "manual",
+      "classification": "best_practice"
+    },
+    {
+      "id": "EEAT-004",
+      "category": "eeat",
+      "name": "Trust and publisher transparency",
+      "description": "Trust and publisher transparency. Trust is central to Google's E-E-A-T concept and to user confidence.",
+      "rationale": "Trust is central to Google's E-E-A-T concept and to user confidence.",
+      "severity": "MEDIUM",
+      "impact": "Readers need clear information about the operator, purpose and contact route.",
+      "applicability": "Commercial publishers and sites collecting leads or payments.",
+      "verification": "Inspect about, contact, policy and transaction pages for factual consistency.",
+      "evidence": "Page URLs, company identity and contact paths.",
+      "recommendation": "Make publisher identity and purpose clear; correct contradictions.",
+      "effort": "M",
+      "references": [
+        "https://developers.google.com/search/docs/fundamentals/creating-helpful-content",
+        "https://developers.google.com/search/docs/ranking/principles-for-ranking-results"
+      ],
+      "check_type": "manual",
+      "classification": "best_practice"
+    },
+    {
+      "id": "EEAT-005",
+      "category": "eeat",
+      "name": "Source quality and attribution",
+      "description": "Source quality and attribution. Clear sourcing and factual accuracy support content reliability.",
+      "rationale": "Clear sourcing and factual accuracy support content reliability.",
+      "severity": "MEDIUM",
+      "impact": "Primary and verifiable sources let readers check material claims.",
+      "applicability": "Pages with sourced claims or research.",
+      "verification": "Follow citations and verify source supports the attributed claim and remains current.",
+      "evidence": "Claim, citation URL, supporting passage and access date.",
+      "recommendation": "Cite relevant primary sources and distinguish interpretation from source fact.",
+      "effort": "M",
+      "references": [
+        "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
+      ],
+      "check_type": "manual",
+      "classification": "best_practice"
+    },
+    {
+      "id": "EEAT-006",
+      "category": "eeat",
+      "name": "No fabricated social proof or credentials",
+      "description": "No fabricated social proof or credentials. Deceptive authorship or credentials undermine trust and can mislead users.",
+      "rationale": "Deceptive authorship or credentials undermine trust and can mislead users.",
+      "severity": "HIGH",
+      "impact": "False authorship, reviews, credentials or testing claims deceive users.",
+      "applicability": "All public-facing trust claims.",
+      "verification": "Compare claims to site evidence and first-party records; flag unverifiable identity statements.",
+      "evidence": "Claim text and supporting record or lack of evidence.",
+      "recommendation": "Remove or qualify unsupported claims; never manufacture proof.",
+      "effort": "S",
+      "references": [
+        "https://developers.google.com/search/docs/fundamentals/creating-helpful-content",
+        "https://developers.google.com/search/docs/ranking/principles-for-ranking-results"
+      ],
+      "check_type": "manual",
+      "classification": "best_practice"
+    },
+    {
+      "id": "GEO-001",
+      "category": "geo_aeo",
+      "name": "Search crawler access matches publisher intent",
+      "description": "Search crawler access matches publisher intent. OpenAI distinguishes its search crawler from training-related crawling; crawler choices are separate.",
+      "rationale": "OpenAI distinguishes its search crawler from training-related crawling; crawler choices are separate.",
+      "severity": "HIGH",
+      "impact": "Blocking a desired search crawler can remove eligibility for its search experience.",
+      "applicability": "Sites whose owners want visibility in named assistant/search products.",
+      "verification": "Inspect robots rules and provider documentation for each named user agent.",
+      "evidence": "robots.txt, provider policy and test fetch evidence.",
+      "recommendation": "Make a scoped allow/block recommendation and confirm owner intent before edits.",
+      "effort": "M",
+      "references": [
+        "https://developers.openai.com/api/docs/bots"
+      ],
+      "check_type": "hybrid",
+      "classification": "eligibility_requirement"
+    },
+    {
+      "id": "GEO-002",
+      "category": "geo_aeo",
+      "name": "Search and training bots are distinguished",
+      "description": "Search and training bots are distinguished. OpenAI documents independent robots controls for OAI-SearchBot and GPTBot.",
+      "rationale": "OpenAI documents independent robots controls for OAI-SearchBot and GPTBot.",
+      "severity": "HIGH",
+      "impact": "Combining policies for different crawler purposes can violate the publisher's intent.",
+      "applicability": "Sites auditing OpenAI or other documented crawler controls.",
+      "verification": "Compare GPTBot and OAI-SearchBot directives with the site owner's stated preferences.",
+      "evidence": "User-agent rules and owner instruction.",
+      "recommendation": "Document separate controls; do not change them without authorization.",
+      "effort": "S",
+      "references": [
+        "https://developers.openai.com/api/docs/bots"
+      ],
+      "check_type": "hybrid",
+      "classification": "best_practice"
+    },
+    {
+      "id": "GEO-003",
+      "category": "geo_aeo",
+      "name": "Assistant visibility claim has repeatable evidence",
+      "description": "Assistant visibility claim has repeatable evidence. AI answer selection is dynamic and platform-specific; no universal visibility score is published.",
+      "rationale": "AI answer selection is dynamic and platform-specific; no universal visibility score is published.",
+      "severity": "INFO",
+      "impact": "Single prompt observations cannot establish stable inclusion or causation.",
+      "applicability": "Reports claiming assistant citation, answer visibility or GEO gains.",
+      "verification": "Repeat documented prompts across dates/products and preserve response, link and methodology.",
+      "evidence": "Prompt, platform, date, locale, response snapshot and method.",
+      "recommendation": "Report observations with sample limits; avoid forecasts and guarantees.",
+      "effort": "M",
+      "references": [
+        "https://www.bing.com/webmasters/help/webmaster-guidelines-30fba23a",
+        "https://www.bing.com/webmasters/help/indexnow-0z209wby"
+      ],
+      "check_type": "manual",
+      "classification": "experimental"
+    },
+    {
+      "id": "GEO-004",
+      "category": "geo_aeo",
+      "name": "Content facts are independently understandable",
+      "description": "Content facts are independently understandable. Bing guidance emphasizes independently understandable, verifiable content for grounding.",
+      "rationale": "Bing guidance emphasizes independently understandable, verifiable content for grounding.",
+      "severity": "MEDIUM",
+      "impact": "Explicit context and source attribution can improve retrieval clarity for people and systems.",
+      "applicability": "Pages intended to answer factual questions or serve as reference material.",
+      "verification": "Check whether key definitions, entities, dates and qualifications appear on the page itself.",
+      "evidence": "Excerpt and source/context trail.",
+      "recommendation": "State essential facts clearly and cite their source; do not strip necessary caveats.",
+      "effort": "M",
+      "references": [
+        "https://www.bing.com/webmasters/help/webmaster-guidelines-30fba23a",
+        "https://www.bing.com/webmasters/help/indexnow-0z209wby"
+      ],
+      "check_type": "manual",
+      "classification": "best_practice"
+    },
+    {
+      "id": "GEO-005",
+      "category": "geo_aeo",
+      "name": "AI referral measurement limitations documented",
+      "description": "AI referral measurement limitations documented. Referral visibility depends on platform behavior, referrer retention and measurement implementation.",
+      "rationale": "Referral visibility depends on platform behavior, referrer retention and measurement implementation.",
+      "severity": "INFO",
+      "impact": "Incomplete referrers and low-volume data can make assistant attribution misleading.",
+      "applicability": "Analytics reports referencing assistant referral traffic.",
+      "verification": "Inspect referral data, server logs and attribution rules for known gaps.",
+      "evidence": "Report query, source/medium examples and sampling limitations.",
+      "recommendation": "Label observed traffic as partial and avoid equating it with all assistant usage.",
+      "effort": "S",
+      "references": [
+        "https://developers.openai.com/api/docs/bots"
+      ],
+      "check_type": "hybrid",
+      "classification": "experimental"
+    },
+    {
+      "id": "GEO-006",
+      "category": "geo_aeo",
+      "name": "llms.txt treated as optional experiment",
+      "description": "llms.txt treated as optional experiment. No major search-engine documentation establishes llms.txt as a required or proven optimization.",
+      "rationale": "No major search-engine documentation establishes llms.txt as a required or proven optimization.",
+      "severity": "INFO",
+      "impact": "Treating a community proposal as a required ranking or access mechanism can waste work.",
+      "applicability": "Sites asking about or publishing llms.txt.",
+      "verification": "Check whether reports claim official support or ranking benefits.",
+      "evidence": "File content, cited standard and stated claim.",
+      "recommendation": "Label as experimental/community proposal; do not present as crawler control, requirement or ranking factor.",
+      "effort": "XS",
+      "references": [
+        "https://llmstxt.org/"
+      ],
+      "check_type": "manual",
+      "classification": "experimental"
+    },
+    {
+      "id": "LOCAL-001",
+      "category": "local",
+      "name": "Business Profile eligibility and representation",
+      "description": "Business Profile eligibility and representation. Business Profiles must represent eligible businesses as they operate in the real world.",
+      "rationale": "Business Profiles must represent eligible businesses as they operate in the real world.",
+      "severity": "HIGH",
+      "impact": "Ineligible or inaccurate listings can mislead customers and risk profile restrictions.",
+      "applicability": "Businesses represented in Google Business Profile.",
+      "verification": "Compare profile existence and details with real-world business and current policy.",
+      "evidence": "Public profile, operating evidence and policy check.",
+      "recommendation": "Recommend a profile only for eligible real businesses and accurate location/service-area details.",
+      "effort": "M",
+      "references": [
+        "https://support.google.com/business/answer/3038177",
+        "https://support.google.com/business/answer/7091"
+      ],
+      "check_type": "manual",
+      "classification": "eligibility_requirement"
+    },
+    {
+      "id": "LOCAL-002",
+      "category": "local",
+      "name": "Name, address, phone and hours consistency",
+      "description": "Name, address, phone and hours consistency. Accurate, consistent business information helps users find and contact the business.",
+      "rationale": "Accurate, consistent business information helps users find and contact the business.",
+      "severity": "MEDIUM",
+      "impact": "Conflicting contact details can impair customer journeys and local data confidence.",
+      "applicability": "Local businesses with published contact/location details.",
+      "verification": "Compare website location pages and first-party profile against owner-provided source of truth.",
+      "evidence": "Contact fields, source of truth and mismatches.",
+      "recommendation": "Correct verified mismatches and record what requires owner confirmation.",
+      "effort": "M",
+      "references": [
+        "https://support.google.com/business/answer/3038177",
+        "https://support.google.com/business/answer/7091"
+      ],
+      "check_type": "hybrid",
+      "classification": "best_practice"
+    },
+    {
+      "id": "LOCAL-003",
+      "category": "local",
+      "name": "Location pages provide genuine local value",
+      "description": "Location pages provide genuine local value. Google spam policies address scaled pages produced primarily to manipulate search.",
+      "rationale": "Google spam policies address scaled pages produced primarily to manipulate search.",
+      "severity": "MEDIUM",
+      "impact": "Thin near-duplicate city pages offer little for local visitors and can resemble scaled content abuse.",
+      "applicability": "Multi-location or service-area websites.",
+      "verification": "Compare page content for location-specific details, service coverage, staff and user task.",
+      "evidence": "Sample page text, location evidence and duplicate comparison.",
+      "recommendation": "Keep pages only where they offer accurate, useful local information.",
+      "effort": "M",
+      "references": [
+        "https://developers.google.com/search/docs/essentials/spam-policies"
+      ],
+      "check_type": "manual",
+      "classification": "best_practice"
+    },
+    {
+      "id": "LOCAL-004",
+      "category": "local",
+      "name": "LocalBusiness markup reflects an actual location",
+      "description": "LocalBusiness markup reflects an actual location. Google requires required fields and accurate visible content for local rich-result eligibility.",
+      "rationale": "Google requires required fields and accurate visible content for local rich-result eligibility.",
+      "severity": "MEDIUM",
+      "impact": "False or stale location markup misrepresents a business and can affect rich-result eligibility.",
+      "applicability": "Sites implementing LocalBusiness JSON-LD.",
+      "verification": "Compare schema address, name, phone, URL and hours to visible page and business source.",
+      "evidence": "Markup fields, page display and business record.",
+      "recommendation": "Use correct subtype and only current verifiable properties; omit unavailable facts.",
+      "effort": "M",
+      "references": [
+        "https://developers.google.com/search/docs/appearance/structured-data/local-business"
+      ],
+      "check_type": "hybrid",
+      "classification": "eligibility_requirement"
+    },
+    {
+      "id": "LOCAL-005",
+      "category": "local",
+      "name": "Local ranking claims are non-deterministic",
+      "description": "Local ranking claims are non-deterministic. Google identifies relevance, distance and prominence but publishes no auditor-computable local ranking formula.",
+      "rationale": "Google identifies relevance, distance and prominence but publishes no auditor-computable local ranking formula.",
+      "severity": "INFO",
+      "impact": "A fixed score based on citations, reviews or keyword placement misrepresents the ranking system.",
+      "applicability": "Local SEO audits, proposals and scorecards.",
+      "verification": "Review claims about local ranking formulas and map positions against current official guidance.",
+      "evidence": "Claim and supporting source.",
+      "recommendation": "Describe relevance, distance and prominence qualitatively; avoid a deterministic ranking promise.",
+      "effort": "XS",
+      "references": [
+        "https://support.google.com/business/answer/3038177",
+        "https://support.google.com/business/answer/7091"
+      ],
+      "check_type": "manual",
+      "classification": "best_practice"
+    },
+    {
+      "id": "INTL-001",
+      "category": "international",
+      "name": "Localized content has stable locale URLs",
+      "description": "Localized content has stable locale URLs. Google recommends explicitly indicating localized alternatives.",
+      "rationale": "Google recommends explicitly indicating localized alternatives.",
+      "severity": "MEDIUM",
+      "impact": "Stable routes allow users and crawlers to reach each actual language/region version.",
+      "applicability": "Multilingual or multiregional sites.",
+      "verification": "Map locale routes and compare response, language and main content.",
+      "evidence": "URL-to-locale inventory and content sample.",
+      "recommendation": "Provide a stable, reachable URL per meaningful locale version.",
+      "effort": "M",
+      "references": [
+        "https://developers.google.com/search/docs/specialty/international/localized-versions",
+        "https://developers.google.com/search/docs/crawling-indexing/canonicalization"
+      ],
+      "check_type": "hybrid",
+      "classification": "best_practice"
+    },
+    {
+      "id": "INTL-002",
+      "category": "international",
+      "name": "Reciprocal hreflang set",
+      "description": "Reciprocal hreflang set. Google expects every language version to list itself and its alternates.",
+      "rationale": "Google expects every language version to list itself and its alternates.",
+      "severity": "HIGH",
+      "impact": "Incomplete alternate mapping can make annotations unreliable or ignored.",
+      "applicability": "Sites using hreflang in HTML, HTTP or sitemaps.",
+      "verification": "Parse a representative locale cluster and test self-links, return links and targets.",
+      "evidence": "Locale URL set and parsed hreflang graph.",
+      "recommendation": "Use valid codes, include each version and ensure reciprocal mappings.",
+      "effort": "M",
+      "references": [
+        "https://developers.google.com/search/docs/specialty/international/localized-versions",
+        "https://developers.google.com/search/docs/crawling-indexing/canonicalization"
+      ],
+      "check_type": "automatic",
+      "classification": "best_practice"
+    },
+    {
+      "id": "INTL-003",
+      "category": "international",
+      "name": "Canonical aligns with locale content",
+      "description": "Canonical aligns with locale content. Google recommends a canonical in the same language when using hreflang.",
+      "rationale": "Google recommends a canonical in the same language when using hreflang.",
+      "severity": "HIGH",
+      "impact": "Cross-locale canonical targets can suppress the localized page from canonical consideration.",
+      "applicability": "Localized pages with canonical annotations.",
+      "verification": "Compare canonical language with page language and alternate mapping.",
+      "evidence": "Rendered canonical and locale inventory.",
+      "recommendation": "Use the page's same-language canonical where available and align alternates.",
+      "effort": "M",
+      "references": [
+        "https://developers.google.com/search/docs/specialty/international/localized-versions",
+        "https://developers.google.com/search/docs/crawling-indexing/canonicalization"
+      ],
+      "check_type": "hybrid",
+      "classification": "best_practice"
+    },
+    {
+      "id": "INTL-004",
+      "category": "international",
+      "name": "Locale tags and x-default validity",
+      "description": "Locale tags and x-default validity. Google documents allowed language/region codes and x-default fallback use.",
+      "rationale": "Google documents allowed language/region codes and x-default fallback use.",
+      "severity": "LOW",
+      "impact": "Invalid language/region codes can be ignored, misdirecting regional alternatives.",
+      "applicability": "Sites with hreflang tags.",
+      "verification": "Validate language/region subtags and x-default target semantics.",
+      "evidence": "hreflang values and referenced URL responses.",
+      "recommendation": "Use supported BCP 47-like language plus region codes; reserve x-default for fallback.",
+      "effort": "S",
+      "references": [
+        "https://developers.google.com/search/docs/specialty/international/localized-versions",
+        "https://developers.google.com/search/docs/crawling-indexing/canonicalization"
+      ],
+      "check_type": "automatic",
+      "classification": "best_practice"
+    },
+    {
+      "id": "INTL-005",
+      "category": "international",
+      "name": "No forced locale access barrier",
+      "description": "No forced locale access barrier. Locale-adaptive pages may not be crawled in all locale variations.",
+      "rationale": "Locale-adaptive pages may not be crawled in all locale variations.",
+      "severity": "MEDIUM",
+      "impact": "Automatic redirects can prevent users or crawlers from accessing alternate locales.",
+      "applicability": "Sites using IP or browser-language routing.",
+      "verification": "Test routes from differing locale headers/regions if permitted; inspect visible language selector.",
+      "evidence": "Redirect chain, response and available locale links.",
+      "recommendation": "Offer stable locale switching and avoid blocking access to alternatives.",
+      "effort": "M",
+      "references": [
+        "https://developers.google.com/search/docs/specialty/international/localized-versions",
+        "https://developers.google.com/search/docs/crawling-indexing/canonicalization"
+      ],
+      "check_type": "hybrid",
+      "classification": "best_practice"
+    },
+    {
+      "id": "VIDEO-001",
+      "category": "video",
+      "name": "Video watch page identity",
+      "description": "Video watch page identity. Google recommends unique titles and descriptions for watch pages.",
+      "rationale": "Google recommends unique titles and descriptions for watch pages.",
+      "severity": "MEDIUM",
+      "impact": "A unique page summary helps users identify the video and supports search presentation.",
+      "applicability": "Sites hosting or embedding searchable videos.",
+      "verification": "Compare page title and description with the actual video's subject.",
+      "evidence": "Page metadata and video content summary.",
+      "recommendation": "Write accurate, unique title and summary for each primary watch page.",
+      "effort": "S",
+      "references": [
+        "https://developers.google.com/search/docs/appearance/structured-data/video",
+        "https://developers.google.com/search/docs/appearance/video"
+      ],
+      "check_type": "manual",
+      "classification": "best_practice"
+    },
+    {
+      "id": "VIDEO-002",
+      "category": "video",
+      "name": "Video discoverability and crawl access",
+      "description": "Video discoverability and crawl access. Video eligibility depends on discovery and indexing of page/media.",
+      "rationale": "Video eligibility depends on discovery and indexing of page/media.",
+      "severity": "HIGH",
+      "impact": "An inaccessible player, page or media resource can prevent video indexing.",
+      "applicability": "Pages where video discovery is a goal.",
+      "verification": "Inspect rendered video element/player, resource fetches, robots, status and mobile rendering.",
+      "evidence": "Player DOM, media URL, status and crawlability evidence.",
+      "recommendation": "Expose a supported, accessible player and permit access to required resources.",
+      "effort": "M",
+      "references": [
+        "https://developers.google.com/search/docs/appearance/structured-data/video",
+        "https://developers.google.com/search/docs/appearance/video"
+      ],
+      "check_type": "hybrid",
+      "classification": "eligibility_requirement"
+    },
+    {
+      "id": "VIDEO-003",
+      "category": "video",
+      "name": "Representative thumbnail accessibility",
+      "description": "Representative thumbnail accessibility. Google video features require accessible representative thumbnails.",
+      "rationale": "Google video features require accessible representative thumbnails.",
+      "severity": "MEDIUM",
+      "impact": "An inaccessible or mismatched thumbnail reduces discoverability and can undermine feature eligibility.",
+      "applicability": "Searchable video pages.",
+      "verification": "Check thumbnail response, image crawlability, stability and match with video.",
+      "evidence": "Thumbnail URL, status, image and page/video comparison.",
+      "recommendation": "Serve a stable crawlable thumbnail that represents the video.",
+      "effort": "S",
+      "references": [
+        "https://developers.google.com/search/docs/appearance/structured-data/video",
+        "https://developers.google.com/search/docs/appearance/video"
+      ],
+      "check_type": "hybrid",
+      "classification": "eligibility_requirement"
+    },
+    {
+      "id": "VIDEO-004",
+      "category": "video",
+      "name": "VideoObject accuracy and eligibility",
+      "description": "VideoObject accuracy and eligibility. Video structured data is feature-specific and must accurately describe the media.",
+      "rationale": "Video structured data is feature-specific and must accurately describe the media.",
+      "severity": "MEDIUM",
+      "impact": "Incorrect duration, upload date, thumbnail or embed fields can invalidate enhancement data.",
+      "applicability": "Pages marked up with VideoObject.",
+      "verification": "Compare each markup field with the visible embedded media and feature docs.",
+      "evidence": "JSON-LD and video asset metadata.",
+      "recommendation": "Use VideoObject only for visible, current content and meet documented required properties.",
+      "effort": "M",
+      "references": [
+        "https://developers.google.com/search/docs/appearance/structured-data/video",
+        "https://developers.google.com/search/docs/appearance/video"
+      ],
+      "check_type": "hybrid",
+      "classification": "eligibility_requirement"
+    },
+    {
+      "id": "VIDEO-005",
+      "category": "video",
+      "name": "Captions and transcript availability",
+      "description": "Captions and transcript availability. Time-based media alternatives support WCAG access and user comprehension.",
+      "rationale": "Time-based media alternatives support WCAG access and user comprehension.",
+      "severity": "MEDIUM",
+      "impact": "Text alternatives improve access to spoken information and let users consume media without audio.",
+      "applicability": "Videos with speech or meaningful audio.",
+      "verification": "Review caption completeness/synchronization and transcript accuracy.",
+      "evidence": "Caption file/player view and transcript content.",
+      "recommendation": "Provide accurate captions and an equivalent transcript where appropriate.",
+      "effort": "M",
+      "references": [
+        "https://www.w3.org/TR/WCAG22/",
+        "https://www.w3.org/WAI/WCAG22/quickref/"
+      ],
+      "check_type": "manual",
+      "classification": "best_practice"
+    },
+    {
+      "id": "VIDEO-006",
+      "category": "video",
+      "name": "Video indexing monitored separately",
+      "description": "Video indexing monitored separately. Search Console provides video-specific indexing diagnostics.",
+      "rationale": "Search Console provides video-specific indexing diagnostics.",
+      "severity": "LOW",
+      "impact": "A page can be indexed while its video is not eligible or indexed as a video result.",
+      "applicability": "Sites with video as a search acquisition channel.",
+      "verification": "Review Search Console video indexing reports and sitemap/structured-data issues.",
+      "evidence": "Report state, indexed URL and video detail.",
+      "recommendation": "Report page and video indexing separately and fix documented video errors.",
+      "effort": "S",
+      "references": [
+        "https://developers.google.com/search/docs/appearance/structured-data/video",
+        "https://developers.google.com/search/docs/appearance/video"
+      ],
+      "check_type": "external",
+      "classification": "best_practice"
+    },
+    {
+      "id": "A11Y-001",
+      "category": "accessibility",
+      "name": "Non-text content has purposeful text alternatives",
+      "description": "Non-text content has purposeful text alternatives. WCAG 1.1.1 requires text alternatives for non-text content with defined exceptions.",
+      "rationale": "WCAG 1.1.1 requires text alternatives for non-text content with defined exceptions.",
+      "severity": "HIGH",
+      "impact": "Users who cannot perceive an image need equivalent information or a decorative omission.",
+      "applicability": "All public pages containing non-text content.",
+      "verification": "Manual review plus automated missing-alt scan; assess purpose, not presence alone.",
+      "evidence": "Image purpose, alt text and reviewer conclusion.",
+      "recommendation": "Write equivalent purpose-based text for informative content and empty alt for decoration.",
+      "effort": "M",
+      "references": [
+        "https://www.w3.org/TR/WCAG22/",
+        "https://www.w3.org/WAI/WCAG22/quickref/"
+      ],
+      "check_type": "hybrid",
+      "classification": "best_practice"
+    },
+    {
+      "id": "A11Y-002",
+      "category": "accessibility",
+      "name": "Keyboard operability and visible focus",
+      "description": "Keyboard operability and visible focus. WCAG includes keyboard access and visible focus requirements.",
+      "rationale": "WCAG includes keyboard access and visible focus requirements.",
+      "severity": "HIGH",
+      "impact": "Keyboard-only users need access to navigation, controls and interaction states.",
+      "applicability": "Interactive pages and widgets.",
+      "verification": "Traverse all controls by keyboard and inspect focus visibility/order.",
+      "evidence": "Interaction path, focus sequence and failures.",
+      "recommendation": "Make all functionality keyboard-operable with visible, logical focus.",
+      "effort": "M",
+      "references": [
+        "https://www.w3.org/TR/WCAG22/",
+        "https://www.w3.org/WAI/WCAG22/quickref/"
+      ],
+      "check_type": "manual",
+      "classification": "best_practice"
+    },
+    {
+      "id": "A11Y-003",
+      "category": "accessibility",
+      "name": "Text and non-text contrast",
+      "description": "Text and non-text contrast. WCAG 2.2 defines contrast criteria; automated checks need manual context review.",
+      "rationale": "WCAG 2.2 defines contrast criteria; automated checks need manual context review.",
+      "severity": "MEDIUM",
+      "impact": "Insufficient contrast can prevent many users from reading or identifying controls.",
+      "applicability": "Text, icons and controls across themes/states.",
+      "verification": "Measure contrast against WCAG criteria and inspect focus/hover/disabled states.",
+      "evidence": "Color pairs, ratio and applicable criterion.",
+      "recommendation": "Adjust colors to meet the chosen WCAG conformance level.",
+      "effort": "S",
+      "references": [
+        "https://www.w3.org/TR/WCAG22/",
+        "https://www.w3.org/WAI/WCAG22/quickref/"
+      ],
+      "check_type": "hybrid",
+      "classification": "best_practice"
+    },
+    {
+      "id": "A11Y-004",
+      "category": "accessibility",
+      "name": "Forms and controls have accessible names",
+      "description": "Forms and controls have accessible names. Accessible names and error identification are normative WCAG concerns.",
+      "rationale": "Accessible names and error identification are normative WCAG concerns.",
+      "severity": "HIGH",
+      "impact": "Unlabeled controls make form purpose and errors difficult to understand.",
+      "applicability": "Forms, search fields and interactive controls.",
+      "verification": "Inspect label/name computation, instructions, errors and keyboard operation.",
+      "evidence": "DOM accessible name, label relation and error state.",
+      "recommendation": "Provide clear programmatic labels and associate errors/instructions.",
+      "effort": "M",
+      "references": [
+        "https://www.w3.org/TR/WCAG22/",
+        "https://www.w3.org/WAI/WCAG22/quickref/"
+      ],
+      "check_type": "hybrid",
+      "classification": "best_practice"
+    },
+    {
+      "id": "A11Y-005",
+      "category": "accessibility",
+      "name": "Responsive zoom and reflow",
+      "description": "Responsive zoom and reflow. WCAG 2.2 includes reflow requirements for standard content.",
+      "rationale": "WCAG 2.2 includes reflow requirements for standard content.",
+      "severity": "MEDIUM",
+      "impact": "Content that clips or requires two-dimensional scrolling can block mobile and magnification users.",
+      "applicability": "Responsive templates and fixed-width widgets.",
+      "verification": "Test small viewport and zoom/reflow at WCAG target size; note exempt content.",
+      "evidence": "Viewport, zoom state and overflow evidence.",
+      "recommendation": "Allow content to reflow and preserve function without unnecessary two-axis scrolling.",
+      "effort": "M",
+      "references": [
+        "https://www.w3.org/TR/WCAG22/",
+        "https://www.w3.org/WAI/WCAG22/quickref/"
+      ],
+      "check_type": "manual",
+      "classification": "best_practice"
+    },
+    {
+      "id": "A11Y-006",
+      "category": "accessibility",
+      "name": "Time-based media alternative",
+      "description": "Time-based media alternative. WCAG 2.2 includes requirements for prerecorded audio/video alternatives.",
+      "rationale": "WCAG 2.2 includes requirements for prerecorded audio/video alternatives.",
+      "severity": "MEDIUM",
+      "impact": "Captions or alternatives make audio/video information available to more users.",
+      "applicability": "Audio and video content with meaningful information.",
+      "verification": "Check synchronized captions, transcript or audio description against the applicable WCAG criterion.",
+      "evidence": "Media type, available alternatives and timing issues.",
+      "recommendation": "Provide alternatives appropriate to the content and conformance target.",
+      "effort": "M",
+      "references": [
+        "https://www.w3.org/TR/WCAG22/",
+        "https://www.w3.org/WAI/WCAG22/quickref/"
+      ],
+      "check_type": "manual",
+      "classification": "best_practice"
+    },
+    {
+      "id": "SEC-001",
+      "category": "security",
+      "name": "TLS certificate and HTTPS response",
+      "description": "TLS certificate and HTTPS response. Google includes secure serving among page-experience considerations; secure service protects users.",
+      "rationale": "Google includes secure serving among page-experience considerations; secure service protects users.",
+      "severity": "HIGH",
+      "impact": "Invalid transport security prevents safe access and conflicts with secure-serving guidance.",
+      "applicability": "Public production domain and subdomains in scope.",
+      "verification": "Check certificate chain, expiry, hostname and HTTPS response.",
+      "evidence": "TLS handshake details, certificate and URL.",
+      "recommendation": "Renew/repair the certificate and use secure HTTPS URLs.",
+      "effort": "S",
+      "references": [
+        "https://cheatsheetseries.owasp.org/cheatsheets/HTTP_Headers_Cheat_Sheet.html",
+        "https://cheatsheetseries.owasp.org/cheatsheets/Transport_Layer_Security_Cheat_Sheet.html"
+      ],
+      "check_type": "external",
+      "classification": "best_practice"
+    },
+    {
+      "id": "SEC-002",
+      "category": "security",
+      "name": "Security headers reviewed safely",
+      "description": "Security headers reviewed safely. OWASP documents browser security headers and cautions on configuration impact.",
+      "rationale": "OWASP documents browser security headers and cautions on configuration impact.",
+      "severity": "MEDIUM",
+      "impact": "Missing or misconfigured headers can increase client-side attack exposure or break the site.",
+      "applicability": "Production responses where header review is authorized.",
+      "verification": "Inspect headers and compare to application needs and current OWASP guidance.",
+      "evidence": "Response headers, affected routes and policy review.",
+      "recommendation": "Recommend header changes with app-owner review; never paste a generic policy blindly.",
+      "effort": "M",
+      "references": [
+        "https://cheatsheetseries.owasp.org/cheatsheets/HTTP_Headers_Cheat_Sheet.html",
+        "https://cheatsheetseries.owasp.org/cheatsheets/Transport_Layer_Security_Cheat_Sheet.html"
+      ],
+      "check_type": "external",
+      "classification": "best_practice"
+    },
+    {
+      "id": "SEC-003",
+      "category": "security",
+      "name": "Indexing/access controls do not expose private content",
+      "description": "Indexing/access controls do not expose private content. Robots directives only guide cooperating crawlers and do not secure a resource.",
+      "rationale": "Robots directives only guide cooperating crawlers and do not secure a resource.",
+      "severity": "CRITICAL",
+      "impact": "Robots.txt is not access control; private resources exposed on public URLs can leak information.",
+      "applicability": "Sites with staging, admin or private URL patterns.",
+      "verification": "Check public access responses and robots directives without attempting unauthorized login.",
+      "evidence": "URL, response status and access-control evidence.",
+      "recommendation": "Use authentication/server-side authorization; do not rely on robots.txt to protect data.",
+      "effort": "M",
+      "references": [
+        "https://developers.google.com/search/docs/crawling-indexing/robots/intro",
+        "https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag"
+      ],
+      "check_type": "external",
+      "classification": "best_practice"
+    },
+    {
+      "id": "SEC-004",
+      "category": "security",
+      "name": "Security warnings and compromise signals",
+      "description": "Security warnings and compromise signals. Search engine security reports identify user-safety issues requiring remediation.",
+      "rationale": "Search engine security reports identify user-safety issues requiring remediation.",
+      "severity": "CRITICAL",
+      "impact": "Compromised or malware-serving content harms users and may be restricted in search.",
+      "applicability": "Sites with alerts, unexpected page changes or Search Console access.",
+      "verification": "Review owner-authorized Search Console Security Issues, malware warnings and deployment diffs.",
+      "evidence": "Alert source, affected URLs and observed injected behavior.",
+      "recommendation": "Escalate to site security owner; remediate compromise before SEO changes.",
+      "effort": "M",
+      "references": [
+        "https://cheatsheetseries.owasp.org/cheatsheets/HTTP_Headers_Cheat_Sheet.html",
+        "https://cheatsheetseries.owasp.org/cheatsheets/Transport_Layer_Security_Cheat_Sheet.html"
+      ],
+      "check_type": "manual",
+      "classification": "best_practice"
+    },
+    {
+      "id": "SEC-005",
+      "category": "security",
+      "name": "Audit avoids intrusive or unauthorized tests",
+      "description": "Audit avoids intrusive or unauthorized tests. Security verification must be scoped; this skill does not authorize penetration testing.",
+      "rationale": "Security verification must be scoped; this skill does not authorize penetration testing.",
+      "severity": "HIGH",
+      "impact": "Unapproved scanning or credential handling can harm systems and expose private data.",
+      "applicability": "Any remote or authenticated audit.",
+      "verification": "Review scope and tool behavior before network tests; verify no secrets in output.",
+      "evidence": "Authorization scope and executed command/tool log.",
+      "recommendation": "Limit checks to authorized targets and passive methods unless explicit scope permits more.",
+      "effort": "XS",
+      "references": [
+        "https://cheatsheetseries.owasp.org/cheatsheets/HTTP_Headers_Cheat_Sheet.html",
+        "https://cheatsheetseries.owasp.org/cheatsheets/Transport_Layer_Security_Cheat_Sheet.html"
+      ],
+      "check_type": "manual",
+      "classification": "best_practice"
+    },
+    {
+      "id": "ANALYTICS-001",
+      "category": "analytics",
+      "name": "Search Console property and sitemap coverage",
+      "description": "Search Console property and sitemap coverage. Search Console supplies Google-specific indexing and performance reports.",
+      "rationale": "Search Console supplies Google-specific indexing and performance reports.",
+      "severity": "MEDIUM",
+      "impact": "Missing or incomplete verified properties reduce visibility into crawl and search diagnostics.",
+      "applicability": "Sites where owner-authorized Search Console access is available.",
+      "verification": "Review property coverage, submitted sitemaps and status reports.",
+      "evidence": "Property URL/prefix, sitemap status and access date.",
+      "recommendation": "Verify preferred protocol/host properties and submit current sitemap when authorized.",
+      "effort": "S",
+      "references": [
+        "https://search.google.com/search-console/about",
+        "https://support.google.com/webmasters/answer/7440203"
+      ],
+      "check_type": "external",
+      "classification": "best_practice"
+    },
+    {
+      "id": "ANALYTICS-002",
+      "category": "analytics",
+      "name": "Search performance baseline defined",
+      "description": "Search performance baseline defined. Search metrics are aggregated and need context for interpretation.",
+      "rationale": "Search metrics are aggregated and need context for interpretation.",
+      "severity": "MEDIUM",
+      "impact": "Uncontrolled date/device comparisons can produce misleading conclusions.",
+      "applicability": "Performance audits and optimization plans.",
+      "verification": "Record timeframe, property, device/country/query filters and comparison baseline.",
+      "evidence": "GSC/Bing export parameters and date ranges.",
+      "recommendation": "Compare like-for-like periods and document seasonality or release changes.",
+      "effort": "S",
+      "references": [
+        "https://support.google.com/webmasters/answer/7576553",
+        "https://support.google.com/analytics/answer/10737381"
+      ],
+      "check_type": "manual",
+      "classification": "best_practice"
+    },
+    {
+      "id": "ANALYTICS-003",
+      "category": "analytics",
+      "name": "GA4 key event tracking validated",
+      "description": "GA4 key event tracking validated. GA4 reports configured events; tracking correctness is a site implementation responsibility.",
+      "rationale": "GA4 reports configured events; tracking correctness is a site implementation responsibility.",
+      "severity": "MEDIUM",
+      "impact": "Unvalidated event or conversion instrumentation can misstate business outcomes.",
+      "applicability": "Sites measuring leads, sales or other conversions.",
+      "verification": "Trigger known events in an authorized test environment and inspect DebugView/reports.",
+      "evidence": "Event names, parameters, duplicate counts and test evidence.",
+      "recommendation": "Use a documented event plan, validate implementation and mark only meaningful events as key.",
+      "effort": "M",
+      "references": [
+        "https://developers.google.com/analytics/devguides/collection/ga4/events",
+        "https://support.google.com/analytics/answer/13128484"
+      ],
+      "check_type": "hybrid",
+      "classification": "best_practice"
+    },
+    {
+      "id": "ANALYTICS-004",
+      "category": "analytics",
+      "name": "Search Console and Analytics relationship understood",
+      "description": "Search Console and Analytics relationship understood. The products measure different stages and have distinct reporting scopes.",
+      "rationale": "The products measure different stages and have distinct reporting scopes.",
+      "severity": "LOW",
+      "impact": "Search query data and on-site behavior data are not interchangeable or fully joinable.",
+      "applicability": "Reports combining GSC and GA4.",
+      "verification": "Review link configuration and explain which metrics originate in each product.",
+      "evidence": "Linked property/stream and report source labels.",
+      "recommendation": "Label GSC impressions/clicks separately from GA4 sessions/events and note limitations.",
+      "effort": "S",
+      "references": [
+        "https://support.google.com/webmasters/answer/7576553",
+        "https://support.google.com/analytics/answer/10737381"
+      ],
+      "check_type": "manual",
+      "classification": "best_practice"
+    },
+    {
+      "id": "ANALYTICS-005",
+      "category": "analytics",
+      "name": "Privacy, consent and data minimization review",
+      "description": "Privacy, consent and data minimization review. Measurement design should respect applicable privacy/consent requirements, which require context-specific review.",
+      "rationale": "Measurement design should respect applicable privacy/consent requirements, which require context-specific review.",
+      "severity": "HIGH",
+      "impact": "Analytics collection can create privacy obligations and unnecessary exposure.",
+      "applicability": "Sites collecting analytics, advertising or user identifiers.",
+      "verification": "Identify tags, consent state and personally identifying fields; refer legal interpretation to responsible owner.",
+      "evidence": "Tag inventory, consent behavior and data flow.",
+      "recommendation": "Collect only necessary data and escalate jurisdiction-specific legal questions to the owner.",
+      "effort": "M",
+      "references": [
+        "https://developers.google.com/analytics/devguides/collection/ga4/events",
+        "https://support.google.com/analytics/answer/13128484"
+      ],
+      "check_type": "manual",
+      "classification": "best_practice"
+    },
+    {
+      "id": "FRAMEWORK-001",
+      "category": "framework",
+      "name": "Framework identification evidence",
+      "description": "Framework identification evidence. Framework identity should be inferred from repository evidence, not assumed from its public site.",
+      "rationale": "Framework identity should be inferred from repository evidence, not assumed from its public site.",
+      "severity": "INFO",
+      "impact": "Incorrect framework assumptions lead to invalid remediation guidance.",
+      "applicability": "Repository audits with source access.",
+      "verification": "Inspect manifests, lockfiles, route/config files and build scripts.",
+      "evidence": "Exact files/dependencies supporting identification.",
+      "recommendation": "Name evidence and confidence; report hybrid/monorepo ambiguity.",
+      "effort": "XS",
+      "references": [
+        "https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics"
+      ],
+      "check_type": "automatic",
+      "classification": "best_practice"
+    },
+    {
+      "id": "FRAMEWORK-002",
+      "category": "framework",
+      "name": "Raw HTML and rendered DOM parity",
+      "description": "Raw HTML and rendered DOM parity. Google documents rendering as part of JavaScript processing; inspect deployed output rather than framework claims.",
+      "rationale": "Google documents rendering as part of JavaScript processing; inspect deployed output rather than framework claims.",
+      "severity": "HIGH",
+      "impact": "Hydration or runtime errors can remove critical content from the user/crawler view.",
+      "applicability": "SSR, SSG, prerendered and SPA routes.",
+      "verification": "Compare HTTP response source with browser DOM across representative routes.",
+      "evidence": "Raw HTML, DOM snapshot and console/network errors.",
+      "recommendation": "Ensure essential page text, metadata and links exist reliably in rendered output.",
+      "effort": "M",
+      "references": [
+        "https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics"
+      ],
+      "check_type": "hybrid",
+      "classification": "best_practice"
+    },
+    {
+      "id": "FRAMEWORK-003",
+      "category": "framework",
+      "name": "Route metadata is unique and stable",
+      "description": "Route metadata is unique and stable. Framework metadata helpers can generate head fields but must be configured and tested per route.",
+      "rationale": "Framework metadata helpers can generate head fields but must be configured and tested per route.",
+      "severity": "HIGH",
+      "impact": "Shared or stale metadata can assign wrong title, canonical, robots or locale to routes.",
+      "applicability": "Dynamic routes and localized templates.",
+      "verification": "Build/sample routes and inspect emitted title, canonical, robots and alternate metadata.",
+      "evidence": "Route list and generated HTML head values.",
+      "recommendation": "Use route-aware metadata APIs and verify each page family after build.",
+      "effort": "M",
+      "references": [
+        "https://nextjs.org/docs/app/building-your-application/optimizing/metadata"
+      ],
+      "check_type": "hybrid",
+      "classification": "best_practice"
+    },
+    {
+      "id": "FRAMEWORK-004",
+      "category": "framework",
+      "name": "Prerender/SSR strategy fits public route needs",
+      "description": "Prerender/SSR strategy fits public route needs. Rendering modes are implementation choices; no framework mode guarantees SEO.",
+      "rationale": "Rendering modes are implementation choices; no framework mode guarantees SEO.",
+      "severity": "MEDIUM",
+      "impact": "A rendering mode that omits content or returns the wrong status can impair discovery or user access.",
+      "applicability": "Public content built by an SPA/SSR/SSG framework.",
+      "verification": "Inspect actual production response, rendered content and status for static and dynamic routes.",
+      "evidence": "Build output, HTTP response and route behavior.",
+      "recommendation": "Choose rendering based on content freshness, runtime constraints and crawler access; no migration by default.",
+      "effort": "L",
+      "references": [
+        "https://angular.dev/guide/prerendering"
+      ],
+      "check_type": "manual",
+      "classification": "best_practice"
+    },
+    {
+      "id": "FRAMEWORK-005",
+      "category": "framework",
+      "name": "Production error and not-found semantics",
+      "description": "Production error and not-found semantics. Truthful status codes communicate availability to crawlers and users.",
+      "rationale": "Truthful status codes communicate availability to crawlers and users.",
+      "severity": "HIGH",
+      "impact": "Returning 200 for removed/error pages can create soft-404 and user confusion.",
+      "applicability": "Dynamic route frameworks and CMS templates.",
+      "verification": "Request invalid, removed and unavailable routes and inspect status/body/redirect.",
+      "evidence": "Test URL, HTTP status and rendered error content.",
+      "recommendation": "Return appropriate 404/410 or relevant redirect; align sitemap and internal links.",
+      "effort": "M",
+      "references": [
+        "https://developers.google.com/search/docs/essentials",
+        "https://developers.google.com/search/docs/crawling-indexing"
+      ],
+      "check_type": "hybrid",
+      "classification": "eligibility_requirement"
+    },
+    {
+      "id": "FRAMEWORK-006",
+      "category": "framework",
+      "name": "Environment-specific indexation safety",
+      "description": "Environment-specific indexation safety. Environment-specific robots and URL configuration can directly block or expose pages.",
+      "rationale": "Environment-specific robots and URL configuration can directly block or expose pages.",
+      "severity": "CRITICAL",
+      "impact": "Staging noindex can leak to production, or staging can become publicly indexable.",
+      "applicability": "Multi-environment deployments.",
+      "verification": "Inspect production and preview robots headers/meta, canonical host and sitemap URLs.",
+      "evidence": "Deployment env, route metadata and headers.",
+      "recommendation": "Keep production indexable as intended and gate private staging via access control plus explicit noindex.",
+      "effort": "M",
+      "references": [
+        "https://developers.google.com/search/docs/crawling-indexing/robots/intro",
+        "https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag"
+      ],
+      "check_type": "hybrid",
+      "classification": "eligibility_requirement"
+    }
+  ]
+}

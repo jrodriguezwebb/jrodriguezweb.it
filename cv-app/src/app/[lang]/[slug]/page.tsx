@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import type { Locale } from "@/app/i18n-config";
@@ -203,3 +204,4 @@ export default function LegalPage({ params: { lang, slug } }: PageProps) {
     </article>
   );
 }
+

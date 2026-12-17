@@ -1,0 +1,28 @@
+SEO TITLE
+SEO in the age of artificial intelligence: standing out in a sea of content
+
+META DESCRIPTION
+Generative AI makes publishing at scale easier. Learn how useful SEO and original content help people find you in search and social channels.
+
+PROPOSED SLUG
+seo-in-the-age-of-ai
+
+PRIMARY KEY PHRASE
+SEO in the age of artificial intelligence
+
+SECONDARY TERMS
+SEO in the age of AI, SEO for AI-powered search, useful original content, AI-generated content, SEO strategy, social media visibility, scaled content abuse
+
+EXCERPT
+Generative AI has made it easier to fill the web with new posts. I explain how thoughtful SEO helps useful, original content reach the people who need it.
+
+RELEVANT LINKS
+Google’s guide to AI features in Search
+https://developers.google.com/search/docs/fundamentals/ai-optimization-guide
+
+Creating helpful, reliable, people-first content
+https://developers.google.com/search/docs/fundamentals/creating-helpful-content
+
+SOURCES
+Google Search spam policies
+https://developers.google.com/search/docs/essentials/spam-policies

@@ -27,6 +27,7 @@ export function generateMetadata({ params }: Props): Metadata {
   return pageMetadata({
     ...post,
     path: `blog/${post.slug}/`,
+    image: post.image,
     article: { published: post.published, languages },
   });
 }
@@ -41,8 +42,10 @@ export default async function BlogArticle({ params }: Props) {
       title={post.title}
       description={post.description}
       published={post.published}
+      image={post.image}
       canonicalUrl={`${siteUrl}${blogPostUrl(post)}`}
       markdown={markdown}
     />
   );
 }
+

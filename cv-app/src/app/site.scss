@@ -236,9 +236,6 @@ body{min-width:280px}.site-frame{min-height:100vh;isolation:isolate}.site-frame[
 .service-card:has(.service-dialog-trigger) .service-card-copy,
 .service-card:has(.service-dialog-trigger) .service-art { pointer-events: none; }
 .service-card dialog.service-dialog { pointer-events: auto; }
-.stripe-test-art { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 8px; background: radial-gradient(circle at center, #183d70, #08152a 72%); color: var(--ice); mask-image: linear-gradient(90deg, transparent, #000 19%); }
-.stripe-test-art span { font: 700 12px/1 var(--utility); letter-spacing: .18em; }
-.stripe-test-art strong { font: italic 900 clamp(42px, 5vw, 72px)/1 var(--display); }
 .service-dialog-actions { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; margin-top: 20px; }
 .service-dialog-actions .button { display: inline-flex; align-items: center; gap: 8px; }
 .service-dialog-actions .button .icon { width: 18px; height: 18px; }

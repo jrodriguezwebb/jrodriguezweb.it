@@ -3,6 +3,15 @@
   "name": "gentle-king-05af",
   "main": "./cloudflare/worker.mjs",
   "compatibility_date": "2026-12-13",
+  "vars": {
+    "STRIPE_INVOICING_LIVE_ENABLED": "true"
+  },
+  "routes": [
+    {
+      "pattern": "www.jrodriguezweb.it/*",
+      "zone_name": "jrodriguezweb.it"
+    }
+  ],
   "observability": {
     "enabled": true,
     "head_sampling_rate": 1,
@@ -22,11 +31,6 @@
     "directory": "./out",
     "binding": "ASSETS",
     "not_found_handling": "404-page",
-    "run_worker_first": [
-      "/api/youtube-videos",
-      "/api/stripe-checkout",
-      "/api/stripe-checkout-status",
-      "/api/stripe-invoice-request"
-    ]
+    "run_worker_first": ["/*"]
   }
 }

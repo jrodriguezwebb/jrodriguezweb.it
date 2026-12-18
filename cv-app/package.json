@@ -10,6 +10,7 @@
     "prebuild": "npm run sync:youtube",
     "sync:youtube": "node scripts/sync-youtube.mjs",
     "test:youtube": "node --test tests/youtube-feed.test.mjs",
+    "test:nimo-chat": "node --test tests/nimo-chat.test.mjs",
     "preview:cloudflare": "npm run build && npx wrangler dev --config wrangler.jsonc",
     "deploy:cloudflare": "npm run build && npx wrangler deploy --config wrangler.jsonc"
   },

@@ -31,7 +31,7 @@ npm run build
 
 La actualización suele aparecer en los visitantes activos en unos minutos. No hay un proceso programado permanente: la Worker vuelve a leer YouTube cuando llegan solicitudes después de vencer su caché local de dos minutos.
 
-La copia de interfaz cambia entre español e inglés; los títulos de vídeos se muestran tal como los publica el canal. El reproductor recibe el idioma de la página.
+La interfaz y los títulos visibles de los vídeos cambian entre español e inglés. Las traducciones de títulos se mantienen en `src/data/youtube-title-translations.json`, asociadas por ID de vídeo; al añadir una traducción nueva, agrega allí los textos `es` y `en`. Si falta una traducción, se muestra el título original del feed. El reproductor recibe el idioma de la página.
 
 ## Fallos y privacidad
 

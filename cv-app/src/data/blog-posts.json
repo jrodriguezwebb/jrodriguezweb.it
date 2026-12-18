@@ -1,5 +1,17 @@
 [
   {
+    "id": "seo-ai",
+    "locale": "es",
+    "slug": "seo-en-la-era-de-la-ia",
+    "title": "SEO en la era de la IA: qué sigue funcionando y qué dejar de perseguir",
+    "description": "SEO en la era de la IA: qué prácticas siguen funcionando, qué trucos puedes ignorar y cómo crear contenido útil y original.",
+    "excerpt": "La IA facilita publicar, pero no todos los temas necesitan otro artículo. Repaso qué fundamentos SEO siguen vigentes, qué atajos conviene ignorar y cómo decidir si una idea merece un post propio.",
+    "source": "seo-en-la-era-de-la-ia-blog.md",
+    "published": "2026-12-18",
+    "image": "/rebranding/blog/seo-en-la-era-de-la-ia.jpg",
+    "status": "published"
+  },
+  {
     "id": "0",
     "locale": "es",
     "slug": "inteligencia-artificial-aprender-ensenar-compartir",
@@ -9,6 +21,18 @@
     "source": "video-0-presentacion-del-canal-blog.md",
     "published": "2026-12-13",
     "image": "/rebranding/blog/inteligencia-artificial-aprender-ensenar-compartir.png",
+    "status": "published"
+  },
+  {
+    "id": "seo-ai",
+    "locale": "en",
+    "slug": "seo-in-the-age-of-ai",
+    "title": "SEO in the age of AI: what still works and what to stop chasing",
+    "description": "SEO in the age of AI: learn which practices still work, which shortcuts to ignore, and how to create useful, original content.",
+    "excerpt": "AI makes publishing easier, but not every topic needs another article. Here are the SEO fundamentals that still matter, the shortcuts to ignore, and a way to decide whether an idea deserves a post.",
+    "source": "seo-en-la-era-de-la-ia-blog-en.md",
+    "published": "2026-12-18",
+    "image": "/rebranding/blog/seo-en-la-era-de-la-ia.jpg",
     "status": "published"
   },
   {
@@ -24,63 +48,13 @@
     "status": "published"
   },
   {
-    "id": "1",
+    "id": "4",
     "locale": "es",
-    "slug": "que-es-inteligencia-artificial",
-    "title": "Qué es la inteligencia artificial y por qué se equivoca",
-    "description": "Aprende qué es la inteligencia artificial con dos ejemplos cotidianos y descubre cómo comprobar si un resumen generado conserva los datos importantes.",
-    "excerpt": "Tu teclado puede sugerir la siguiente palabra y un asistente puede redactar un correo entero. Estos ejemplos ayudan a entender qué hace la inteligencia artificial y por qué vale la pena comprobar sus respuestas, incluso cuando suenan convincentes.",
-    "source": "video-1-inteligencia-artificial-blog.md",
-    "status": "draft"
-  },
-  {
-    "id": "2",
-    "locale": "es",
-    "slug": "que-es-un-algoritmo",
-    "title": "Qué es un algoritmo y cómo lo usamos a diario",
-    "description": "Descubre qué es un algoritmo con una búsqueda binaria paso a paso y aprende por qué una app de mapas puede elegir la ruta más larga.",
-    "excerpt": "Buscar un número en una lista y elegir una ruta al cine son dos formas de entender qué hace un algoritmo. Un ejemplo paso a paso muestra cómo influye el orden de los datos y por qué conviene definir qué resultado esperamos.",
-    "source": "video-2-algoritmos-blog.md",
-    "status": "draft"
-  },
-  {
-    "id": "3",
-    "locale": "es",
-    "slug": "que-es-aprendizaje-automatico",
-    "title": "Qué es el aprendizaje automático y cómo se entrena un modelo",
-    "description": "Descubre qué es el aprendizaje automático con un ejemplo de gatos. Aprende cómo se entrena un modelo, cómo se evalúa y qué tipos de aprendizaje existen.",
-    "excerpt": "¿Cómo entrenarías a una máquina para distinguir a un gato de un cojín? Un ejemplo sencillo para entender cómo aprende un modelo, cómo comprobar que acierta con fotos nuevas y dónde usamos el aprendizaje automático a diario.",
-    "source": "video-3-machine-learning-blog.md",
-    "status": "draft"
-  },
-  {
-    "id": "N",
-    "locale": "es",
-    "slug": "mezcla-de-expertos-moe-ia-local",
-    "title": "Qué es la mezcla de expertos (MoE) en la IA local",
-    "description": "Descubre cómo los modelos MoE eligen expertos por token y qué cambia en el cálculo, la memoria y el disco cuando ejecutas Qwen3 en local.",
-    "excerpt": "Qwen3-30B-A3B activa una parte de sus parámetros al procesar cada token. Este ejemplo explica cómo selecciona expertos y qué conviene comprobar en tu ordenador antes de probar un modelo MoE en local.",
-    "source": "video-N-mezcla-de-expertos-blog.md",
-    "status": "draft"
-  },
-  {
-    "id": "seo-ai",
-    "locale": "es",
-    "slug": "seo-en-la-era-de-la-ia",
-    "title": "SEO en la era de la inteligencia artificial: destacar en un mar de contenido",
-    "description": "La IA generativa facilita publicar a gran escala. Descubre cómo un SEO útil y contenido original ayudan a destacar en buscadores y redes.",
-    "excerpt": "La IA generativa ha llenado la web de publicaciones posibles. En este artículo explico cómo un SEO bien planteado ayuda a que el contenido útil, original y pensado para personas encuentre a su audiencia.",
-    "source": "seo-en-la-era-de-la-ia-blog.md",
-    "status": "draft"
-  },
-  {
-    "id": "seo-ai",
-    "locale": "en",
-    "slug": "seo-in-the-age-of-ai",
-    "title": "SEO in the age of AI: standing out in a sea of content",
-    "description": "Generative AI makes publishing at scale easier. Learn how useful SEO and original content help people find you in search and social channels.",
-    "excerpt": "Generative AI has made it easier to fill the web with new posts. I explain how thoughtful SEO helps useful, original content reach the people who need it.",
-    "source": "seo-en-la-era-de-la-ia-blog-en.md",
+    "slug": "como-se-entrena-una-red-neuronal",
+    "title": "Cómo aprende una red neuronal: pesos, errores e inferencia",
+    "description": "Entiende cómo una red neuronal ajusta sus pesos durante el entrenamiento y los usa para hacer predicciones, con el caso real de Kepler-90i.",
+    "excerpt": "Una red neuronal no guarda una lista de respuestas: ajusta valores para resolver ejemplos nuevos. Así funcionan los pesos, la pérdida y la inferencia, con una historia real de exploración espacial.",
+    "source": "video-4-redes-neuronales-blog.md",
     "status": "draft"
   }
 ]

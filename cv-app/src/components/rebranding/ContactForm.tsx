@@ -7,7 +7,7 @@ import { getMessages } from "./messages";
 const subjectLimit = 200;
 const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY?.trim();
 
-export default function ContactForm({ locale }: { locale: Locale }) {
+export default function ContactForm({ locale, initialSubject }: { locale: Locale; initialSubject?: string }) {
   const m = getMessages(locale).form;
   const subjectInput = useRef<HTMLInputElement>(null);
   const submitting = useRef(false);
@@ -15,11 +15,11 @@ export default function ContactForm({ locale }: { locale: Locale }) {
 
   useEffect(() => {
     const key = locale === "es" ? "asunto" : "subject";
-    const subject = new URLSearchParams(location.search).get(key)?.trim();
+    const subject = initialSubject?.trim() || new URLSearchParams(location.search).get(key)?.trim();
     if (subject && subjectInput.current && !subjectInput.current.value) {
       subjectInput.current.value = subject.slice(0, subjectLimit);
     }
-  }, [locale]);
+  }, [locale, initialSubject]);
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();

@@ -5,7 +5,7 @@ Estas instrucciones se aplican a cada nuevo vídeo del proyecto y a cualquier ag
 ## Paquete obligatorio
 
 - Preparar automáticamente el guion y las cinco descripciones de publicación en TXT UTF-8, sin esperar a que el usuario los pida por separado.
-- Preparar también, automáticamente y para cada vídeo, un post de blog relacionado en Markdown y su archivo SEO en TXT UTF-8; ambos forman parte obligatoria del paquete.
+- No preparar un post de blog por defecto para cada vídeo. El blog debe cubrir temas diversos y tener una línea editorial propia; crear un post relacionado con un vídeo solo cuando el usuario lo pida o el tema encaje de forma natural.
 - Incorporar el audio y el vídeo conforme estén disponibles; indicar qué falta, sin crear archivos vacíos ni dar el paquete por completo antes de tiempo.
 - Guardar la entrega en `/Users/jesus/Desktop/www/jrodriguezweb.it/`, conservando las carpetas y el material existentes:
 
@@ -15,8 +15,6 @@ Estas instrucciones se aplican a cada nuevo vídeo del proyecto y a cualquier ag
 | `0-audios/` | Narración generada en MP3 | `video-<numero>-<titulo>-audio.mp3` |
 | `0-videos/` | Vídeo final, preferiblemente MP4 vertical a 1080 × 1920 | `video-<numero>-<titulo>-video.mp4` |
 | `0-descripciones/` | Textos de publicación y hashtags de las cinco plataformas | `video-<numero>-<titulo>-descripcion.txt` |
-| `0-blog/` | Post de blog relacionado con el vídeo, en Markdown | `video-<numero>-<titulo>-blog.md` |
-| `0-blog/` | Metadatos SEO del post, en TXT UTF-8 | `video-<numero>-<titulo>-blog-seo.txt` |
 
 ## Identificación y nomenclatura
 
@@ -24,7 +22,7 @@ Estas instrucciones se aplican a cada nuevo vídeo del proyecto y a cualquier ag
 - La numeración es global e incremental: `video-0`, `video-1`, `video-2`, etc. Antes de asignar un número, comprobar los utilizados en las carpetas del paquete, los nombres heredados y el historial disponible; continuar desde el mayor asignado.
 - No reiniciar la numeración, reutilizar números ni cambiar el identificador o el título del prefijo una vez asignados. Conservar referencia de los identificadores de vídeos retirados.
 - No renumerar ni renombrar material anterior por aplicar esta regla a nuevos vídeos.
-- Todos los archivos de entrega incluyen el identificador y el tema del vídeo para reconocerlos fácilmente. Por ejemplo, `video-2-algoritmos-video.mp4`, `video-2-algoritmos-blog.md` y `video-2-algoritmos-blog-seo.txt`. Conservar los identificadores existentes, incluido `N` para Mezcla de expertos.
+- Todos los archivos del paquete de vídeo incluyen el identificador y el tema para reconocerlos fácilmente. Si un post está relacionado con ese vídeo, puede usar el mismo prefijo; por ejemplo, `video-2-algoritmos-video.mp4`, `video-2-algoritmos-blog.md` y `video-2-algoritmos-blog-seo.txt`. Conservar los identificadores existentes, incluido `N` para Mezcla de expertos.
 - Ejemplo ilustrativo de formato, sin asignar un identificador real: `video-0-que-es-la-ia-guion.txt`, `video-0-que-es-la-ia-audio.mp3`, `video-0-que-es-la-ia-video.mp4` y `video-0-que-es-la-ia-descripcion.txt`.
 
 ## Guion y narración
@@ -48,10 +46,11 @@ El archivo `-descripcion.txt` debe contener cinco secciones independientes, iden
 - Elegir hashtags relevantes para el tema y la plataforma, con el objetivo de favorecer el alcance orgánico. Evitar etiquetas irrelevantes y no prometer viralidad.
 - Al entregar, facilitar enlaces directos a los archivos disponibles del paquete y señalar los pendientes.
 
-## Blog relacionado y SEO
+## Blog editorial y SEO
 
-- Usar la carpeta común `0-blog/` para los posts y archivos SEO de todos los vídeos, manteniendo los dos archivos relacionados con el identificador de cada vídeo.
-- El post debe ampliar la idea del guion o del vídeo con contenido propio, no limitarse a una transcripción. Respetar el perfil y la voz del autor cuando corresponda, con ejemplos y contexto útiles para quien lee.
+- Usar la carpeta común `0-blog/` para posts diversos y sus archivos SEO. Nombrarlos según el tema o slug; conservar los identificadores existentes de los posts relacionados con vídeos.
+- No crear un post por cada vídeo automáticamente. El blog puede tratar temas independientes; vincular un post a un vídeo solo cuando lo pida el usuario o exista una conexión editorial natural.
+- Cuando un post se relacione con un vídeo, ampliar su idea con contenido propio y útil, sin limitarse a transcribirlo. Respetar el perfil y la voz del autor cuando corresponda, con ejemplos y contexto.
 - Elegir la extensión según el propósito editorial. No imponer un mínimo de palabras por SEO ni convertir la longitud acordada para una entrega en una regla universal.
 - El TXT SEO debe incluir título, metadescripción, slug propuesto, frase clave principal, términos secundarios, extracto, enlaces relevantes y fuentes cuando sean necesarias.
 - Entregar ambos archivos como borradores listos para publicar, con enlaces directos a cada uno. Su preparación no implica publicación ni despliegue automáticos.
@@ -59,7 +58,7 @@ El archivo `-descripcion.txt` debe contener cinco secciones independientes, iden
 ### Miniatura social obligatoria para cada post
 
 - Cada post publicado debe tener una miniatura propia y relacionada directamente con su tema; no reutilizar el banner general del sitio como imagen social del artículo.
-- Guardar la imagen en `cv-app/public/rebranding/blog/` con un nombre descriptivo basado en el tema o slug del post, y declarar su ruta pública en el campo obligatorio `image` de `cv-app/src/data/blog.ts`.
+- Guardar la imagen en `cv-app/public/rebranding/blog/` con un nombre descriptivo basado en el tema o slug del post, y declarar su ruta pública en el campo obligatorio `image` de `cv-app/src/data/blog-posts.json`.
 - Las traducciones del mismo artículo pueden compartir la miniatura; cada artículo distinto debe tener su propia imagen.
 - Usar esa imagen en los metadatos Open Graph (`og:image`) y Twitter (`twitter:image`), y en la propiedad `image` del JSON-LD `BlogPosting`.
 - Preparar la imagen en formato apaisado cercano a 1,91:1 y con al menos 1200 × 630 píxeles para que las vistas previas sociales tengan buena resolución.

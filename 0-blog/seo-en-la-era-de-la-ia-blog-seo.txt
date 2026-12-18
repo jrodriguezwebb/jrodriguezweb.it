@@ -1,28 +1,37 @@
 TÍTULO SEO
-SEO en la era de la inteligencia artificial: destacar en un mar de contenido
+SEO en la era de la IA: qué sigue funcionando y qué dejar de perseguir
 
 METADESCRIPCIÓN
-La IA generativa facilita publicar a gran escala. Descubre cómo un SEO útil y contenido original ayudan a destacar en buscadores y redes.
+SEO en la era de la IA: descubre qué prácticas siguen vigentes, qué atajos ignorar y cómo crear contenido útil y original para tus lectores.
 
 SLUG PROPUESTO
 seo-en-la-era-de-la-ia
 
 FRASE CLAVE PRINCIPAL
-SEO en la era de la inteligencia artificial
+SEO en la era de la IA
 
 TÉRMINOS SECUNDARIOS
-SEO en la era de la IA, SEO para buscadores con inteligencia artificial, contenido útil y original, contenido generado con IA, estrategia SEO, visibilidad en redes sociales, abuso de contenido a gran escala
+SEO para AI Overviews, SEO en AI Mode, contenido útil y original, contenido generado con IA, abuso de contenido a gran escala, informe de Search Console para IA, visibilidad en buscadores
 
 EXTRACTO
-La IA generativa ha llenado la web de publicaciones posibles. En este artículo explico cómo un SEO bien planteado ayuda a que el contenido útil, original y pensado para personas encuentre a su audiencia.
+La IA facilita publicar, pero no todos los temas necesitan otro artículo. Repaso qué fundamentos SEO siguen vigentes, qué atajos conviene ignorar y cómo decidir si una idea merece un post propio.
 
-ENLACES RELEVANTES
+ENLACES INTERNOS
+Artículo publicado: Inteligencia artificial (IA), aprender, enseñar y compartir
+/es/blog/inteligencia-artificial-aprender-ensenar-compartir/
+
+Contacto
+/es/contact/
+
+FUENTES
 Guía de Google para las funciones de IA en Search
 https://developers.google.com/search/docs/fundamentals/ai-optimization-guide
 
-Crear contenido útil, fiable y pensado para las personas
-https://developers.google.com/search/docs/fundamentals/creating-helpful-content
+Guía de Google sobre contenido generativo
+https://developers.google.com/search/docs/fundamentals/using-gen-ai-content
 
-FUENTES
 Políticas de spam de Google Search
 https://developers.google.com/search/docs/essentials/spam-policies
+
+Informe de rendimiento generativo de Search Console
+https://developers.google.com/search/blog/2026/06/gen-ai-performance-reports

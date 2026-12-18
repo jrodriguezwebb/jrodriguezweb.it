@@ -1,0 +1,37 @@
+TÍTULO SEO
+Cómo aprende una red neuronal: pesos, errores e inferencia
+
+METADESCRIPCIÓN
+Entiende cómo una red neuronal ajusta sus pesos durante el entrenamiento y los usa al predecir. Con el caso real del planeta Kepler-90i.
+
+SLUG PROPUESTO
+como-se-entrena-una-red-neuronal
+
+FRASE CLAVE PRINCIPAL
+cómo aprende una red neuronal
+
+TÉRMINOS SECUNDARIOS
+cómo se entrena una red neuronal, pesos en inteligencia artificial, función de pérdida, retropropagación, aprendizaje supervisado, inferencia, Kepler-90i
+
+EXTRACTO
+Una red neuronal ajusta sus pesos con ejemplos conocidos y luego usa esos valores para predecir casos nuevos. Aprende los conceptos básicos con la historia de cómo se detectó Kepler-90i.
+
+ENLACE INTERNO SUGERIDO
+Inteligencia artificial (IA), aprender, enseñar y compartir
+/es/blog/inteligencia-artificial-aprender-ensenar-compartir/
+
+FUENTES
+Google, nodos, capas, pesos y sesgos
+https://developers.google.com/machine-learning/crash-course/neural-networks/nodes-hidden-layers
+
+Google, entrenamiento y retropropagación
+https://developers.google.com/machine-learning/crash-course/neural-networks/backpropagation
+
+Google Research, señales usadas para entrenar y buscar candidatos
+https://www.research.google/blog/open-sourcing-the-hunt-for-exoplanets/
+
+Shallue y Vanderburg, estudio original sobre Kepler-90i y Kepler-80g
+https://arxiv.org/abs/1712.05044
+
+NASA, descubrimiento y período orbital de Kepler-90i
+https://www.nasa.gov/news-release/artificial-intelligence-nasa-data-used-to-discover-eighth-planet-circling-distant-star/

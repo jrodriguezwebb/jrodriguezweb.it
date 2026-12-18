@@ -5,6 +5,14 @@
   "uploadsPlaylistId": "UUkjB4EnS_nAKdVlKtKfdQBw",
   "videos": [
     {
+      "id": "RY7226oSvfo",
+      "title": "¿Cómo aprende una máquina? Machine Learning explicado",
+      "description": "¿Cómo aprende una máquina a reconocer gatos sin que alguien le escriba todas las reglas? Así funciona el Machine Learning, o aprendizaje automático.\n\nEn este vídeo vemos cómo un modelo aprende a partir de ejemplos, ajusta sus parámetros cuando se equivoca y reconoce imágenes nuevas. También descubrimos los tres tipos principales de aprendizaje automático y cómo aparecen en nuestras aplicaciones cotidianas. Y sí, un gato gordo puede confundirse con un cojín 😅\n\nSígueme en @jrodriguezweb para aprender tecnología en pequeñas dosis.\n\n#Shorts #MachineLearning #AprendizajeAutomatico #InteligenciaArtificial #Tecnologia",
+      "publishedAt": "2026-12-17T14:45:49.000Z",
+      "thumbnailUrl": "https://i.ytimg.com/vi/RY7226oSvfo/hqdefault.jpg",
+      "category": "ia"
+    },
+    {
       "id": "cHaINpKBhq0",
       "title": "¿Qué es un algoritmo? Ejemplos de tu día a día",
       "description": "Tu vida está llena de algoritmos y muchos pasan desapercibidos. Netflix recomienda una serie, Google Maps calcula una ruta y hasta tu rutina de apagar la alarma sigue una secuencia de pasos 😅\n\nUn algoritmo es una secuencia ordenada y finita de instrucciones para resolver un problema o alcanzar un objetivo. Descubre qué significa con ejemplos cotidianos y conoce a Al-Juarismi, el matemático cuyo nombre dio origen a la palabra.\n\nSígueme en @jrodriguezweb y aprendamos tecnología sin complicaciones, con un poquito de humor.\n\n#Shorts #Algoritmos #Tecnologia #InteligenciaArtificial #Computacion #jrodriguezweb",
@@ -29,6 +37,6 @@
       "category": "ia"
     }
   ],
-  "updatedAt": "2026-12-17T13:17:36.557Z",
-  "status": "ready"
+  "updatedAt": "2026-12-18T07:31:10.472Z",
+  "status": "unavailable"
 }

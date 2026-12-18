@@ -1,30 +1,46 @@
-# SEO en la era de la inteligencia artificial: destacar en un mar de contenido
+# SEO en la era de la IA: qué sigue funcionando y qué dejar de perseguir
 
-Hoy la inteligencia artificial generativa puede convertir una idea en un borrador en pocos minutos. Esa facilidad también ha llenado buscadores y redes de publicaciones parecidas. En medio de tanto contenido, publicar más no basta: las personas necesitan encontrar algo útil, entender qué aporta y confiar en quien lo comparte.
+Cada vez que alguien habla de SEO y de inteligencia artificial aparece una promesa nueva: una técnica para entrar en las respuestas de un chatbot, una etiqueta que supuestamente no puede faltar o una fórmula para escribir para máquinas. Es fácil perder de vista la pregunta más sencilla: ¿qué necesita encontrar la persona y qué puedo aportar yo?
 
-## La IA acelera; el criterio nos diferencia
+La búsqueda está cambiando. Google ya presenta experiencias generativas como AI Overviews y AI Mode, pero sus sistemas siguen partiendo de páginas que pueden rastrear e incluir en su índice. Google explica que las buenas prácticas SEO siguen siendo relevantes y que cumplir los requisitos técnicos no garantiza que una página vaya a aparecer. [Su guía para las funciones generativas de Search](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide) es un buen punto de partida.
 
-Una herramienta puede ayudarme a ordenar ideas o preparar una primera versión, pero no sustituye la experiencia ni la revisión. Si solo repetimos lo que ya está publicado, producimos más ruido. Google define el abuso de contenido a gran escala por su propósito y valor: páginas masivas de poco valor creadas para manipular resultados. El uso de IA, por sí solo, no es el problema. La pregunta es si el contenido ayuda de verdad. [Políticas de spam de Google Search](https://developers.google.com/search/docs/essentials/spam-policies).
+## El criterio editorial sigue siendo humano
 
-## El SEO sigue siendo una brújula
+Una herramienta de IA puede ayudarme a investigar, ordenar ideas o preparar un primer borrador. Después toca revisar los datos, comprobar las fuentes y decidir qué merece publicarse. Una respuesta fluida no es una prueba de que sea correcta.
 
-El SEO ayuda a responder la pregunta adecuada con claridad: para quién escribimos, qué necesita y qué encontrará en la página. En la búsqueda generativa de Google siguen aplicando los fundamentos de SEO y las páginas deben poder rastrearse e indexarse. No hay una marca especial para IA ni una fórmula que garantice aparecer. [Guía de Google sobre IA en Search](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide).
+Usar IA no es, por sí solo, una infracción de las políticas de spam de Google. El foco está en publicar contenido a gran escala para manipular resultados sin aportar valor a quien lo lee. Eso puede ocurrir con IA, con textos escritos por personas o con una mezcla de ambos. [La guía sobre contenido generativo](https://developers.google.com/search/docs/fundamentals/using-gen-ai-content) insiste en revisar la precisión, la calidad y la relevancia; [la política de spam](https://developers.google.com/search/docs/essentials/spam-policies) se centra en el propósito y el valor de esas páginas.
 
-Para destacar, empezaría por cuatro cosas:
+Esto también cambia cómo quiero llevar este blog. No necesito publicar un artículo por cada vídeo. Si el post solo repite el guion, probablemente no añade mucho. Prefiero escoger temas diversos y escribir cuando puedo aportar contexto, una experiencia, un ejemplo trabajado o una explicación que tenga sentido por sí misma.
 
-- **Elige una pregunta concreta.** Responde pronto y usa un título, una descripción y subtítulos que representen fielmente el contenido.
-- **Aporta algo propio.** Incluye una experiencia, un ejemplo probado, una comparación o un análisis que no sea fácil de generar copiando otras páginas.
-- **Cuida la página.** Facilita la lectura en móvil, organiza los enlaces y asegúrate de que los buscadores puedan acceder al contenido.
-- **Adapta y mide.** Ajusta el mensaje al formato de cada red; sus sistemas de recomendación son distintos y el SEO de tu web no garantiza alcance social. Revisa consultas, impresiones y clics en Search Console para decidir qué mejorar.
+## Qué sigue funcionando
 
-Google recomienda contenido original, fiable y útil para las personas, no producir páginas por volumen. [Crear contenido útil y fiable](https://developers.google.com/search/docs/fundamentals/creating-helpful-content).
+Antes de pensar en una palabra clave, conviene entender la pregunta de la persona. Después puedo responderla pronto, organizar el texto con títulos claros, aportar ejemplos propios y enlazar fuentes que permitan profundizar. El título y la descripción deben contar con honestidad qué va a encontrar el lector.
 
-En un mar de publicaciones, no hace falta gritar más: hace falta orientar bien a quien necesita llegar hasta ti.
+También importa que la página sea accesible para las personas y rastreable para los buscadores: enlaces internos útiles, imágenes pertinentes y una estructura técnica sencilla. Para las funciones de IA de Google, la página debe poder indexarse y ser apta para mostrarse con un fragmento; aun así, su inclusión no está garantizada.
+
+## Atajos que no necesito perseguir
+
+Google dice que no hace falta un marcado especial para aparecer en AI Overviews o AI Mode. Tampoco recomienda crear un archivo llms.txt para mejorar la presencia en Google Search, dividir cada texto en fragmentos diminutos ni reescribirlo con una fórmula distinta para la IA. La longitud adecuada depende del tema y de lo que necesita el lector.
+
+Eso no significa que la estructura, los datos estructurados o los archivos de texto no puedan servir para otros fines. Significa que no son un atajo secreto para obtener visibilidad en Google. Si una consultora promete una posición o una cita garantizada en una respuesta generativa, merece la pena pedir pruebas y revisar con calma el método.
+
+## Cómo medir sin perseguir una promesa
+
+Search Console ya ofrece un informe específico de rendimiento en funciones generativas. Permite observar impresiones, páginas, países, dispositivos y fechas; Google anunció su disponibilidad global el 31 de agosto de 2026. Es útil para entender dónde aparece el sitio y qué temas despiertan interés, pero no garantiza una posición ni sustituye la lectura de los resultados del negocio. Para analizar clics y visitas, hay que combinarlo con los informes habituales y con la analítica del sitio.
+
+Mi lista antes de publicar sería corta:
+
+- ¿Responde el artículo a una pregunta real?
+- ¿Incluye algo propio que no sea una repetición fácil de encontrar?
+- ¿He comprobado las afirmaciones y los enlaces?
+- ¿Se entiende bien en móvil y se puede rastrear?
+- ¿Tengo una razón para actualizarlo más adelante?
+
+En la era de la IA, el SEO sigue ayudando a que una página útil pueda descubrirse. Lo que cambia es el formato de la búsqueda y la importancia de distinguir una explicación con criterio de otra página más. Si tienes una web y quieres mejorar su posicionamiento, [cuéntame qué necesitas](/es/contact/).
 
 ## Fuentes
 
 - [Guía de Google para las funciones de IA en Search](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide)
+- [Guía de Google sobre contenido generativo](https://developers.google.com/search/docs/fundamentals/using-gen-ai-content)
 - [Políticas de spam de Google Search](https://developers.google.com/search/docs/essentials/spam-policies)
-- [Crear contenido útil, fiable y pensado para las personas](https://developers.google.com/search/docs/fundamentals/creating-helpful-content)
-
-¿Necesitas una landing page clara y optimizada para SEO? Puedo ayudarte a diseñarla y desarrollarla. Si ya tienes una web y quieres mejorar su posicionamiento, [cuéntame qué necesitas](/es/contact/) y preparo un presupuesto a medida.
+- [Informe de rendimiento generativo de Search Console](https://developers.google.com/search/blog/2026/06/gen-ai-performance-reports)

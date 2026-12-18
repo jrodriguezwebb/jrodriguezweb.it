@@ -1,0 +1,68 @@
+# Vídeo 4 · Redes neuronales · Así funciona el cerebro artificial
+
+## YouTube Shorts
+
+### Título
+¿Cómo entrenas una red neuronal para descubrir planetas?
+
+### Descripción
+Imagina un libro de ejercicios con las soluciones al final. Primero intentas resolver uno, después compruebas la respuesta y aprendes de tus errores.
+
+Así podemos entender cómo se entrena una red neuronal. En este vídeo te explico qué hace una neurona artificial, para qué sirven los pesos y cómo se usan después del entrenamiento para hacer predicciones con datos nuevos.
+
+Al final viajamos a Kepler-90i, un planeta que los científicos descubrieron con ayuda de una red neuronal.
+
+Suscríbete a @jrodriguezweb para más tecnología en pequeñas dosis.
+
+El descubrimiento, contado por la NASA
+https://www.nasa.gov/news-release/artificial-intelligence-nasa-data-used-to-discover-eighth-planet-circling-distant-star/
+
+#RedesNeuronales #InteligenciaArtificial #AprendizajeAutomático #Exoplanetas #Shorts
+
+### Palabras clave
+cómo se entrena una red neuronal, neurona artificial, qué son los pesos en inteligencia artificial, aprendizaje supervisado, entrenamiento de modelos, predicciones, descubrimiento de Kepler-90i, jrodriguezweb
+
+## Instagram Reels
+
+¿Qué se guarda cuando una inteligencia artificial termina de aprender? 🧠
+
+Piensa en un libro de ejercicios con las soluciones al final. Cada vez que compruebas una respuesta, tienes una oportunidad de corregir algo.
+
+En una red neuronal, parte de ese aprendizaje queda guardado en unos números llamados pesos. Y con ellos, una red ayudó a encontrar un planeta. 🪐
+
+Guarda el reel para repasar cómo funciona el entrenamiento.
+
+#RedesNeuronales #InteligenciaArtificial #AprenderTecnología #Astronomía #jrodriguezweb
+
+## TikTok
+
+¿Qué aprende una IA cuando se equivoca? Un libro de ejercicios te ayuda a entenderlo. Y al final, un planeta donde el año dura unos 14 días. 🪐 ¿Cuántos cumpleaños llevarías allí?
+
+#RedesNeuronales #AprendeEnTikTok #InteligenciaArtificial #Kepler90i
+
+## Facebook Reels
+
+¿Recuerdas esos libros de ejercicios con las soluciones en las últimas páginas? Esa idea tan sencilla ayuda a entender cómo se entrena una inteligencia artificial.
+
+Los investigadores que buscaban planetas usaron unas 15.000 señales del telescopio Kepler que ya habían sido revisadas. Con esa práctica, la red pudo ayudarles a identificar un planeta que había pasado inadvertido.
+
+Comparte el vídeo con alguien que tenga curiosidad por saber cómo aprende una máquina. 🔭
+
+#Divulgación #InteligenciaArtificial #RedesNeuronales #Astronomía
+
+## LinkedIn
+
+Si ya conocemos la respuesta, ¿para qué entrenar una red neuronal?
+
+Porque la solución que conocemos hoy nos permite medir el error del modelo y ajustar sus pesos. Después podemos usar lo aprendido con datos para los que aún buscamos una respuesta.
+
+El descubrimiento de Kepler-90i lo ilustra muy bien. Los investigadores entrenaron una red neuronal con unas 15.000 señales previamente clasificadas. Al analizar otras señales, la red destacó candidatos que merecían una revisión más detallada. El equipo validó dos nuevos planetas.
+
+En el vídeo explico cómo funciona este proceso con un ejemplo que muchos conocemos desde el colegio, un libro de ejercicios con las soluciones al final.
+
+Si quisieras entrenar una red para tu trabajo, ¿qué ejemplos tendrías ya resueltos y cómo comprobarías que las respuestas son fiables?
+
+Estudio de Christopher Shallue y Andrew Vanderburg
+https://arxiv.org/abs/1712.05044
+
+#InteligenciaArtificial #MachineLearning #RedesNeuronales #AprendizajeSupervisado

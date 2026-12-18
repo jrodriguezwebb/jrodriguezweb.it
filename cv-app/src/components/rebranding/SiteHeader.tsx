@@ -7,6 +7,7 @@ import type { Locale } from "@/app/i18n-config";
 import { blogPostAlternate, blogPostUrl } from "@/data/blog";
 import { sectionFromHash, sectionHash, type SiteSection } from "@/lib/site-sections";
 import { aboutPagePath } from "@/lib/site-seo";
+import { serviceProductFromPath, serviceProductPath } from "@/lib/service-product-pages";
 import { getMessages } from "./messages";
 import Icon from "./Icon";
 
@@ -21,6 +22,7 @@ function LanguageLinks({ locale, path, hash, className }: LanguageLinksProps) {
   const [page, slug] = path;
   const section = page ? undefined : sectionFromHash(hash);
   const suffix = path.length ? `${path.join("/")}/` : "";
+  const serviceProduct = serviceProductFromPath(path);
 
   return (
     <div className={className} aria-label={getMessages(locale).language}>
@@ -34,6 +36,7 @@ function LanguageLinks({ locale, path, hash, className }: LanguageLinksProps) {
           const alternate = blogPostAlternate(locale, slug, lang);
           href = alternate ? `${blogPostUrl(alternate)}${hash}` : `/${lang}/blog/`;
         }
+        if (serviceProduct) href = serviceProductPath(lang, serviceProduct);
 
         return (
           <a key={lang} lang={lang} hrefLang={lang} href={href} aria-current={lang === locale ? "page" : undefined}>
@@ -93,7 +96,8 @@ export default function SiteHeader({ locale }: { locale: Locale }) {
   }, [open]);
 
   const activeSection = page ? undefined : sectionFromHash(hash) ?? "home";
-  const active = page === "about" || page === "sobre-mi" ? "about" : page === "contact" ? "contact" : page === "blog" ? "blog" : activeSection;
+  const serviceProduct = serviceProductFromPath(path);
+  const active = page === "about" || page === "sobre-mi" ? "about" : page === "contact" ? "contact" : page === "blog" ? "blog" : serviceProduct ? "services" : activeSection;
   const items: [SiteSection | "blog", string][] = [
     ["home", m.home], ["content", m.content], ["services", m.services],
     ["about", "CV"], ["blog", m.blog], ["contact", m.contact],

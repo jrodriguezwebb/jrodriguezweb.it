@@ -1,28 +1,37 @@
 SEO TITLE
-SEO in the age of artificial intelligence: standing out in a sea of content
+SEO in the age of AI: what still works and what to stop chasing
 
 META DESCRIPTION
-Generative AI makes publishing at scale easier. Learn how useful SEO and original content help people find you in search and social channels.
+SEO in the age of AI: learn which practices still matter, which shortcuts to ignore, and how to create useful, original content for readers.
 
 PROPOSED SLUG
 seo-in-the-age-of-ai
 
 PRIMARY KEY PHRASE
-SEO in the age of artificial intelligence
+SEO in the age of AI
 
 SECONDARY TERMS
-SEO in the age of AI, SEO for AI-powered search, useful original content, AI-generated content, SEO strategy, social media visibility, scaled content abuse
+SEO for AI Overviews, AI Mode SEO, useful original content, AI-generated content, scaled content abuse, Search Console AI report, search visibility
 
 EXCERPT
-Generative AI has made it easier to fill the web with new posts. I explain how thoughtful SEO helps useful, original content reach the people who need it.
+AI makes publishing easier, but not every topic needs another article. Here are the SEO fundamentals that still matter, the shortcuts to ignore, and a way to decide whether an idea deserves a post.
 
-RELEVANT LINKS
-Google’s guide to AI features in Search
-https://developers.google.com/search/docs/fundamentals/ai-optimization-guide
+INTERNAL LINKS
+Published article: Artificial intelligence (AI): learning, teaching and sharing
+/en/blog/artificial-intelligence-learning-teaching-sharing/
 
-Creating helpful, reliable, people-first content
-https://developers.google.com/search/docs/fundamentals/creating-helpful-content
+Contact
+/en/contact/
 
 SOURCES
+Google's guide to AI features in Search
+https://developers.google.com/search/docs/fundamentals/ai-optimization-guide
+
+Google's guidance on generative AI content
+https://developers.google.com/search/docs/fundamentals/using-gen-ai-content
+
 Google Search spam policies
 https://developers.google.com/search/docs/essentials/spam-policies
+
+Search Console Generative AI performance report
+https://developers.google.com/search/blog/2026/06/gen-ai-performance-reports

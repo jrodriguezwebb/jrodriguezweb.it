@@ -1,0 +1,23 @@
+[curious] ¿Cómo le enseñas a una máquina a descubrir planetas?
+
+Imagina un libro de ejercicios con las soluciones al final.
+
+Así puede aprender una red neuronal.
+
+Está formada por neuronas artificiales conectadas en capas. Cada neurona combina las señales que recibe y pasa el resultado a la siguiente capa.
+
+Cada conexión tiene un peso, un número que indica cuánto influye esa señal.
+
+Durante el entrenamiento, la red recibe los datos de un ejercicio y propone una respuesta.
+
+La comparamos con la solución y usamos el error para ajustar los pesos.
+
+Tras muchos ejercicios, guardamos esos pesos. Con ellos, la red hace predicciones sobre datos nuevos.
+
+[curious] ¿Y qué ejercicios usaron los científicos?
+
+Unas quince mil señales del telescopio Kepler que ya habían clasificado.
+
+Al analizar otras señales, la red ayudó a descubrir Kepler noventa i, donde un año dura unos catorce días.
+
+Sígueme para más tecnología en pequeñas dosis.

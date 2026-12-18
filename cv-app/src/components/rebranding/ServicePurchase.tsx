@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useId, useRef, useState, type ChangeEvent, type FocusEvent, type FormEvent, type KeyboardEvent } from "react";
+import { useCallback, useEffect, useId, useRef, useState, type ChangeEvent, type FocusEvent, type FormEvent, type KeyboardEvent } from "react";
 import Script from "next/script";
 import type { Locale } from "@/app/i18n-config";
+import type { LandingPageTier } from "@/data/service-products";
 import Icon from "./Icon";
 import Modal from "./Modal";
 import isoCountryCodes from "../../data/iso-countries.json";
@@ -53,11 +54,18 @@ const copy = {
   es: {
     details: "Ver qué incluye",
     landingTitle: "Landing page",
-    landingItems: [
+    landingBasicItems: [
+      "Una landing page de 4 secciones, en 1 idioma.",
       "Diseño atractivo y adaptado a tu marca.",
-      "Estructura y contenido optimizados para SEO.",
-      "Pasarela de pagos y formulario de contacto funcionales.",
+      "Estructura y contenido trabajados con criterios de SEO.",
+      "Formulario de contacto funcional.",
       "Integración con Google Analytics.",
+      "No incluye pasarela de pago.",
+    ],
+    landingExpandedItems: [
+      "Incluye todo lo descrito en el nivel básico.",
+      "Permite hasta 2 idiomas.",
+      "Incluye la integración de 1 pasarela de pago.",
     ],
     chatbotTitle: "Chatbot con IA",
     chatbotItems: [
@@ -84,11 +92,18 @@ const copy = {
   en: {
     details: "See what’s included",
     landingTitle: "Landing page",
-    landingItems: [
+    landingBasicItems: [
+      "One landing page with 4 sections, in 1 language.",
       "Attractive design tailored to your brand.",
-      "SEO-optimised structure and content.",
-      "Working payment gateway and contact form.",
+      "SEO-focused structure and content.",
+      "Working contact form.",
       "Google Analytics integration.",
+      "Payment gateway not included.",
+    ],
+    landingExpandedItems: [
+      "Includes everything described in the Basic plan.",
+      "Supports up to 2 languages.",
+      "Includes integration of 1 payment gateway.",
     ],
     chatbotTitle: "AI chatbot",
     chatbotItems: [
@@ -120,6 +135,9 @@ export default function ServicePurchase({
   title,
   currency,
   amount,
+  tier,
+  buttonLabel,
+  autoCheckoutOnOpen = false,
   checkoutSuccess = false,
   checkoutSessionId,
   invoiceCopy,
@@ -129,6 +147,9 @@ export default function ServicePurchase({
   title: string;
   currency: "EUR" | "USD";
   amount: number;
+  tier?: LandingPageTier;
+  buttonLabel?: string;
+  autoCheckoutOnOpen?: boolean;
   checkoutSuccess?: boolean;
   checkoutSessionId?: string;
   invoiceCopy?: InvoiceCopy;
@@ -156,7 +177,9 @@ export default function ServicePurchase({
   const m = copy[locale];
   const isLanding = service === "landing-pages";
   const heading = isLanding ? m.landingTitle : m.chatbotTitle;
-  const items = isLanding ? m.landingItems : m.chatbotItems;
+  const items = isLanding
+    ? tier === "expanded" ? m.landingExpandedItems : m.landingBasicItems
+    : m.chatbotItems;
   const contactParam = locale === "es" ? "asunto" : "subject";
   const formattedAmount = new Intl.NumberFormat(locale === "es" ? "es-ES" : "en-IE", {
     style: "currency",
@@ -242,7 +265,7 @@ export default function ServicePurchase({
     setStatus("idle");
   }, [open]);
 
-  async function startCheckout() {
+  const startCheckout = useCallback(async () => {
     if (status === "loading" || status === "ready" || !publishableKey || !stripeLoaded || !checkoutContainer.current) return;
     const attempt = ++checkoutAttempt.current;
     checkoutInstance.current?.destroy();
@@ -254,7 +277,7 @@ export default function ServicePurchase({
       const response = await fetch("/api/stripe-checkout", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ service, currency, locale }),
+        body: JSON.stringify({ service, currency, locale, ...(isLanding ? { tier: tier ?? "basic" } : {}) }),
       });
       const result = await response.json() as { clientSecret?: string };
       if (!response.ok || !result.clientSecret || !window.Stripe) {
@@ -300,7 +323,12 @@ export default function ServicePurchase({
     } catch {
       if (attempt === checkoutAttempt.current) setStatus("error");
     }
-  }
+  }, [status, publishableKey, stripeLoaded, open, service, currency, locale, tier, isLanding]);
+
+  useEffect(() => {
+    if (!autoCheckoutOnOpen || !open || !stripeLoaded || status !== "idle" || checkoutSuccess) return;
+    void startCheckout();
+  }, [autoCheckoutOnOpen, checkoutSuccess, open, startCheckout, stripeLoaded, status]);
 
   async function submitInvoiceRequest(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -339,12 +367,12 @@ export default function ServicePurchase({
         aria-haspopup="dialog"
         aria-expanded={open}
         aria-controls={`service-dialog-${id}`}
-        aria-label={`${m.details}: ${title}`}
-        data-analytics-event="service_details_open"
+        aria-label={`${buttonLabel ?? m.details}: ${title}`}
+        data-analytics-event={autoCheckoutOnOpen ? "service_checkout_start" : "service_details_open"}
         data-service-id={service}
         onClick={() => setOpen(true)}
       >
-        <span className="service-trigger-label" aria-hidden="true">{m.details}<Icon name="arrow" /></span>
+        <span className="service-trigger-label" aria-hidden="true">{buttonLabel ?? m.details}<Icon name="arrow" /></span>
       </button>
       <Modal id={`service-dialog-${id}`} open={open} onClose={() => setOpen(false)}
         labelledBy={`service-dialog-title-${id}`} className="topic-dialog service-dialog">

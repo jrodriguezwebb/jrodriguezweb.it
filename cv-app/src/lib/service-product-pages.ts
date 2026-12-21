@@ -1,6 +1,6 @@
 import type { Locale } from "@/app/i18n-config";
 
-export type ServiceProductId = "landing-pages" | "ai-chatbots" | "business-automation" | "mobile-apps";
+export type ServiceProductId = "landing-pages" | "ai-chatbots" | "video-content" | "business-automation" | "mobile-apps";
 
 const productPathSegments: Record<ServiceProductId, Record<Locale, readonly [string, string]>> = {
   "landing-pages": {
@@ -10,6 +10,10 @@ const productPathSegments: Record<ServiceProductId, Record<Locale, readonly [str
   "ai-chatbots": {
     es: ["servicios", "chatbots-ia"],
     en: ["services", "ai-chatbots"],
+  },
+  "video-content": {
+    es: ["servicios", "videos"],
+    en: ["services", "video-content"],
   },
   "business-automation": {
     es: ["servicios", "automatizaciones"],
@@ -27,6 +31,10 @@ export function serviceProductPathSuffix(locale: Locale, product: ServiceProduct
 
 export function serviceProductPath(locale: Locale, product: ServiceProductId) {
   return `/${locale}/${serviceProductPathSuffix(locale, product)}`;
+}
+
+export function serviceProductArtwork(product: ServiceProductId) {
+  return `/rebranding/services/${product}.${product === "video-content" ? "svg" : "webp"}`;
 }
 
 export function serviceProductFromPath(pathParts: string[]): ServiceProductId | undefined {

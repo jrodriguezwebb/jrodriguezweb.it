@@ -8,7 +8,7 @@ import Icon from "./Icon";
 import Modal from "./Modal";
 import isoCountryCodes from "../../data/iso-countries.json";
 
-type Service = "landing-pages" | "ai-chatbots";
+type Service = "landing-pages" | "ai-chatbots" | "video-content";
 type InvoiceCopy = { prompt: string; submit: string; sending: string; sent: string; link: string; error: string };
 type CheckoutFormConfirmEvent = { source: string; [key: string]: unknown };
 type CheckoutForm = {
@@ -67,14 +67,22 @@ const copy = {
       "Permite hasta 2 idiomas.",
       "Incluye la integración de 1 pasarela de pago.",
     ],
-    chatbotTitle: "Chatbot con IA",
+    chatbotTitle: "Nimo Chat",
+    videoTitle: "Vídeos y contenido para el blog",
     chatbotItems: [
       "Integración en tu web actual.",
       "Procesamiento de hasta 5 documentos empresariales para su base de conocimiento.",
       "Derivación de consultas a tu email o a un enlace de pago.",
     ],
     custom: "Si tu idea requiere más de lo incluido, consúltanos y te prepararemos un presupuesto a medida.",
+    chatbotAnnualNote: (price: string) => `Este pago de ${price} cubre la instalación. Para usar Nimo Chat después de la instalación, se requiere una suscripción anual.`,
+    videoMonthlySubscription: (price: string) => `Suscripción recurrente de ${price} al mes.`,
+    videoSubscriptionNote: "Al continuar, iniciarás un plan mensual de contenido. Stripe mostrará el importe y la frecuencia antes de confirmar.",
+    videoSubscribeButton: (price: string) => `Suscribirme · ${price}/mes`,
+    videoCheckoutSuccess: (price: string) => `Suscripción activada por ${price} al mes. Gracias; nos pondremos en contacto contigo para empezar.`,
+    chatbotPlansLink: "Ver los planes anuales",
     pay: "Pagar ahora",
+    payInstallation: "Pagar instalación",
     singlePayment: (price: string) => `Pago único de ${price}`,
     quote: "Consultar presupuesto a medida",
     close: "Cerrar detalles del servicio",
@@ -105,14 +113,22 @@ const copy = {
       "Supports up to 2 languages.",
       "Includes integration of 1 payment gateway.",
     ],
-    chatbotTitle: "AI chatbot",
+    chatbotTitle: "Nimo Chat",
+    videoTitle: "Monthly video and blog content",
     chatbotItems: [
       "Integration into your existing website.",
       "Processing of up to 5 business documents for its knowledge base.",
       "Route enquiries to your email or a payment link.",
     ],
     custom: "If your idea needs more than what’s included, get in touch for a tailored quote.",
+    chatbotAnnualNote: (price: string) => `This ${price} payment covers installation. An annual subscription is required to use Nimo Chat after setup.`,
+    videoMonthlySubscription: (price: string) => `Monthly subscription of ${price}.`,
+    videoSubscriptionNote: "By continuing, you’ll start a monthly content plan. Stripe will show the amount and billing frequency before you confirm.",
+    videoSubscribeButton: (price: string) => `Subscribe · ${price}/month`,
+    videoCheckoutSuccess: (price: string) => `Subscription active at ${price}/month. Thank you; we’ll be in touch to get started.`,
+    chatbotPlansLink: "See annual plans",
     pay: "Pay now",
+    payInstallation: "Pay installation fee",
     singlePayment: (price: string) => `One-time payment of ${price}`,
     quote: "Ask for a tailored quote",
     close: "Close service details",
@@ -176,10 +192,11 @@ export default function ServicePurchase({
   const id = useId();
   const m = copy[locale];
   const isLanding = service === "landing-pages";
-  const heading = isLanding ? m.landingTitle : m.chatbotTitle;
+  const isVideo = service === "video-content";
+  const heading = isLanding ? m.landingTitle : isVideo ? m.videoTitle : m.chatbotTitle;
   const items = isLanding
     ? tier === "expanded" ? m.landingExpandedItems : m.landingBasicItems
-    : m.chatbotItems;
+    : isVideo ? [] : m.chatbotItems;
   const contactParam = locale === "es" ? "asunto" : "subject";
   const formattedAmount = new Intl.NumberFormat(locale === "es" ? "es-ES" : "en-IE", {
     style: "currency",
@@ -372,7 +389,7 @@ export default function ServicePurchase({
         data-service-id={service}
         onClick={() => setOpen(true)}
       >
-        <span className="service-trigger-label" aria-hidden="true">{buttonLabel ?? m.details}<Icon name="arrow" /></span>
+        <span className="service-trigger-label" aria-hidden="true">{buttonLabel ?? (isVideo ? m.videoSubscribeButton(formattedAmount) : m.details)}<Icon name="arrow" /></span>
       </button>
       <Modal id={`service-dialog-${id}`} open={open} onClose={() => setOpen(false)}
         labelledBy={`service-dialog-title-${id}`} className="topic-dialog service-dialog">
@@ -383,9 +400,9 @@ export default function ServicePurchase({
         <div className="service-dialog-scroll">
           <p className="dialog-status">{heading}</p>
           <h2 id={`service-dialog-title-${id}`}>{title}</h2>
-          <p className="service-dialog-price">{m.singlePayment(formattedAmount)}</p>
+          <p className="service-dialog-price">{isVideo ? m.videoMonthlySubscription(formattedAmount) : m.singlePayment(formattedAmount)}</p>
           {items.length > 0 && <ul>{items.map((item) => <li key={item}>{item}</li>)}</ul>}
-          {status === "success" && <p className="checkout-notice" role="status">{m.checkoutSuccess}</p>}
+          {status === "success" && <p className="checkout-notice" role="status">{isVideo ? m.videoCheckoutSuccess(formattedAmount) : m.checkoutSuccess}</p>}
           {status === "success" && invoiceCopy && checkoutSessionId && (
             <section className="invoice-request">
               {!invoiceOpen && invoiceStatus === "idle" && <button className="service-link" type="button" onClick={() => setInvoiceOpen(true)}>{invoiceCopy.prompt}</button>}
@@ -422,11 +439,13 @@ export default function ServicePurchase({
               {invoiceStatus === "error" && <p className="checkout-error" role="alert">{invoiceCopy.error}</p>}
             </section>
           )}
-          {status !== "success" && <p className="dialog-note">{m.custom}</p>}
+          {status !== "success" && <p className="dialog-note">{service === "ai-chatbots" ? m.chatbotAnnualNote(formattedAmount) : isVideo ? m.videoSubscriptionNote : m.custom}</p>}
+          {status !== "success" && service === "ai-chatbots" && <a className="service-link chatbot-plans-dialog-link"
+            href="#chatbot-plans" onClick={() => setOpen(false)}>{m.chatbotPlansLink}</a>}
           <div className="service-dialog-actions">
             {status !== "ready" && status !== "success" && <button className="button button-primary" type="button" onClick={startCheckout}
               disabled={status === "loading" || !publishableKey || !stripeLoaded}>
-              {status === "loading" ? m.loading : m.pay} <Icon name="arrow" />
+              {status === "loading" ? m.loading : isLanding ? m.pay : isVideo ? m.videoSubscribeButton(formattedAmount) : m.payInstallation} <Icon name="arrow" />
             </button>}
             {status !== "success" && (
               <a className="service-link" href={`/${locale}/contact/?${contactParam}=${encodeURIComponent(title)}`}>

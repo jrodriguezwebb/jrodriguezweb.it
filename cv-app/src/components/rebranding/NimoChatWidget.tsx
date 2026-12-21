@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import type { Locale } from "@/app/i18n-config";
+import { nimoChatAdapter } from "@/lib/nimo-chat-adapter";
 import { useSitePreferences } from "./SitePreferences";
 
 const NIMO_CHAT_SCRIPT = "https://nimobase.com/chat/v0.1.0/nimo-chat.js";
@@ -32,12 +33,14 @@ export default function NimoChatWidget({ locale }: { locale: Locale }) {
     if (!externalMedia) return;
 
     let cancelled = false;
-    const widget = document.createElement("nimo-chat");
+    const widget = document.createElement("nimo-chat") as HTMLElement & { adapter: typeof nimoChatAdapter };
     const attributes: Record<string, string> = {
       endpoint: "/api/chat",
       name: "Nimo",
-      adapter: "standard",
       lang: locale,
+      welcome: locale === "es"
+        ? "¡Hola! ¿Qué tal? Soy Nimo. ¿En qué puedo ayudarte?"
+        : "Hi there! I'm Nimo. How can I help you today?",
       theme: "auto",
       position: "bottom-right",
     };
@@ -45,7 +48,9 @@ export default function NimoChatWidget({ locale }: { locale: Locale }) {
 
     void loadNimoChatScript()
       .then(() => {
-        if (!cancelled) document.body.append(widget);
+        if (cancelled) return;
+        widget.adapter = nimoChatAdapter;
+        document.body.append(widget);
       })
       .catch(() => {
         // Keep the site usable if the optional chat script is unavailable.

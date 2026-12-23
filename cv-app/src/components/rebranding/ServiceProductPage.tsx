@@ -96,7 +96,7 @@ export default function ServiceProductPage({ locale, product }: { locale: Locale
   const purchaseTitle = landingTierContent?.selectedLabel ?? serviceTitle;
 
   return (
-    <article className={`service-product service-product-${product}`}>
+    <article data-placement="product" data-service-id={product} data-package-id={product === "landing-pages" ? landingTier : undefined} className={`service-product service-product-${product}`}>
       <div className="wrap">
         <a className="product-back" href={`/${locale}/${sectionHash(locale, "services")}`} aria-label={ui.backLabel}>
           <Icon name="arrow" />{ui.back}

@@ -140,7 +140,7 @@ export default function ServicesSection({ locale }: { locale: Locale }) {
     useGrouping: true,
   }).format(price);
   return (
-    <section className="wrap services-section" id={sectionId(locale, "services")} aria-labelledby="services-title">
+    <section className="wrap services-section" data-placement="services" id={sectionId(locale, "services")} aria-labelledby="services-title">
       <header className="services-heading">
         <h2 className="section-title" id="services-title">{getMessages(locale).services}</h2>
         <p>{m.intro}</p>
@@ -171,7 +171,7 @@ export default function ServicesSection({ locale }: { locale: Locale }) {
           const formattedPrice = formatPrice(price, priceCurrency);
 
           return (
-            <li className={`service-card${featured ? " service-card--featured" : ""}`} key={id}>
+            <li data-impression="service" data-service-id={id} className={`service-card${featured ? " service-card--featured" : ""}`} key={id}>
               <div className="service-card-copy">
                 <h3>{localized.title}</h3>
                 <p>{localized.description}</p>

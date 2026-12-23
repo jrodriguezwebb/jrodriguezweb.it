@@ -27,7 +27,7 @@ export default function ContactModalButton({
 
   return (
     <>
-      <button type="button" className={className} aria-haspopup="dialog" aria-expanded={open}
+      <button type="button" data-analytics-event="contact_open" className={className} aria-haspopup="dialog" aria-expanded={open}
         aria-controls={`contact-dialog-${id}`} onClick={() => setOpen(true)}>
         {icon && <Icon name={icon} />}{label ?? m.talk}
       </button>

@@ -132,7 +132,7 @@ export default function SiteHeader({ locale }: { locale: Locale }) {
   const languageLinks = { locale, path, hash };
 
   return (
-    <header className="site-header">
+    <header className="site-header" data-placement="header">
       <div className="wrap header-inner">
         <a className="brand" href={`/${locale}/${sectionHash(locale, "home")}`} aria-label={`jrodriguezweb.it, ${m.home}`}>
           <Image src="/rebranding/favicon-brand.webp" alt="" width={65} height={65} />
@@ -166,7 +166,7 @@ export default function SiteHeader({ locale }: { locale: Locale }) {
                 <ul aria-label={locale === "es" ? "Servicios disponibles" : "Available services"}>
                   {serviceMenuCopy[locale].map(({ id: product, title, description }) => (
                     <li key={product}>
-                      <a href={serviceProductPath(locale, product)} onClick={() => { setOpen(false); setServicesOpen(false); }}>
+                      <a data-analytics-event="service_offer_open" data-service-id={product} href={serviceProductPath(locale, product)} onClick={() => { setOpen(false); setServicesOpen(false); }}>
                         <Image src={serviceProductArtwork(product)} alt="" width={44} height={44} />
                         <span className="nav-service-copy"><strong>{title}</strong><small>{description}</small></span>
                         <span className="nav-service-arrow" aria-hidden="true">↗</span>

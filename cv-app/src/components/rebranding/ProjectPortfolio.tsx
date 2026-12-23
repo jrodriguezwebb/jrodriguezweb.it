@@ -93,24 +93,24 @@ export default function ProjectPortfolio({ locale }: { locale: Locale }) {
   const visible = projects.filter(p => filter === "all" || p.category === filter);
 
   return (
-    <section className="wrap projects-section" id={locale === "es" ? "proyectos" : "projects"} aria-labelledby="projects-title">
+    <section className="wrap projects-section" data-placement="projects" id={locale === "es" ? "proyectos" : "projects"} aria-labelledby="projects-title">
       <header className="projects-heading">
         <div><h2 id="projects-title">{m.title}</h2><p>{m.intro}</p></div>
         <div className="projects-filters" aria-label={m.title}>
-          {(["all", "web", "app"] as const).map(f => <button key={f} type="button" aria-pressed={filter === f} onClick={() => setFilter(f)}>{m[f]}</button>)}
+          {(["all", "web", "app"] as const).map(f => <button data-analytics-event="project_filter" data-filter-name={f} key={f} type="button" aria-pressed={filter === f} onClick={() => setFilter(f)}>{m[f]}</button>)}
         </div>
       </header>
       <div className="projects-grid">
         {visible.map(project => (
-          <article key={project.id} className={`project-tile project-${project.id}`}>
-            <button type="button" className="project-image-button" onClick={() => setSelected(project)} aria-label={`${m.details}: ${project.name}`}><ProjectVisual project={project} locale={locale} /></button>
+          <article data-impression="project" data-project-id={project.id} key={project.id} className={`project-tile project-${project.id}`}>
+            <button type="button" className="project-image-button" data-analytics-event="project_open" onClick={() => setSelected(project)} aria-label={`${m.details}: ${project.name}`}><ProjectVisual project={project} locale={locale} /></button>
             <div className="project-caption">
               <div><span className="project-type">{project.category === "web" ? m.webType : m.appType} · {project.role[locale]}</span><h3>{project.name}</h3></div>
             </div>
           </article>
         ))}
       </div>
-      {selected && <dialog ref={dialog} className="project-dialog" aria-label={selected.name} onClose={() => setSelected(null)} onClick={e => { if (e.target === e.currentTarget) { const rect = e.currentTarget.getBoundingClientRect(); if (e.clientX < rect.left || e.clientX > rect.right || e.clientY < rect.top || e.clientY > rect.bottom) e.currentTarget.close(); } }}>
+      {selected && <dialog data-project-id={selected.id} ref={dialog} className="project-dialog" aria-label={selected.name} onClose={() => setSelected(null)} onClick={e => { if (e.target === e.currentTarget) { const rect = e.currentTarget.getBoundingClientRect(); if (e.clientX < rect.left || e.clientX > rect.right || e.clientY < rect.top || e.clientY > rect.bottom) e.currentTarget.close(); } }}>
           <button autoFocus type="button" className="project-close" onClick={() => dialog.current?.close()} aria-label={m.close}>×</button>
           <ProjectVisual project={selected} locale={locale} />
           <p className="project-type">{selected.role[locale]}</p><h3>{selected.name}</h3><p>{selected.description[locale]}</p>

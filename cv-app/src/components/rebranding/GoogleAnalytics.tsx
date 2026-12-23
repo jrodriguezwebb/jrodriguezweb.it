@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { interactionContext, normalizeVideoTitle, observeHomeImpressions, track } from "./analytics";
 import { usePathname } from "next/navigation";
 
 declare global {
@@ -13,6 +14,8 @@ declare global {
 
 const containerId = process.env.NEXT_PUBLIC_GTM_CONTAINER_ID?.trim() ?? "";
 const validContainerId = /^GTM-[A-Z0-9]+$/i.test(containerId) ? containerId : "";
+const measurementId = process.env.NEXT_PUBLIC_GA4_MEASUREMENT_ID?.trim() ?? "";
+const validMeasurementId = /^G-[A-Z0-9]+$/i.test(measurementId) ? measurementId : "";
 const campaignParameters = ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content"];
 const fileExtensions = new Set(["pdf", "doc", "docx", "xls", "xlsx", "csv", "zip", "mp3", "mp4", "mov"]);
 const piiPatterns = [/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i, /\+?\d[\d\s().-]{7,}\d/];
@@ -64,14 +67,6 @@ function updateGoogleConsent(analytics: boolean) {
   });
 }
 
-function track(eventName: string, parameters: Record<string, string | number | undefined> = {}) {
-  if (!window.__jrwAnalyticsGranted || !window.dataLayer) return;
-  const safeParameters = Object.fromEntries(
-    Object.entries(parameters).filter(([, value]) => value !== undefined),
-  );
-  window.dataLayer.push({ event: eventName, ...safeParameters });
-}
-
 function safeLabel(element: HTMLElement) {
   const label = (element.getAttribute("aria-label") || element.textContent || "")
     .replace(/\s+/g, " ")
@@ -101,22 +96,34 @@ function onDocumentClick(event: MouseEvent) {
   if (!target) return;
   if (target.closest("#cookie-notice, #cookie-dialog, #cookie-settings")) return;
 
+  const context = interactionContext(target);
+  const click = (name: string, parameters: Record<string, string | undefined> = {}) =>
+    track(name, { ...context, ...parameters });
   const custom = target.closest<HTMLElement>("[data-analytics-event]");
   if (custom) {
-    const name = custom.dataset.analyticsEvent;
-    if (name === "service_quote_click") {
-      const anchor = custom instanceof HTMLAnchorElement ? custom : custom.closest("a[href]");
-      const destination = anchor instanceof HTMLAnchorElement ? linkTarget(anchor) : undefined;
-      track(name, { service_id: custom.dataset.serviceId, link_path: destination?.type === "internal" ? destination.path : undefined });
-      return;
-    }
-    if (name === "video_open") {
-      track(name, { video_id: custom.dataset.videoId, video_category: custom.dataset.videoCategory });
-      return;
-    }
-    if (name === "currency_toggle") {
-      track(name);
-      return;
+    const { analyticsEvent, videoId, videoTitle, videoCategory, currency, direction, filterName } = custom.dataset;
+    switch (analyticsEvent) {
+      case "service_offer_open":
+      case "service_quote_click": {
+        const anchor = custom.closest<HTMLAnchorElement>("a[href]");
+        const destination = anchor && linkTarget(anchor);
+        return click(analyticsEvent, { link_path: destination?.type === "internal" ? destination.path : undefined });
+      }
+      case "service_package_select":
+      case "service_checkout_start":
+      case "service_details_open":
+      case "project_open":
+        return click(analyticsEvent);
+      case "contact_open":
+        return click(context.service_id ? "service_quote_click" : "contact_open");
+      case "video_open":
+        return click(analyticsEvent, { video_id: videoId, video_title: normalizeVideoTitle(videoTitle), video_category: videoCategory });
+      case "video_carousel":
+        return click(analyticsEvent, { direction });
+      case "project_filter":
+        return click(analyticsEvent, { filter_name: filterName });
+      case "currency_toggle":
+        return click(analyticsEvent, { currency: currency === "EUR" ? "USD" : "EUR" });
     }
   }
 
@@ -126,37 +133,37 @@ function onDocumentClick(event: MouseEvent) {
     const label = safeLabel(anchor);
     const locale = window.location.pathname.split("/")[1];
     if (destination.type === "email" || destination.type === "phone" || destination.type === "whatsapp") {
-      track("contact_click", { method: destination.type, link_label: label });
+      click("contact_click", { method: destination.type, link_label: label });
       return;
     }
     if (destination.type === "external") {
-      track("outbound_click", { link_domain: destination.domain, link_label: label });
+      click("outbound_click", { link_domain: destination.domain, link_label: label });
       return;
     }
     if (destination.type === "internal" && destination.path) {
       const targetLocale = destination.path.split("/")[1];
       if ((targetLocale === "es" || targetLocale === "en") && (locale === "es" || locale === "en") && targetLocale !== locale) {
-        track("language_switch", { from_locale: locale, to_locale: targetLocale });
+        click("language_switch", { from_locale: locale, to_locale: targetLocale });
         return;
       }
       const extension = destination.path.split(".").pop()?.toLowerCase();
       if (extension && fileExtensions.has(extension)) {
-        track("file_download", { file_extension: extension, link_path: destination.path });
+        click("file_download", { file_extension: extension, link_path: destination.path });
         return;
       }
       const section = anchor.hash.replace(/^#/, "");
       if (section && /^[a-z0-9-]{1,40}$/i.test(section)) {
-        track("section_navigation", { section_id: section });
+        click("section_navigation", { section_id: section });
         return;
       }
-      track("link_click", { link_path: destination.path, link_label: label });
+      click("link_click", { link_path: destination.path, link_label: label });
       return;
     }
   }
 
   const button = target.closest<HTMLButtonElement>("button,[role='button']");
-  if (button && !button.closest("form") && button.dataset.analyticsEvent !== "service_quote_click") {
-    track("button_click", { button_id: button.id || undefined, button_label: safeLabel(button) });
+  if (button && !button.closest("form")) {
+    click("button_click", { button_id: button.id || undefined, button_label: safeLabel(button) });
   }
 }
 
@@ -164,7 +171,7 @@ export default function GoogleAnalytics({ enabled }: { enabled: boolean }) {
   const pathname = usePathname();
 
   useEffect(() => {
-    if (!enabled || !validContainerId) {
+    if (!enabled || (!validContainerId && !validMeasurementId)) {
       window.__jrwAnalyticsGranted = false;
       updateGoogleConsent(false);
       return;
@@ -184,6 +191,18 @@ export default function GoogleAnalytics({ enabled }: { enabled: boolean }) {
       ad_personalization: "denied",
     });
     window.__jrwAnalyticsGranted = true;
+    if (validMeasurementId && !document.querySelector(`script[data-jrw-ga4="${validMeasurementId}"]`)) {
+      gtag("js", new Date());
+      gtag("config", validMeasurementId, {
+        send_page_view: false,
+        debug_mode: window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1",
+      });
+      const script = document.createElement("script");
+      script.async = true;
+      script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(validMeasurementId)}`;
+      script.dataset.jrwGa4 = validMeasurementId;
+      document.head.appendChild(script);
+    }
     if (!document.querySelector(`script[data-jrw-gtm="${validContainerId}"]`)) {
       window.dataLayer?.push({ "gtm.start": Date.now(), event: "gtm.js" });
       const script = document.createElement("script");
@@ -195,7 +214,7 @@ export default function GoogleAnalytics({ enabled }: { enabled: boolean }) {
   }, [enabled]);
 
   useEffect(() => {
-    if (!enabled || !validContainerId) return;
+    if (!enabled || (!validContainerId && !validMeasurementId)) return;
 
     track("page_view", {
       page_location: safePageLocation(),
@@ -207,22 +226,18 @@ export default function GoogleAnalytics({ enabled }: { enabled: boolean }) {
     const onFocus = (event: FocusEvent) => {
       if (!(event.target instanceof HTMLElement)) return;
       const form = event.target.closest<HTMLFormElement>("form");
-      if (!form || startedForms.has(form) || !(event.target instanceof HTMLInputElement || event.target instanceof HTMLTextAreaElement || event.target instanceof HTMLSelectElement)) return;
+      if (!form || form.dataset.analyticsForm !== "contact" || startedForms.has(form)) return;
+      if (!event.target.matches("input,textarea,select")) return;
       startedForms.add(form);
-      track("form_start", { form_id: form.dataset.analyticsForm || form.id || "form" });
+      track("form_start", { ...interactionContext(form), form_id: "contact" });
     };
-    const onSubmit = (event: Event) => {
-      const form = event.target;
-      if (!(form instanceof HTMLFormElement)) return;
-      track("generate_lead", { form_id: form.dataset.analyticsForm || form.id || "form" });
-    };
+    const stopImpressions = /^\/(es|en)\/?$/.test(pathname) ? observeHomeImpressions() : undefined;
     const milestones = new Set<number>();
-    let ticking = false;
+    let frame: number | undefined;
     const onScroll = () => {
-      if (ticking) return;
-      ticking = true;
-      window.requestAnimationFrame(() => {
-        ticking = false;
+      if (frame !== undefined) return;
+      frame = window.requestAnimationFrame(() => {
+        frame = undefined;
         const scrollable = document.documentElement.scrollHeight - window.innerHeight;
         if (scrollable <= 0) return;
         const depth = Math.floor((window.scrollY / scrollable) * 100);
@@ -236,15 +251,15 @@ export default function GoogleAnalytics({ enabled }: { enabled: boolean }) {
       });
     };
 
-    document.addEventListener("click", onDocumentClick);
+    document.addEventListener("click", onDocumentClick, true);
     document.addEventListener("focusin", onFocus);
-    document.addEventListener("submit", onSubmit, true);
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
     return () => {
-      document.removeEventListener("click", onDocumentClick);
+      document.removeEventListener("click", onDocumentClick, true);
       document.removeEventListener("focusin", onFocus);
-      document.removeEventListener("submit", onSubmit, true);
+      stopImpressions?.();
+      if (frame !== undefined) window.cancelAnimationFrame(frame);
       window.removeEventListener("scroll", onScroll);
     };
   }, [enabled, pathname]);

@@ -14,7 +14,7 @@ export default function SiteFooter({locale}: {locale: Locale}) {
 
   return (
     <>
-      <footer className="wrap site-footer">
+      <footer className="wrap site-footer" data-placement="footer">
         <div className="footer-brand">
           <Image src="/rebranding/favicon-brand.webp" alt="" width={40} height={40}/>
           <div><strong>jrodriguezweb.it</strong><br/>{m.footerTagline}</div>

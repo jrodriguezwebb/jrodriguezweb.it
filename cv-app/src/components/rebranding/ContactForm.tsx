@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import type { Locale } from "@/app/i18n-config";
+import { track, interactionContext } from "./analytics";
 import { getMessages } from "./messages";
 
 const subjectLimit = 200;
@@ -26,6 +27,7 @@ export default function ContactForm({ locale, initialSubject }: { locale: Locale
     if (submitting.current) return;
     const form = event.currentTarget;
     const data = new FormData(form);
+    const context = interactionContext(form);
 
     if (!accessKey) {
       setStatus("error");
@@ -52,6 +54,7 @@ export default function ContactForm({ locale, initialSubject }: { locale: Locale
       if (!response.ok || !result.success) throw new Error("Submission failed");
       form.reset();
       setStatus("sent");
+      track("generate_lead", { ...context, form_id: "contact" });
     } catch {
       setStatus("error");
     } finally {

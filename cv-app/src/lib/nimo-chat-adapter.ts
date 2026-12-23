@@ -9,7 +9,6 @@ interface NimoChatResponse {
   visitorId?: string;
   reply: {
     markdown: string;
-    references?: { title: string; url?: string; excerpt?: string }[];
   };
 }
 
@@ -31,7 +30,11 @@ function parseResponse(payload: unknown): NimoChatResponse {
   ) {
     throw new Error("Invalid Nimo chat response");
   }
-  return { conversationId: result.conversationId, visitorId: result.visitorId, reply: result.reply };
+  return {
+    conversationId: result.conversationId,
+    visitorId: result.visitorId,
+    reply: { markdown: result.reply.markdown },
+  };
 }
 
 async function readChatStream(response: Response, { signal, onDelta }: NimoChatOptions) {

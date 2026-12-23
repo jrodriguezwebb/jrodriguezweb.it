@@ -5,7 +5,7 @@ import type { Locale } from "@/app/i18n-config";
 import { nimoChatAdapter } from "@/lib/nimo-chat-adapter";
 import { useSitePreferences } from "./SitePreferences";
 
-const NIMO_CHAT_SCRIPT = "https://nimobase.com/chat/v0.1.0/nimo-chat.js";
+const NIMO_CHAT_SCRIPT = "https://nimobase.com/chat/v0.2.1/nimo-chat.js";
 let nimoChatScript: Promise<void> | null = null;
 
 function loadNimoChatScript() {

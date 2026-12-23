@@ -50,6 +50,9 @@ export default function ServiceProductPage({ locale, product }: { locale: Locale
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
+    if (product === "landing-pages") {
+      setLandingTier(params.get("tier") === "expanded" ? "expanded" : "basic");
+    }
     if (params.get("checkout") !== "return") return;
 
     const sessionId = params.get("session_id");

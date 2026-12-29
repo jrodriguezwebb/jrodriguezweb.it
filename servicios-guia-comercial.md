@@ -144,7 +144,7 @@ Incluye:
 - **4 vídeos por semana.**
 - **1 publicación mensual en el blog.**
 
-El formato, los canales de publicación, el calendario editorial, los materiales que aporta el cliente y la duración mínima del servicio deben acordarse antes de empezar. El presupuesto destinado a anuncios (inversión publicitaria) no está incluido en el precio mensual de 250 €.
+El formato, los canales de publicación, el calendario editorial y los materiales que aporta el cliente se acuerdan antes de empezar. No hay permanencia mínima: la cancelación evita el siguiente cobro y el periodo ya pagado se completa según las condiciones de esta guía. El presupuesto destinado a anuncios (inversión publicitaria) no está incluido en el precio mensual de 250 €.
 
 **Solicitar información:** [Español](https://jrodriguezweb.it/es/contact/) · [English](https://jrodriguezweb.it/en/contact/)
 
@@ -159,6 +159,39 @@ El formato, los canales de publicación, el calendario editorial, los materiales
 Los precios de esta guía no incluyen impuestos. La aplicación del IVA no depende solo de que el proveedor sea una LLC: también influye la naturaleza del servicio, dónde está establecido el cliente y si contrata como empresa o como consumidor. En algunos servicios B2B puede aplicar la inversión del sujeto pasivo; determinados servicios electrónicos vendidos a consumidores de la UE pueden llevar IVA en el país donde residen. El tratamiento concreto se confirma para cada operación. Consulta las [reglas de lugar de tributación de la Comisión Europea](https://taxation-customs.ec.europa.eu/taxation/vat/vat-directive/place-taxation_en). Si Stripe muestra que un pago sigue pendiente o no se puede comprobar, revisa el correo de confirmación antes de volver a intentarlo.
 
 Para solicitar un presupuesto: [Español](https://jrodriguezweb.it/es/contact/) · [English](https://jrodriguezweb.it/en/contact/).
+
+## Garantía, cancelación, cambios de alcance y reembolsos
+
+Estas condiciones comerciales estándar explican qué puede esperar el cliente. La propuesta aceptada concreta cualquier particularidad del proyecto. Ninguna de estas condiciones limita los derechos que la ley reconozca al cliente.
+
+### Garantía de corrección
+
+- En landing pages, integraciones, automatizaciones y apps a medida, se incluyen **30 días naturales desde la entrega o puesta en marcha** para comunicar fallos verificables que hagan que el trabajo no cumpla el alcance aprobado por escrito. Se corregirán sin coste adicional.
+- La instalación de Nimo Chat incluye el mismo plazo para corregir errores de configuración o integración. Durante una suscripción activa, los fallos técnicos de las funciones incluidas en el plan se atienden como parte del mantenimiento.
+- El paquete mensual de contenido debe cumplir las entregas y el calendario acordados. Si una entrega no se realiza por una causa atribuible al proveedor, se reprogramará sin coste o se compensará de forma proporcional según el valor de cada entrega indicado en la propuesta.
+- Esta garantía cubre correcciones del trabajo acordado; no incluye nuevas funciones, cambios solicitados después de aprobar el alcance, modificaciones hechas por el cliente o terceros ni fallos de servicios externos. Si se necesita trabajo adicional, se explica y se presupuesta antes de empezarlo. El mantenimiento posterior y las páginas nuevas siguen teniendo una tarifa de 45 € por hora.
+- La garantía no promete una posición concreta en Google, ventas, conversiones ni que las respuestas generadas por IA sean siempre correctas.
+
+La disponibilidad de Nimo Chat se mide en cada periodo de 30 días. El compromiso es del **99%**. Solo se excluyen las ventanas de mantenimiento avisadas con al menos 48 horas de antelación —hasta 4 horas por periodo— y los cortes originados en la web o conexión del cliente, o en proveedores externos fuera del control de Nimo. Si la disponibilidad queda por debajo del 99% por una causa atribuible a Nimo, se añadirán **7 días de servicio por cada periodo afectado**. Esta compensación no sustituye los derechos legales que puedan corresponder.
+
+### Cancelación
+
+La solicitud de cancelación o reembolso se envía por escrito al canal de contacto indicado en la propuesta o factura. Se confirma por escrito la fecha efectiva, los importes pendientes y, cuando corresponda, el importe de la devolución.
+
+- **Proyectos con presupuesto cerrado** —landing pages, instalación de Nimo Chat, integraciones, automatizaciones y apps—: se pueden cancelar por escrito. La propuesta debe desglosar las fases o hitos para poder calcularlo. Se cobra el trabajo ya realizado conforme a los hitos o al desglose de precio aprobado, más los costes externos no recuperables que se hubieran informado y autorizado previamente. El anticipo que exceda ese importe se devuelve.
+- **Suscripción anual de Nimo Chat**: se puede cancelar en cualquier momento para evitar la siguiente renovación. El servicio permanece activo hasta el final del año ya pagado; después del plazo legal de desistimiento aplicable, no se devuelve la parte no utilizada, salvo que lo exija la ley o corresponda una compensación por incumplimiento del servicio.
+- **Contenido mensual**: se puede cancelar en cualquier momento y no hay permanencia mínima. La cancelación evita el siguiente cobro y las entregas del periodo ya pagado se completan según el calendario acordado. Si el proveedor no puede realizarlas, se aplica la compensación proporcional descrita arriba.
+- **Trabajos ad-hoc por horas**: se puede cancelar antes de comenzar sin coste. Si el trabajo ya empezó, se cobran únicamente las horas autorizadas y realizadas.
+
+### Cambios de alcance
+
+El alcance contratado es el que aparece en la propuesta: por ejemplo, número de secciones e idiomas, una pasarela de pago, límites del plan de Nimo Chat o funciones y conexiones de una app o automatización. Antes de realizar cualquier ampliación, se comunica por escrito el precio adicional y el efecto en el calendario, y se espera la aprobación del cliente. Si el cliente no acepta, se mantiene el alcance original y no se factura el cambio. Los retrasos en materiales, accesos o decisiones que deba aportar el cliente pueden desplazar las fechas acordadas.
+
+### Reembolsos y desistimiento legal
+
+No se aplica una regla general de «sin reembolsos». Si un proyecto se cancela, se devuelve el anticipo que supere el trabajo realizado y los gastos externos previamente autorizados. Si un defecto incluido en la garantía no puede corregirse, se acuerda una compensación o devolución proporcional por la parte afectada. Los reembolsos comerciales acordados se tramitan en un máximo de 14 días naturales desde que se determine el importe, siempre dentro del plazo legal aplicable.
+
+En compras a distancia de consumidores de la UE suele existir un plazo de desistimiento de **14 días** para servicios. Si el cliente pide expresamente que el trabajo comience durante ese plazo y luego desiste, puede corresponder el pago proporcional por lo prestado hasta entonces. La pérdida del derecho al completarse el servicio exige los consentimientos y reconocimientos previstos por la ley. Los servicios digitales también pueden tener remedios legales propios si no cumplen lo contratado. Consulta la información de [Your Europe sobre el desistimiento](https://europa.eu/youreurope/citizens/consumers/shopping/returns/index_es.htm) y de la [Comisión Europea sobre contratos digitales](https://commission.europa.eu/topics/business-and-industry/contract-rules/digital-contracts/digital-contract-rules_en). Las reglas concretas dependen del tipo de cliente, el servicio y el país.
 
 ## Preguntas frecuentes
 
@@ -222,7 +255,7 @@ La suscripción se paga por adelantado por un año y se renueva anualmente en la
 
 ### ¿Qué disponibilidad tiene Nimo Chat?
 
-El compromiso de disponibilidad del servicio es del **99%**.
+El compromiso es del **99% en cada periodo de 30 días**. Si la disponibilidad queda por debajo de ese nivel por una causa atribuible a Nimo, se añaden siete días de servicio por cada periodo afectado. La sección de garantía detalla las exclusiones.
 
 ### ¿Puedo conectar otras herramientas, añadir funciones o ampliar el proyecto?
 
@@ -230,7 +263,7 @@ Sí, se puede plantear el alcance necesario. En landing pages, el nivel ampliado
 
 ### ¿Qué incluye el paquete mensual de contenido de 250 €?
 
-Incluye 4 vídeos por semana y 1 publicación mensual en el blog. Se contrata aparte del desarrollo web. Antes de empezar se acuerdan los canales, el formato, el calendario, los materiales que debe aportar el cliente y las condiciones de continuidad del servicio.
+Incluye 4 vídeos por semana y 1 publicación mensual en el blog. Se contrata aparte del desarrollo web. Antes de empezar se acuerdan los canales, el formato, el calendario y los materiales que debe aportar el cliente. No hay permanencia mínima; la cancelación evita el siguiente cobro.
 
 ### ¿Quién paga el dominio y el alojamiento?
 
@@ -250,7 +283,9 @@ No. El mantenimiento posterior y las páginas nuevas se pueden contratar aparte 
 
 ### ¿Quién conserva el código, los diseños y los datos?
 
-La propuesta debe explicar qué materiales se entregan, qué derechos se conceden y cómo se gestionan los datos y accesos.
+En los proyectos de desarrollo —landing pages, automatizaciones, integraciones y apps— el cliente elige dónde alojar su web o aplicación y su base de datos. Al finalizar, se entrega el código desarrollado para el proyecto y los accesos necesarios. La propuesta especifica los archivos de diseño incluidos, los derechos de uso y las licencias o componentes de terceros.
+
+**Nimo Chat funciona de otra manera:** el programa se ofrece mediante una suscripción anual; no se transfiere el software ni su código fuente. Para generar respuestas, Google Gemini procesa los mensajes y el contexto reciente de la conversación, además de los documentos que el cliente facilita para la base de conocimiento. El tratamiento detallado de esos datos se explica en la información de privacidad aplicable al servicio.
 
 ### ¿Puedo pedir factura?
 
@@ -258,7 +293,7 @@ Sí. En las compras online se puede solicitar después de pagar, proporcionando 
 
 ### ¿Qué ocurre si quiero cancelar o pedir un reembolso?
 
-En Nimo Chat puedes cancelar la suscripción en cualquier momento y conservar el servicio hasta que termine el periodo anual ya pagado. Para otros servicios, las condiciones de cancelación o reembolso deben acordarse por escrito antes de pagar o iniciar el trabajo.
+Las reglas dependen del producto: los proyectos se liquidan según el trabajo realizado y los gastos externos aprobados; la suscripción anual de Nimo Chat sigue activa hasta el final del periodo pagado; y el contenido mensual se cancela para el siguiente cobro. Si corresponde un reembolso, se devuelve el importe no devengado. Los derechos legales de desistimiento y conformidad siguen vigentes. Consulta la sección «Garantía, cancelación, cambios de alcance y reembolsos» para ver los detalles.
 
 ## Qué conviene dejar por escrito antes de contratar
 
@@ -270,7 +305,7 @@ Para que ambas partes entiendan lo mismo, confirma en la propuesta:
 - El calendario, las fases, las entregas y las revisiones incluidas.
 - Si hay cuotas o costes de terceros, quién los contrata y quién los paga.
 - Qué se entrega al final: código, diseños, documentación, credenciales u otros materiales.
-- La garantía, el soporte, el mantenimiento, las actualizaciones y su coste, si se ofrecen.
-- Las condiciones de cancelación, cambios de alcance y reembolso.
+- Cualquier condición particular que amplíe o modifique la garantía estándar, el soporte, el mantenimiento o las actualizaciones.
+- Los hitos, entregas y costes externos autorizados, necesarios para calcular una cancelación o devolución de un proyecto.
 
 Esta guía recoge el alcance y las condiciones comerciales descritas para cada servicio. La propuesta debe concretar las necesidades particulares del proyecto y cualquier punto que dependa de proveedores externos.

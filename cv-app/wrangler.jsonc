@@ -4,7 +4,9 @@
   "main": "./cloudflare/worker.mjs",
   "compatibility_date": "2026-12-13",
   "vars": {
-    "STRIPE_INVOICING_LIVE_ENABLED": "true"
+    "STRIPE_INVOICING_LIVE_ENABLED": "true",
+    "NEXT_PUBLIC_GTM_CONTAINER_ID": "GTM-PVPTSQDS",
+    "NEXT_PUBLIC_GA4_MEASUREMENT_ID": "G-0RPV75RLBW"
   },
   "ratelimits": [
     {

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { interactionContext, normalizeVideoTitle, observeHomeImpressions, track } from "./analytics";
+import { interactionContext, isAnalyticsDebugMode, normalizeVideoTitle, observeHomeImpressions, track } from "./analytics";
 import { usePathname } from "next/navigation";
 
 declare global {
@@ -195,7 +195,7 @@ export default function GoogleAnalytics({ enabled }: { enabled: boolean }) {
       gtag("js", new Date());
       gtag("config", validMeasurementId, {
         send_page_view: false,
-        debug_mode: window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1",
+        ...(isAnalyticsDebugMode() ? { debug_mode: true } : {}),
       });
       const script = document.createElement("script");
       script.async = true;

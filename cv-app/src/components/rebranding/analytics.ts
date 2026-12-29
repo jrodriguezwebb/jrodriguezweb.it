@@ -6,6 +6,12 @@ const emptyDimensions = Object.fromEntries([
   "button_id", "button_label", "percent", "method", "file_extension", "from_locale", "to_locale",
 ].map(key => [key, undefined]));
 
+export function isAnalyticsDebugMode() {
+  if (typeof window === "undefined") return false;
+  const hostname = window.location.hostname;
+  return hostname === "localhost" || hostname === "127.0.0.1" || new URLSearchParams(window.location.search).has("gtm_debug");
+}
+
 export function track(eventName: string, parameters: Record<string, string | number | undefined> = {}) {
   if (!window.__jrwAnalyticsGranted || !window.dataLayer) return;
   const isLocalDebug = window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1";
@@ -13,7 +19,7 @@ export function track(eventName: string, parameters: Record<string, string | num
     site_locale: document.documentElement.lang,
     ...emptyDimensions,
     ...parameters,
-    ...(isLocalDebug ? { debug_mode: true } : {}),
+    ...(isAnalyticsDebugMode() ? { debug_mode: true } : {}),
   };
   window.dataLayer.push({ event: eventName, ...eventParameters });
   window.gtag?.("event", eventName, {
